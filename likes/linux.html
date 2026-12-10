@@ -193,7 +193,7 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
     const X = [16, 42, 68];
     const ROWS = [
       { l: 1, c: 'fedora', head: true, date: '2026', refs: ['HEAD → fedora'], h: 'Fedora 44, kernel 7.1',
-        p: 'The only OS on my laptop. No dual boot, no VM. Not as bleeding-edge as Arch, not as dated as Ubuntu, not bloated, with a good community and just enough to customize.' },
+        p: 'The only OS on my laptop, freshly reinstalled in May 2026. No dual boot, no VM. Not as bleeding-edge as Arch, not as dated as Ubuntu, not bloated, with a good community and just enough to customize.' },
       { l: 2, c: 'ubuntu', date: 'Nov 2023', refs: ['lab'], h: 'Ubuntu 22.04 on a lab GPU box',
         p: 'For computer vision and university work I SSH into the lab machine and stay in the terminal: tmux, conda, nvidia-smi. Kaggle covers most other training.' },
       { l: 0, c: 'win', end: true, date: '2023', h: 'Deleted the Windows partition',
@@ -294,9 +294,12 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
         hours: [807, 607, 297, 242, 209, 20, 25, 45, 62, 356, 231, 518, 620, 376, 435, 353, 445, 469, 459, 402, 854, 381, 513, 573]
       }
     };
-    // First and last timestamp in each ~/.zsh_history. Once both are filled in,
-    // the page shows how far back the history goes and an estimate since 2021.
-    const WINDOW = { laptop: null, lab: null }; // e.g. { first: '2025-03-01', last: '2026-12-10' }
+    // First and last timestamp in each ~/.zsh_history (checked 10 Dec 2026), and
+    // when I started using that machine, for the estimate.
+    const WINDOW = {
+      laptop: { first: '2026-05-25', last: '2026-12-10', since: '2021-01-01' }, // history starts at the May 2026 reinstall
+      lab: { first: '2024-10-16', last: '2026-12-10', since: '2023-11-07' }     // machine set up Nov 2023
+    };
 
     const merged = {};
     for (const k of ['laptop', 'lab']) for (const [n, v, a] of M[k].top) merged[n] = [n, (merged[n] ? merged[n][1] : 0) + v, a];
@@ -364,12 +367,13 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
     const days = (a, b) => (new Date(b) - new Date(a)) / 864e5;
     if (WINDOW.laptop && WINDOW.lab) {
       const span = k => days(WINDOW[k].first, WINDOW[k].last);
-      const perDay = ['laptop', 'lab'].reduce((s, k) => s + M[k].entries / span(k), 0);
-      const est = Math.round(perDay * days('2021-01-01', WINDOW.laptop.last) / 1000) * 1000;
-      const yrs = k => (span(k) / 365).toFixed(1);
+      const raw = ['laptop', 'lab'].reduce((s, k) => s + M[k].entries / span(k) * days(WINDOW[k].since, WINDOW[k].last), 0);
+      const est = Math.round(raw / 1000) * 1000;
+      const counted = M.laptop.entries + M.lab.entries;
+      const nice = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
       winEl.hidden = false;
-      winEl.innerHTML = `<p><b>How far back this goes:</b> the laptop history starts ${WINDOW.laptop.first} (${yrs('laptop')} years), the lab history ${WINDOW.lab.first} (${yrs('lab')} years). I've used Linux since 2020.</p>
-        <p class="est"><span>estimate, not a count</span>At today's pace since I went bare-metal on Arch in 2021, that's roughly <b>${fmt(est)}</b> commands.</p>`;
+      winEl.innerHTML = `<p><b>How far back this goes:</b> not far. The laptop history starts ${nice(WINDOW.laptop.first)}, the day I last reinstalled Fedora (${Math.round(span('laptop'))} days). The lab history starts ${nice(WINDOW.lab.first)} (${(span('lab') / 365).toFixed(1)} years). Both machines run at about ${Math.round(M.laptop.entries / span('laptop'))} commands a day.</p>
+        <p class="est"><span>estimate, not a count</span>At that pace since I put Arch on bare metal in 2021, plus the lab box since Nov 2023: roughly <b>${fmt(est)}</b> commands, about ${(raw / counted).toFixed(1)}× what's counted above.</p>`;
     }
 
     // ---- uptime since Linux 0.01 ----
