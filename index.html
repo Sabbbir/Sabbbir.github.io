@@ -10,12 +10,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sabbbir.github.io/">
   <meta property="og:image" content="https://sabbbir.github.io/assets/dp.jpg">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#111418">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = 'dark'; // night mode unless the visitor picked light
       document.documentElement.dataset.theme = t;
     })();
   </script>

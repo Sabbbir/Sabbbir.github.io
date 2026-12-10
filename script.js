@@ -227,12 +227,6 @@ function initTheme() {
     try { localStorage.setItem('theme', next); } catch (_) {}
     label();
   });
-  // Follow the system setting until the visitor picks a theme themselves.
-  const mq = matchMedia('(prefers-color-scheme: dark)');
-  mq.addEventListener && mq.addEventListener('change', e => {
-    let stored = null; try { stored = localStorage.getItem('theme'); } catch (_) {}
-    if (!stored) { root.dataset.theme = e.matches ? 'dark' : 'light'; label(); }
-  });
 }
 
 function initAvatarFallback() {
