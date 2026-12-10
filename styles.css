@@ -274,3 +274,10 @@ p { margin: 0 0 1rem; }
   .news .more { display: grid !important; }
 }
 @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+
+/* linked titles */
+.mini h3 a, .story h2 a { color: var(--text); }
+.mini h3 a:hover, .story h2 a:hover { color: var(--link); text-decoration: none; }
+.ext { font-size: .8em; color: var(--faint); font-weight: 400; }
+a:hover .ext { color: var(--link); }
+.contact-lede { margin-bottom: .5rem; }

@@ -11,6 +11,7 @@ const ICONS = {
   kaggle: '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M5 3h3v10l6-6h4l-6.5 6.5L18 21h-4l-4.8-6L8 16.2V21H5z"/></svg>',
   huggingface: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/><path d="M9 10h.01M15 10h.01" stroke-width="2.6"/></svg>',
   scholar: '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 4 7 4s7-2.3 7-4v-3.8L12 17z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>',
   sun: '<svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   moon: '<svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'
@@ -20,7 +21,8 @@ const PAGES = [
   { href: "index.html", label: "About" },
   { href: "research.html", label: "Research" },
   { href: "projects.html", label: "Projects" },
-  { href: "assets/Sabbir_Ahmed_Academic_CV.pdf", label: "CV" }
+  { href: "assets/Sabbir_Ahmed_Academic_CV.pdf", label: "CV" },
+  { href: "contact.html", label: "Contact" }
 ];
 
 const $ = id => document.getElementById(id);
@@ -172,7 +174,7 @@ function projectCard(p) {
   return `
     <div class="mini">
       ${figure(p, 'thumb small')}
-      <h3>${p.title}${linkButtons(p.links)}</h3>
+      <h3>${titleLink(p)}</h3>
       <p>${p.teaser}</p>
       <span class="card-meta">${p.tools}</span>
     </div>`;
@@ -183,10 +185,9 @@ function authorList(authors) {
     .map(a => a === CONTENT.me ? `<strong>${a}</strong>` : a).join(', ');
 }
 
-function linkButtons(links) {
-  if (!links || !links.length) return '';
-  return ` <span class="pub-links">${links.map(l =>
-    `<a href="${l.url}"${ext(l.url)}>${l.label}</a>`).join('')}</span>`;
+// Title as a link when the item has a url, plain text otherwise.
+function titleLink(item) {
+  return item.url ? `<a href="${item.url}"${ext(item.url)}>${item.title} <span class="ext" aria-hidden="true">↗</span></a>` : item.title;
 }
 
 function renderResearch() {
@@ -195,12 +196,12 @@ function renderResearch() {
   root.innerHTML = CONTENT.work.map(w => `
     <article class="story" id="${w.id}">
       ${figure(w, 'banner')}
-      <h2>${w.title}</h2>
+      <h2>${titleLink(w)}</h2>
       ${w.story.map(t => `<p>${t}</p>`).join('')}
       <div class="cite">
         <div class="pub-title">${w.paper}</div>
         ${w.authors ? `<div class="pub-authors">${authorList(w.authors)}</div>` : ''}
-        <div class="pub-venue"><em>${w.status}</em> · ${w.with}${linkButtons(w.links)}</div>
+        <div class="pub-venue"><em>${w.status}</em> · ${w.with}</div>
       </div>
     </article>`).join('');
 }

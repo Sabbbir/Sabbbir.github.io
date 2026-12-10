@@ -16,7 +16,8 @@ const CONTENT = {
       { label: "GitHub", url: "https://github.com/Sabbbir", icon: "github" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/sabbbir-ahmed1925/", icon: "linkedin" },
       { label: "Kaggle", url: "https://www.kaggle.com/sabbbirr", icon: "kaggle" },
-      { label: "Hugging Face", url: "https://huggingface.co/sabbbbir", icon: "huggingface" }
+      { label: "Hugging Face", url: "https://huggingface.co/sabbbbir", icon: "huggingface" },
+      { label: "Contact form", url: "contact.html", icon: "chat" },
       // { label: "Google Scholar", url: "https://scholar.google.com/citations?user=XXXX", icon: "scholar" },
     ]
   },
@@ -25,16 +26,17 @@ const CONTENT = {
   // over coffee: what you care about, what you're doing now. No lists.
   intro: [
     "I'm a master's student in computer science at Jashore University of Science and Technology in Bangladesh. I'm interested in how training data shapes what a model learns, and why some ways of creating or curating that data help while others quietly hurt.",
-    "Right now I'm coming at this from two sides. With <a href=\"research.html#image-mixing\">Dr. A F M Shahab Uddin</a>, I'm testing what image-mixing augmentations like CutMix actually teach vision models. With <a href=\"research.html#discourse\">Dr. Nur Ahmed</a> (MIT / University of Arkansas), I fine-tune large language models to read millions of tweets from U.S. universities for a social-science study. My master's thesis asks how to make that kind of fine-tuning more robust.",
+    "Right now I'm coming at this from two sides. With <a href=\"https://scholar.google.com/citations?user=Ckkj9gQAAAAJ&hl=en\">Dr. A F M Shahab Uddin</a>, I'm testing what image-mixing augmentations like CutMix actually teach vision models. With <a href=\"https://www.nurahmed.com/\">Dr. Nur Ahmed</a> (MIT / University of Arkansas), I fine-tune large language models to read millions of tweets from U.S. universities for a social-science study. My master's thesis asks how to make that kind of fine-tuning more robust.",
     "Outside research, I teach machine learning labs to undergraduates and like building things with cameras and microcontrollers."
   ],
 
   // Set to "" to hide.
-  announcement: "I'm applying for <strong>PhD positions</strong> in computer vision and multimodal learning. If my work sounds relevant to your group, <a href=\"mailto:sabbir.ahmed.cse19.just@gmail.com\">please get in touch</a>.",
+  announcement: "I'm applying for <strong>PhD positions</strong> in computer vision and multimodal learning. If my work sounds relevant to your group, <a href=\"contact.html\">please get in touch</a>.",
 
   // Research, newest/most important first. Shown as cards on the homepage
   // and as longer write-ups on the Research page.
-  //   meta: small grey line under the card.
+  //   url: where the title links (GitHub repo, arXiv, paper). Leave "" for no link.
+//   meta: small grey line under the card.
 //   art: picture on the card (mix, discourse, align, seg). To use a real
   //        figure instead, set image: "assets/your-figure.png".
   work: [
@@ -47,12 +49,12 @@ const CONTENT = {
         "Mixing augmentations such as CutMix, MixUp, SaliencyMix and PuzzleMix are standard tricks for training image classifiers, but most of them mix images from any two classes at random. We wanted to know what changes when you control that choice: mixing two cats versus mixing a cat with a truck.",
         "Across 273 training runs on CIFAR and ImageNet with several architectures, we compare intra-class and inter-class variants of each method and look beyond accuracy, at the features the networks learn and how well they generalize."
       ],
-      with: "Dr. A F M Shahab Uddin, Visual Machine Intelligence Lab",
+      with: "<a href=\"https://scholar.google.com/citations?user=Ckkj9gQAAAAJ&hl=en\">Dr. A F M Shahab Uddin</a>, Visual Machine Intelligence Lab",
       authors: "Sabbir Ahmed, A F M Shahab Uddin",
       status: "Working paper",
       meta: "Working paper · with Dr. A F M Shahab Uddin",
       art: "mix",
-      links: []
+      url: ""
     },
     {
       id: "discourse",
@@ -63,12 +65,12 @@ const CONTENT = {
         "This project studies how universities' public messaging on diversity, equity and inclusion changed under political pressure. The raw material is a corpus of 9 million tweets from 500 institutions, far too many to read by hand.",
         "I built the classification side: fine-tuning BERTweet and Qwen models from 4B to 27B parameters, including a 27B model trained on 4,500 examples with generated reasoning traces, and the distributed inference that labeled 700,000 relevant tweets."
       ],
-      with: "Dr. Nur Ahmed, Bangladesh Computational Social Science Lab",
+      with: "<a href=\"https://www.nurahmed.com/\">Dr. Nur Ahmed</a>, Bangladesh Computational Social Science Lab",
       authors: "Nur Ahmed, Sabbir Ahmed",
       status: "Working paper",
       meta: "Working paper · with Dr. Nur Ahmed",
       art: "discourse",
-      links: []
+      url: "https://github.com/Sabbbir/Fault-Tolerant-LLM-Pipeline"
     },
     {
       id: "alignment",
@@ -82,7 +84,7 @@ const CONTENT = {
       status: "In progress",
       meta: "M.Sc. thesis · in progress",
       art: "align",
-      links: []
+      url: ""
     },
     {
       id: "segmentation",
@@ -96,7 +98,7 @@ const CONTENT = {
       status: "Thesis",
       meta: "B.Sc. thesis · 2025",
       art: "seg",
-      links: []
+      url: "https://github.com/Sabbbir/Cross-Model-Prompting"
     }
   ],
 
@@ -109,28 +111,28 @@ const CONTENT = {
       teaser: "A YOLOv8 detector that runs on a Raspberry Pi and only wakes up when a LiDAR sensor sees a car. 96.2% accuracy on our dataset.",
       tools: "YOLOv8, PyTorch, OpenCV, Django",
       art: "plate",
-      links: [{ label: "code", url: "https://github.com/Sabbbir/image-segmentation" }]
+      url: ""
     },
     {
       title: "Watching shrimp ponds",
       teaser: "36 ESP32 sensors and a live dashboard tracking water quality for aquaculture researchers at JUST and Khulna University.",
       tools: "ESP32, sensors, dashboards",
       art: "water",
-      links: []
+      url: "https://github.com/Sabbbir/aquarium_monitoring"
     },
     {
       title: "Mars in the browser",
       teaser: "An interactive 3D Mars built on nine NASA APIs for the NASA Space Apps Challenge. My team made the second round.",
       tools: "Three.js, Python",
       art: "mars",
-      links: [{ label: "code", url: "https://github.com/Sabbbir/nasa-space-apps" }]
+      url: "https://github.com/Sabbbir/Entergalactic_Mars_Explorer"
     },
     {
       title: "Chat with a PDF, locally",
       teaser: "A small Streamlit app that answers questions about a document with Llama 3 8B running on my own machine.",
       tools: "Ollama, Streamlit",
       art: "chat",
-      links: [{ label: "code", url: "https://github.com/Sabbbir/ai-chatbot" }]
+      url: ""
     }
   ],
 

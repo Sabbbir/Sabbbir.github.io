@@ -5,7 +5,7 @@ Plain static site (no build step). Everything you see is in `content.js`.
 ## Update the site
 - Bio, news, papers, projects, CV: edit `content.js`, then commit and push.
 - Add a news item: put a new line at the top of `news`.
-- Add a paper link: add `{ label: "arXiv", url: "..." }` to that item's `links` in `work`.
+- Link a title: set `url` on that item in `work` or `projects` (leave "" for no link).
 - Use a real figure on a card: put it in assets/ and set `image: "assets/fig.png"` on the item.
 - Colors: the two variable blocks at the top of `styles.css` (light and dark).
 
@@ -14,4 +14,4 @@ Follows the visitor's system setting until they click the sun/moon button; the c
 
 ## Install
 Copy everything in this folder into the repo root, replacing the old files.
-cv.html and contact.html were removed (CV links straight to the PDF; email is in the sidebar). Delete them from the repo too.
+cv.html was removed (the CV menu item opens the PDF). contact.html has the email form (Formspree).
