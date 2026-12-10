@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ESP32 · ~/likes · Sabbir Ahmed</title>
-  <meta name="description" content="How I used the ESP32: flashing MicroPython from Linux, wiring four water probes and a TFT screen, and putting one board in each of six hatchery tanks.">
+  <meta name="description" content="How I used the ESP32 in a 2023–2024 aquaculture research project: an ESP32 in each of six saltwater-shrimp tanks, 36 sensors, flashed with MicroPython from Linux.">
   <meta name="theme-color" content="#0b0b0a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
       <h1 class="mega">ESP<span class="out">32</span></h1>
       <div class="photo-hero">
         <div>
-          <p class="lede">I picked one up in late 2024 to read a single thermometer. By 2025 there was one in each of six hatchery tanks, reading four probes and drawing on a tiny screen. All of it is in <a href="https://github.com/Sabbbir/aquarium_monitoring">my aquarium_monitoring repo</a>. This page is how I actually used it.</p>
+          <p class="lede">From 2023 to 2024 I was part of a multi-institutional aquaculture research project with JUST, Khulna University and the Ministry of Fisheries and Livestock. My part was the sensors: an ESP32 in each of six saltwater-shrimp tanks, 36 sensors in all, watching six water parameters and drawing them on a tiny screen. The code is in <a href="https://github.com/Sabbbir/aquarium_monitoring">my aquarium_monitoring repo</a>. This page is how I actually used it.</p>
         </div>
         <figure class="hero-photo">
           <img src="img/esp32-unit.jpg" width="1000" height="750" alt="My hand holding a small TFT screen that reads Aquarium Monitor Unit 02, WiFi online, Firebase connected, with water readings. Behind it, an open wooden box full of wires and sensor boards.">
@@ -51,8 +51,8 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head rv">
-          <h2>One board, four probes, one screen</h2>
-          <span class="hint">hover or tap a part. pins are from my code, numbers are demo values</span>
+          <h2>One board, its probes, one screen</h2>
+          <span class="hint">the four probes wired in my repo's code. hover or tap a part. numbers are demo values</span>
         </div>
         <div class="wire rv">
           <svg class="wire-svg" id="wire-svg" viewBox="0 0 760 430" role="img" aria-label="Wiring: temperature probe on GPIO2, TDS on GPIO12, turbidity on GPIO14, conductivity on GPIO27, TFT screen on SPI pins 18, 23, 5, 19 and 21."></svg>
@@ -85,7 +85,7 @@
     <!-- 4. before -->
     <section class="section">
       <div class="wrap">
-        <div class="section-head rv"><h2>Before the aquarium</h2><span class="hint">Nov 2024, in my <a href="https://github.com/Sabbbir/Arduino/tree/master/esp-temp">Arduino repo</a></span></div>
+        <div class="section-head rv"><h2>A one-probe test</h2><span class="hint">in my <a href="https://github.com/Sabbbir/Arduino/tree/master/esp-temp">Arduino repo</a></span></div>
         <div class="before">
           <div class="panel rv">
             <div class="panel-top"><i></i><i></i><i></i><span>temperature_data.csv</span></div>
@@ -95,7 +95,7 @@
 <mark>2000-01-01</mark> 00:10:49,28048c8300000079,25.75,78.35</pre>
           </div>
           <div class="rv">
-            <p class="prose">My first ESP32 job: one DS18B20 probe logging to a CSV, and <code>"Hello World!"</code> on the ST7735 screen. The board has no clock battery, so every row says it's <b>1 January 2000</b>.</p>
+            <p class="prose">A small test from my Arduino repo: one DS18B20 probe logging to a CSV, and <code>"Hello World!"</code> on the ST7735 screen. The board has no clock battery, so every row says it's <b>1 January 2000</b>.</p>
             <p class="prose">The fix came later: once the units were on Wi-Fi, they asked an online time API for the time in Asia/Dhaka.</p>
           </div>
         </div>
@@ -111,7 +111,7 @@
           <figure class="rv"><img src="img/esp32-nvr.jpg" width="900" height="675" loading="lazy" alt="A monitor showing an NVR screen with six camera feeds of the hatchery tanks."><figcaption><b>Six cameras</b> on an NVR, one per tank, next to the sensor data.</figcaption></figure>
         </div>
         <div class="facts" style="margin-top:1.5rem">
-          <div class="fact rv"><span class="big">6</span><p>Tanks, each with its own ESP32, probes and screen.</p></div>
+          <div class="fact rv"><span class="big">36</span><p>Sensors across six tanks: six water parameters per tank, each tank with its own ESP32 and screen.</p></div>
           <div class="fact rv"><span class="big">v1.24</span><p>The MicroPython build I flashed, kept in the repo's <code>bin/</code> folder next to the code.</p></div>
           <div class="fact rv"><span class="big">IoT lab</span><p>What I learned here goes straight into the IoT labs I teach at JUST.</p></div>
         </div>

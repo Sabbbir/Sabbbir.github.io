@@ -936,3 +936,54 @@ a.t-card:hover .t-go, a.t-card:focus-visible .t-go { opacity: 1; }
   .t-row.l + .t-row.r, .t-row.r + .t-row.l { margin-top: -2.6rem; }
 }
 .photo-hero { margin-top: clamp(1.2rem, 3vw, 2.2rem); }
+
+/* arduino: peripheral lab */
+.plab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.3rem; align-items: start; margin-top: 1.2rem; }
+.labsvg { width: 100%; height: auto; display: block; border: 1px solid var(--ink-3); border-radius: 14px; background: #070707; }
+.labsvg .dev rect { fill: #0e0e0d; stroke: #3a3a35; stroke-width: 1.5; }
+.labsvg .uno-mini rect { fill: #0d2a44; stroke: var(--c); }
+.labsvg .relay rect:first-child { fill: #1550c8; stroke: #6f9dff; }
+.labsvg .relay .coil { fill: #0c3a9e; stroke: #6f9dff; }
+.labsvg .rled { fill: #4a1010; transition: fill .05s; }
+.labsvg .relay.on .rled { fill: #ff3b30; filter: drop-shadow(0 0 6px #ff3b30); }
+.labsvg .arm { stroke: #d8d4c8; stroke-width: 4; stroke-linecap: round; transform-box: fill-box; transform-origin: left center; transform: rotate(-12deg); transition: transform .06s; }
+.labsvg .relay.on .arm { transform: rotate(0deg); }
+.labsvg .probe { fill: #222; stroke: var(--paper); stroke-width: 1.5; }
+.labsvg .cap { fill: #3a3a35; }
+.labsvg .lt { fill: var(--paper); font: 600 13px var(--mono); }
+.labsvg .ls { fill: var(--dim); font: 10px var(--mono); }
+.labsvg .big-t { fill: var(--c); font: 800 24px var(--display); }
+.labsvg .sig { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-dasharray: 6 6; animation: flowdash .9s linear infinite; opacity: .8; }
+.labsvg #w-ctl { stroke: #555; animation-play-state: paused; }
+.labsvg.on #w-ctl { stroke: #ff5a36; animation-play-state: running; }
+.labsvg .pwr { fill: none; stroke: #3a3a35; stroke-width: 4; stroke-linecap: round; transition: stroke .1s; }
+.labsvg.on .pwr { stroke: #ffcf3a; stroke-dasharray: 10 8; animation: flowdash .5s linear infinite; filter: drop-shadow(0 0 4px #ffcf3a); }
+.labsvg .fan { fill: var(--paper); }
+.labsvg.on .fan { fill: #ffcf3a; }
+.labsvg .hb-dot { fill: var(--c); animation: espled 1.6s ease-in-out infinite; }
+.plab .thr-l { display: grid; gap: .3rem; font-size: .7rem; color: var(--dim); min-width: 190px; }
+.plab .thr-l b { color: var(--paper); }
+.plab .thr-l input { accent-color: var(--c); }
+#heat.held { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--paper); background: #ff5a36; }
+#heat { touch-action: none; user-select: none; }
+.note-s { margin: .7rem 0 0; font-size: .68rem; color: var(--dim); }
+.lab-r { display: grid; gap: 1rem; }
+.lab-r .spark canvas { height: 96px; }
+.seg-row { margin-top: 1.4rem; }
+.seg-card { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1.4rem; align-items: center; border: 1px solid var(--ink-3); border-radius: 14px; padding: 1.1rem 1.3rem; background: #070707; }
+.seg { width: 100%; height: auto; background: #120808; border-radius: 10px; padding: 6px; box-sizing: border-box; }
+.seg .sg { fill: none; stroke: #2a1210; stroke-width: 11; stroke-linecap: round; transition: stroke .12s, filter .12s; }
+.seg .sg.dp { fill: #2a1210; stroke: none; }
+.seg .sg.on { stroke: #ff3b30; filter: drop-shadow(0 0 5px #ff3b30); }
+.seg-card h3 { margin: 0 0 .4rem; font: 800 1.25rem var(--display); text-transform: uppercase; font-variation-settings: "wdth" 105; }
+.seg-card p { margin: 0 0 .7rem; font-size: .78rem; line-height: 1.65; color: #cfccc2; }
+.seg-digits { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+.seg-digits button { font: 600 .8rem var(--mono); width: 2rem; height: 2rem; border-radius: 8px; border: 1px solid var(--ink-3); background: transparent; color: var(--paper); cursor: pointer; }
+.seg-digits button[aria-pressed="true"] { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+.seg-pins { font-size: .72rem !important; }
+.seg-pins span { display: inline-block; width: 1.4rem; text-align: center; color: var(--dim); border-bottom: 2px solid var(--ink-3); margin-right: .2rem; }
+.seg-pins span.hi { color: #ff3b30; border-color: #ff3b30; }
+.seg-pins em { font-style: normal; color: var(--dim); margin-left: .5rem; }
+@media (max-width: 900px) { .plab { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .seg-card { grid-template-columns: 80px minmax(0, 1fr); gap: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .labsvg .sig, .labsvg.on .pwr, .labsvg .hb-dot { animation: none; } }

@@ -20,10 +20,50 @@
         <div>
           <p class="kicker">02 / 04 · like</p>
           <h1 class="mega long">Ard<span class="out">uino</span></h1>
-          <p class="lede">My first board, in 3.2 (third year, second semester), 2023. My repo's README says it better than I could now:</p>
+          <p class="lede">My first board, in 3.2 (third year, second semester), 2023, for the peripheral lab. The lab code is gone; my repo's README says why better than I could now:</p>
           <blockquote class="readme">"Recently all my Arduino code has been deleted. So this repo will contain all the codes that I will be doing from now on. I love hardware but not dedicated enough."<cite>— <a href="https://github.com/Sabbbir/Arduino">Sabbbir/Arduino</a>, README.md</cite></blockquote>
         </div>
         <p class="hero-side">first board <b>2023</b><br>LiDAR <b>Mar 2024</b><br>teaching IoT labs <b>since Oct 2024</b></p>
+      </div>
+    </section>
+
+    <!-- 0. the peripheral lab -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>The peripheral lab project</h2>
+          <span class="hint">3.2, 2023 · warm the sensor and listen for the click</span>
+        </div>
+        <p class="prose rv">A very basic project, and my first. The Arduino reads a temperature sensor over and over. Past a threshold it switches a <b>relay</b>, the small blue module that clicks. The relay sits between a battery and a 5 V DC motor with a fan on it, so the motor runs on the battery's current, not the Arduino's. The Arduino only flips the switch.</p>
+        <div class="plab rv">
+          <div class="lab-l">
+            <svg class="labsvg" id="labsvg" viewBox="0 0 760 330" role="img" aria-label="A temperature sensor wired to an Arduino. The Arduino's signal pin goes to a blue relay module. A battery powers a small DC motor with a fan through the relay."></svg>
+            <div class="board-controls">
+              <button class="btn" id="heat" type="button">🔥 Hold to warm the sensor</button>
+              <label class="thr-l" for="thr">threshold <b id="thr-v">30.0 °C</b><input type="range" id="thr" min="26" max="38" step=".5" value="30"></label>
+              <label class="fast"><input type="checkbox" id="snd" checked> click sound</label>
+            </div>
+            <p class="note-s">I don't remember the threshold I used, so pick your own.</p>
+          </div>
+          <div class="lab-r">
+            <div class="spark"><span class="lab">temperature, live</span><canvas id="tgraph" width="520" height="150"></canvas></div>
+            <div class="panel">
+              <div class="panel-top"><i></i><i></i><i></i><span>Serial Monitor · 9600 baud</span><span class="right">demo</span></div>
+              <div class="panel-body log" id="lablog" style="height:132px" aria-live="off"></div>
+            </div>
+          </div>
+        </div>
+        <div class="seg-row rv">
+          <div class="seg-card">
+            <svg class="seg" id="seg" viewBox="0 0 120 190" aria-label="A seven-segment display"></svg>
+            <div>
+              <h3>And a raw 7-segment display</h3>
+              <p>No driver module, just the bare display: each of the seven bars is its own LED, so drawing a digit means choosing which bars get current. Click a digit.</p>
+              <div class="seg-digits" id="seg-digits"></div>
+              <p class="seg-pins" id="seg-pins"></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -117,6 +157,96 @@
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const $ = id => document.getElementById(id);
     const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+    // ---------- the peripheral lab: sensor → threshold → relay → fan ----------
+    (function lab() {
+      const svg = $('labsvg');
+      svg.innerHTML = `
+        <path class="sig" id="w-sense" d="M150 120 C 200 120, 210 150, 262 150"/>
+        <path class="sig" id="w-ctl" d="M418 150 C 460 150, 470 112, 520 112"/>
+        <path class="pwr" id="w-bat" d="M560 268 V 170"/>
+        <path class="pwr" id="w-mot" d="M612 140 C 650 140, 650 140, 662 140"/>
+        <text class="ls" x="206" y="108">reads</text>
+        <text class="ls" x="440" y="92">HIGH / LOW</text>
+        <text class="ls" x="566" y="225">battery current</text>
+        <g class="dev"><rect x="40" y="86" width="110" height="70" rx="10"/><circle class="probe" cx="70" cy="121" r="14"/><text class="lt" x="92" y="116">temp</text><text class="ls" x="92" y="132">sensor</text></g>
+        <g class="dev uno-mini"><rect x="262" y="96" width="156" height="110" rx="10"/><text class="lt" x="340" y="148" text-anchor="middle">Arduino</text><text class="ls" x="340" y="168" text-anchor="middle">if temp > threshold</text><circle class="hb-dot" cx="400" cy="112" r="4"/></g>
+        <g class="dev relay" id="relay"><rect x="520" y="84" width="92" height="84" rx="8"/><rect class="coil" x="536" y="98" width="44" height="40" rx="4"/><circle class="rled" cx="596" cy="104" r="5"/><path class="arm" id="arm" d="M538 150 L 594 150"/><text class="lt" x="512" y="186" text-anchor="end">relay</text></g>
+        <g class="dev"><rect x="520" y="268" width="80" height="46" rx="6"/><rect x="600" y="282" width="8" height="18" rx="2" class="cap"/><text class="lt" x="560" y="296" text-anchor="middle">battery</text></g>
+        <g class="dev"><rect x="662" y="112" width="70" height="56" rx="10"/><text class="ls" x="697" y="186" text-anchor="middle">5 V DC motor</text>
+          <g id="fan" class="fan" transform="translate(697 140)"><circle r="6"/><path d="M0 -6 C 12 -22, 24 -14, 22 -6 Z"/><path d="M0 -6 C 12 -22, 24 -14, 22 -6 Z" transform="rotate(120)"/><path d="M0 -6 C 12 -22, 24 -14, 22 -6 Z" transform="rotate(240)"/></g></g>
+        <text class="big-t" id="t-read" x="95" y="190" text-anchor="middle">27.0 °C</text>`;
+      const fan = $('fan'), relay = $('relay'), log = $('lablog'), thr = $('thr'), heat = $('heat');
+      const g = $('tgraph'), gx = g.getContext('2d'), C = getComputedStyle(document.body).getPropertyValue('--c').trim() || '#3b9dff';
+      let T = 27, on = false, heating = false, ang = 0, raf = 0, last = 0, acc = 0, hist = [], ac;
+      const click = () => {
+        if (!$('snd').checked) return;
+        try {
+          ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+          const n = ac.createBufferSource(), b = ac.createBuffer(1, 900, ac.sampleRate), d = b.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);
+          const v = ac.createGain(); v.gain.value = .35; n.buffer = b; n.connect(v).connect(ac.destination); n.start();
+        } catch (_) {}
+      };
+      const say = (t, c) => { const d = document.createElement('div'); d.textContent = t; if (c) d.className = c; log.appendChild(d); while (log.children.length > 40) log.firstChild.remove(); log.scrollTop = log.scrollHeight; };
+      function draw() {
+        const w = g.width, h = g.height, y = v => h - 10 - ((v - 24) / 18) * (h - 20);
+        gx.clearRect(0, 0, w, h);
+        gx.setLineDash([5, 5]); gx.strokeStyle = 'rgba(244,241,232,.45)'; gx.lineWidth = 1.5;
+        gx.beginPath(); gx.moveTo(0, y(+thr.value)); gx.lineTo(w, y(+thr.value)); gx.stroke(); gx.setLineDash([]);
+        gx.fillStyle = 'rgba(244,241,232,.6)'; gx.font = '18px ui-monospace, monospace'; gx.fillText('threshold', 8, y(+thr.value) - 7);
+        const dx = w / 119;
+        gx.beginPath(); hist.forEach((v, i) => { const X = w - (hist.length - 1 - i) * dx; i ? gx.lineTo(X, y(v)) : gx.moveTo(X, y(v)); });
+        gx.strokeStyle = on ? '#ff5a36' : C; gx.lineWidth = 3; gx.lineJoin = 'round'; gx.stroke();
+      }
+      function frame(now) {
+        const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+        // warms while you hold, drifts back to the room, and the fan helps it cool
+        T += (heating ? 2.2 : 0) * dt - (T - 27) * .08 * dt - (on ? .5 : 0) * dt;
+        if (on && !reduce) { ang = (ang + 900 * dt) % 360; fan.setAttribute('transform', `translate(697 140) rotate(${ang.toFixed(1)})`); }
+        acc += dt;
+        if (acc > .25) {
+          acc = 0;
+          const r = T + (Math.random() - .5) * .04;
+          hist.push(r); if (hist.length > 120) hist.shift();
+          const want = r > +thr.value;
+          if (want !== on) {
+            on = want; click();
+            relay.classList.toggle('on', on); svg.classList.toggle('on', on);
+            say(on ? `Temp: ${r.toFixed(1)} C > ${(+thr.value).toFixed(1)} → relay ON, fan running` : `Temp: ${r.toFixed(1)} C → relay OFF`, on ? 'c' : 'd');
+          }
+          $('t-read').textContent = r.toFixed(1) + ' °C';
+          draw();
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      const hold = v => e => { e.preventDefault(); heating = v; heat.classList.toggle('held', v); };
+      heat.addEventListener('pointerdown', hold(true));
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => heat.addEventListener(ev, hold(false)));
+      heat.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') hold(true)(e); });
+      heat.addEventListener('keyup', hold(false));
+      thr.addEventListener('input', () => { $('thr-v').textContent = (+thr.value).toFixed(1) + ' °C'; draw(); });
+      say('# reading the sensor, fan off', 'd');
+      new IntersectionObserver(es => es.forEach(e => { cancelAnimationFrame(raf); last = 0; if (e.isIntersecting) raf = requestAnimationFrame(frame); }), { threshold: .1 }).observe(svg);
+
+      // raw 7-segment
+      const SEG = { a: 'M30 14 H90', b: 'M96 20 V86', c: 'M96 104 V170', d: 'M30 176 H90', e: 'M24 104 V170', f: 'M24 20 V86', g: 'M30 95 H90' };
+      const DIG = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+      const seg = $('seg');
+      seg.innerHTML = Object.entries(SEG).map(([k, d]) => `<path class="sg" data-s="${k}" d="${d}"/>`).join('') + '<circle class="sg dp" cx="108" cy="178" r="5"/>';
+      const digits = $('seg-digits');
+      digits.innerHTML = DIG.map((_, i) => `<button type="button" data-d="${i}">${i}</button>`).join('');
+      let cur = 0, auto = 0;
+      function show(i) {
+        cur = i;
+        seg.querySelectorAll('[data-s]').forEach(p => p.classList.toggle('on', DIG[i].includes(p.dataset.s)));
+        digits.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.d === i)));
+        $('seg-pins').innerHTML = 'abcdefg'.split('').map(k => `<span class="${DIG[i].includes(k) ? 'hi' : ''}">${k}</span>`).join('') + ` <em>${DIG[i].length} of 7 bars lit</em>`;
+      }
+      digits.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { clearInterval(auto); show(+b.dataset.d); } });
+      show(0);
+      if (!reduce) auto = setInterval(() => show((cur + 1) % 10), 1100);
+    })();
 
     // ---------- the Uno ----------
     const uno = $('uno');
