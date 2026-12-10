@@ -52,7 +52,7 @@
       <div class="wrap">
         <div class="section-head rv">
           <h2>One board, four probes, one screen</h2>
-          <span class="hint">hover or tap a part. pins are from my code</span>
+          <span class="hint">hover or tap a part. pins are from my code, numbers are demo values</span>
         </div>
         <div class="wire rv">
           <svg class="wire-svg" id="wire-svg" viewBox="0 0 760 430" role="img" aria-label="Wiring: temperature probe on GPIO2, TDS on GPIO12, turbidity on GPIO14, conductivity on GPIO27, TFT screen on SPI pins 18, 23, 5, 19 and 21."></svg>
@@ -174,7 +174,7 @@
         txt: 'How cloudy the water is. 10 ADC samples averaged, then a straight-line calibration.', code: 'TBD(delay=2,\n  calibration_a=100, calibration_b=-100)' },
       { id: 'ec', name: 'Conductivity → salinity', pin: 'GPIO 27', bus: 'ADC', x: 40, y: 360, side: 'l', py: 270,
         txt: 'Reads conductivity and uses the temperature thread\'s reading to correct it into salinity.', code: 'Salinity(pin=27)\n.start_continuous_reading(\n  temperature=temperature)' },
-      { id: 'tft', name: 'ST7735 TFT, 1.8"', pin: 'SPI · 18 23 5 19 21', bus: 'SPI', x: 560, y: 150, side: 'r', py: 195,
+      { id: 'tft', name: 'ST7735 TFT, 1.8"', pin: '18 23 5 19 21', bus: 'SPI', x: 560, y: 150, side: 'r', py: 195,
         txt: 'SCK→D18, MOSI→D23, A0/DC→D5, RESET→D19, CS→D21, LED and VCC on 3.3 V. The pin table is in the repo README.', code: 'spi = SPI(1, baudrate=10000000,\n  sck=Pin(18), mosi=Pin(23))' },
       { id: 'wifi', name: 'Wi-Fi → dashboard', pin: 'built in', bus: 'Wi-Fi', x: 560, y: 320, side: 'r', py: 270,
         txt: 'The radio on the chip. Each unit joins the hatchery network and sends readings up to the Tech-Hatchery dashboard.', code: 'network.WLAN(network.STA_IF)\n  .connect(ssid, password)' }
@@ -186,16 +186,21 @@
       <text class="esp-t" x="380" y="154" text-anchor="middle">ESP32</text>
       <text class="esp-s" x="380" y="214" text-anchor="middle">MicroPython 1.24</text>
       <text class="esp-s" x="380" y="232" text-anchor="middle">main.py · 4 threads</text>
+      <path class="hb-base" d="M322 272 H438"/>
+      <path class="hb" pathLength="1" d="M322 272 H350 L356 266 L361 272 H366 L371 250 L377 290 L382 272 H392 L398 262 L405 272 H438"/>
+      <circle class="esp-led" cx="440" cy="302" r="3.5"/>
+      <text class="esp-s" x="322" y="304">alive</text>
       <rect class="usb" x="362" y="318" width="36" height="16" rx="3"/>`;
     for (let i = 0; i < 9; i++) g += `<rect class="pinh" x="294" y="${112 + i * 22}" width="8" height="6"/><rect class="pinh" x="458" y="${112 + i * 22}" width="8" height="6"/>`;
     PARTS.forEach((p, i) => {
       const bx = p.side === 'l' ? p.x + 170 : p.x, ex = p.side === 'l' ? 298 : 462, by = p.y + 22;
       const mx = (bx + ex) / 2;
       g += `<g class="part" data-i="${i}" tabindex="0" role="button" aria-label="${p.name}, ${p.pin}">
-        <path class="wire-p" d="M${bx} ${by} C${mx} ${by} ${mx} ${p.py} ${ex} ${p.py}"/>
-        <rect class="box" x="${p.x}" y="${p.y}" width="170" height="44" rx="8"/>
+        <path class="wire-p${p.side === 'r' ? ' out' : ''}" d="M${bx} ${by} C${mx} ${by} ${mx} ${p.py} ${ex} ${p.py}"/>
+        <rect class="box" x="${p.x}" y="${p.y}" width="170" height="58" rx="8"/>
         <text class="nm" x="${p.x + 12}" y="${p.y + 19}">${p.name.length > 20 ? p.name.slice(0, 19) + '…' : p.name}</text>
         <text class="pn" x="${p.x + 12}" y="${p.y + 35}">${p.bus} · ${p.pin}</text>
+        <text class="lv" x="${p.x + 12}" y="${p.y + 50}" data-lv="${p.id}">${p.lv || ''}</text>
       </g>`;
     });
     wsvg.innerHTML = g;
@@ -209,6 +214,48 @@
     wsvg.addEventListener('click', e => { const el = e.target.closest('.part'); if (el) part(+el.dataset.i); });
     wsvg.addEventListener('focusin', e => { const el = e.target.closest('.part'); if (el) part(+el.dataset.i); });
     part(0);
+
+    // live: every thread "reads" on its own clock and a dot runs down the wire to the board,
+    // then the board sends the screen and the dashboard their own dots.
+    const wires = partEls.map(el => el.querySelector('.wire-p'));
+    const lvs = Object.fromEntries([...wsvg.querySelectorAll('[data-lv]')].map(t => [t.dataset.lv, t]));
+    const dots = [];
+    function send(i, back) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', 4.5); c.setAttribute('class', 'pkt');
+      wsvg.appendChild(c);
+      dots.push({ c, path: wires[i], back, t0: performance.now(), L: wires[i].getTotalLength() });
+    }
+    const jit = (v, d, f) => (v + (Math.random() - .5) * d).toFixed(f);
+    const LIVE = {
+      temp: [1000, () => `${jit(32.88, .12, 2)} °C`],
+      tds: [2000, () => `${jit(0.57, .04, 2)} ppm`],
+      tbd: [2000, () => `${jit(0.6, 1.2, 2).replace('-', '')} ntu`],
+      ec: [2000, () => 'corrected with temp']
+    };
+    let liveOn = false, rafW = 0;
+    const timers = [];
+    function liveStart() {
+      if (liveOn || reduce) return; liveOn = true;
+      Object.entries(LIVE).forEach(([id, [ms, val]], k) => {
+        const i = PARTS.findIndex(p => p.id === id);
+        timers.push(setInterval(() => { lvs[id].textContent = val(); lvs[id].classList.remove('pop'); void lvs[id].getBBox(); lvs[id].classList.add('pop'); send(i, false); }, ms + k * 37));
+      });
+      timers.push(setInterval(() => { send(4, true); lvs.tft.textContent = 'redrawn ' + new Date().toLocaleTimeString('en-GB'); }, 2000));
+      timers.push(setInterval(() => { send(5, true); lvs.wifi.textContent = '↑ readings sent'; }, 4000));
+      (function loop(now) {
+        for (let j = dots.length - 1; j >= 0; j--) {
+          const d = dots[j], q = Math.min(1, (now - d.t0) / 700);
+          const pt = d.path.getPointAtLength((d.back ? 1 - q : q) * d.L);
+          d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+          if (q >= 1) { d.c.remove(); dots.splice(j, 1); }
+        }
+        rafW = requestAnimationFrame(loop);
+      })(performance.now());
+    }
+    function liveStop() { liveOn = false; timers.splice(0).forEach(clearInterval); cancelAnimationFrame(rafW); dots.splice(0).forEach(d => d.c.remove()); }
+        lvs.tft.textContent = 'waiting for data'; lvs.wifi.textContent = 'TechHatchery';
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? liveStart() : liveStop()), { threshold: .15 }).observe(wsvg);
 
     // ---------- 3. the screen ----------
     const tft = $('tft');

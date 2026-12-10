@@ -424,6 +424,9 @@ main .story h2::after { content: none; }
 .v-stats b { display: block; font: 600 2rem/1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
 .v-stats div:first-child b { color: var(--them); font-size: 2.6rem; }
 .v-stats span { font: 500 .7rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.v-stats .v-off { flex-basis: 100%; grid-column: 1 / -1; margin: 0; font: .72rem/1.6 var(--mono); color: var(--muted); }
+.v-stats .v-off i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--you); margin-right: .5rem; vertical-align: 1px; animation: v-blink 1.4s ease-in-out infinite; }
+@keyframes v-blink { 50% { opacity: .25; } }
 .v-frame { position: relative; overflow: hidden; border-radius: 8px; }
 .v-map { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; }
 .v-map.zoomed { cursor: grab; touch-action: none; }

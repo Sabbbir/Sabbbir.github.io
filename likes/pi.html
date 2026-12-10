@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raspberry Pi · ~/likes · Sabbir Ahmed</title>
-  <meta name="description" content="The Raspberry Pi 4 that read Bengali number plates at a gate, and a version you can drive a car past.">
+  <meta name="description" content="The Raspberry Pi 4 that read Bengali number plates at a university gate: a LiDAR in front of the camera lens decides when a bus is close enough to photograph.">
   <meta name="theme-color" content="#0b0b0a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,43 +12,96 @@
   <link rel="stylesheet" href="likes.css">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <style>
-    .gate { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-    .scene { width: 100%; height: auto; display: block; border-radius: 14px; background: #050505; border: 1px solid var(--ink-3); }
-    .scene .road { fill: #151513; }
-    .scene .lane { stroke: #3a3a36; stroke-width: 3; stroke-dasharray: 18 14; }
-    .scene .post { fill: #2a2a27; }
-    .scene .beam { stroke: var(--ember); stroke-width: 2; stroke-dasharray: 3 6; opacity: .35; transition: opacity .15s, stroke-width .15s; }
-    .scene .beam.hit { opacity: 1; stroke-width: 3; }
-    .scene .lidar { fill: var(--ember); }
-    .scene .cam { fill: #d8d4c8; }
-    .scene .flash { fill: #fff; opacity: 0; }
-    .scene .flash.on { animation: flash .35s ease-out; }
-    @keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
-    .scene .pi { fill: #1a7a3a; }
-    .scene .pi-led { fill: #ff3b30; }
-    .scene .pi-led.on { fill: #3bff7a; filter: drop-shadow(0 0 4px #3bff7a); }
+    .gate { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .scene { width: 100%; height: auto; display: block; border-radius: 14px; background: radial-gradient(120% 90% at 85% 20%, #14110f 0%, #050505 60%); border: 1px solid var(--ink-3); }
+    .scene .sky-grid { stroke: #121210; stroke-width: 1; }
+    .scene .road { fill: #141412; }
+    .scene .kerb { fill: #262622; }
+    .scene .lane { stroke: #3a3a36; stroke-width: 3; stroke-dasharray: 22 16; animation: road 1.4s linear infinite; }
+    @keyframes road { to { stroke-dashoffset: -38; } }
+    .scene .pole { fill: #2a2a27; }
+    .scene .house { fill: #1b1b19; stroke: #4a4a44; stroke-width: 1.5; }
+    .scene .hood { fill: #2a2a27; }
+    .scene .cam-body { fill: #d8d4c8; }
+    .scene .lens { fill: #0b0b0a; stroke: #5a5a55; stroke-width: 2; }
+    .scene .lens-glint { fill: #8ab4ff; opacity: .6; }
+    .scene .tf { fill: var(--c); }
+    .scene .tf-eye { fill: #0b0b0a; }
+    .scene .tf-led { fill: #fff; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: .15; } }
+    .scene .beam { stroke: var(--c); stroke-width: 2.2; stroke-dasharray: 2 9; stroke-linecap: round; animation: shoot .45s linear infinite; opacity: .85; }
+    .scene .beam.weak { opacity: .55; }
+    .scene .beam.hit { stroke-width: 3.2; opacity: 1; filter: drop-shadow(0 0 6px var(--c)); }
+    @keyframes shoot { to { stroke-dashoffset: -11; } }
+    .scene .cone { fill: var(--c); opacity: .06; }
+    .scene .spot { fill: var(--c); filter: drop-shadow(0 0 6px var(--c)); }
+    .scene .thr { stroke: var(--paper); stroke-width: 1; stroke-dasharray: 3 3; opacity: .5; }
     .scene .silk { fill: #8d8a80; font: 500 10px var(--mono); }
-    .scene .barrier { fill: var(--ember); transform-box: fill-box; transform-origin: left center; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
-    .scene .barrier.up { transform: rotate(-70deg); }
-    .car-body { transition: none; }
+    .scene .silk.hi { fill: var(--paper); }
+    .scene .cable { fill: none; stroke: #5a5a55; stroke-width: 2; stroke-dasharray: 5 5; animation: flowdash 1.2s linear infinite; }
+    .scene .cable.busy { stroke: var(--c); stroke-width: 2.6; animation-duration: .4s; }
+    .scene .packet { fill: var(--paper); filter: drop-shadow(0 0 5px var(--c)); opacity: 0; }
+    .scene .pi-box { fill: #0e1a12; stroke: #1a7a3a; stroke-width: 1.5; }
+    .scene .pi-chip { fill: #1d1d1b; }
+    .scene .pi-led { fill: #ff3b30; animation: beat 1.2s ease-in-out infinite; }
+    .scene .pi-led.act { fill: #3bff7a; animation: blink .18s steps(2) infinite; }
+    @keyframes beat { 0%, 100% { opacity: .35; } 12% { opacity: 1; } 24% { opacity: .4; } 36% { opacity: .95; } }
+    .scene .flash { fill: #fff; opacity: 0; }
+    .scene .flash.on { animation: flash .4s ease-out; }
+    @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+    .scene .bus-body { fill: #ffd400; }
+    .scene .bus-win { fill: #0b0b0a; opacity: .75; }
+    .scene .plate-s { fill: #f4f1e8; stroke: #0b0b0a; }
+    .scene .wheel { fill: #0b0b0a; }
+    .scene .hub { fill: #3a3a36; }
+    .scene .human { fill: #b9b5aa; }
+    .scene .leg { stroke: #b9b5aa; stroke-width: 4; stroke-linecap: round; transform-box: fill-box; transform-origin: top center; }
+    .scene .walking .leg.a { animation: stride .5s ease-in-out infinite alternate; }
+    .scene .walking .leg.b { animation: stride .5s ease-in-out infinite alternate-reverse; }
+    @keyframes stride { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+
+    .live { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: .5rem 1.2rem; align-items: center; margin-top: 1rem; border: 1px solid var(--ink-3); border-radius: 12px; padding: .8rem 1rem; background: #070707; }
+    .live .num { font: 800 1.5rem/1 var(--display); font-variation-settings: "wdth" 90; font-variant-numeric: tabular-nums; min-width: 5.2ch; }
+    .live .num small { font: 500 .62rem var(--mono); color: var(--dim); margin-left: .25rem; }
+    .live .lab { display: block; font-size: .6rem; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .25rem; }
+    .live .num.ok { color: var(--c); }
+    .live canvas { width: 100%; height: 56px; display: block; }
+    .live .verdict { grid-column: 1 / -1; font-size: .72rem; color: var(--dim); border-top: 1px dashed var(--ink-3); padding-top: .55rem; }
+    .live .verdict b { color: var(--paper); }
+    .live .verdict b.ok { color: var(--c); }
+    .live .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c); margin-right: .45rem; animation: beat 1.2s ease-in-out infinite; vertical-align: 1px; }
+
     .capture { display: grid; gap: 1rem; }
-    .plate-shot { position: relative; aspect-ratio: 16 / 7; border-radius: 12px; background: #1c1c1a; border: 1px solid var(--ink-3); overflow: hidden; display: grid; place-items: center; }
-    .plate-shot .empty { color: var(--dim); font-size: .74rem; }
+    .plate-shot { position: relative; aspect-ratio: 16 / 8; border-radius: 12px; background: #1c1c1a; border: 1px solid var(--ink-3); overflow: hidden; display: grid; place-items: center; }
+    .plate-shot .empty { color: var(--dim); font-size: .74rem; text-align: center; padding: 0 1rem; }
+    .plate-shot .tag { position: absolute; left: .6rem; top: .5rem; font-size: .6rem; color: var(--dim); }
+    .plate-shot.got { background: radial-gradient(80% 90% at 50% 50%, #3a3310 0%, #1c1c1a 75%); }
     .plate {
       position: relative; background: #f4f1e8; color: #0b0b0a; border-radius: 8px; padding: .5rem 1.1rem .45rem;
-      font: 600 clamp(1.1rem, 2.4vw, 1.6rem)/1.25 "Hind Siliguri", sans-serif; text-align: center; border: 3px solid #0b0b0a;
+      font: 600 clamp(1.05rem, 2.2vw, 1.5rem)/1.25 "Hind Siliguri", sans-serif; text-align: center; border: 3px solid #0b0b0a;
       box-shadow: 0 0 0 4px #f4f1e8;
     }
-    .bbox { position: absolute; inset: -12px; border: 2px solid var(--ember); border-radius: 6px; }
-    .bbox span { position: absolute; top: -1.45rem; left: -2px; background: var(--ember); color: var(--ink); font: 600 .66rem var(--mono); padding: .1rem .4rem; border-radius: 4px 4px 4px 0; white-space: nowrap; }
+    .bbox { position: absolute; inset: -12px; border: 2px solid var(--c); border-radius: 6px; }
+    .bbox span { position: absolute; top: -1.45rem; left: -2px; background: var(--c); color: var(--ink); font: 600 .66rem var(--mono); padding: .1rem .4rem; border-radius: 4px 4px 4px 0; white-space: nowrap; }
     .read { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border: 1px solid var(--ink-3); border-radius: 12px; padding: .9rem 1rem; }
-    .read b { font: 600 1.3rem "Hind Siliguri", sans-serif; color: var(--ember); }
-    .read span { font-size: .7rem; color: var(--dim); }
+    .read b { font: 600 1.25rem "Hind Siliguri", sans-serif; color: var(--c); }
+    .read span { font-size: .7rem; color: var(--dim); text-align: right; }
+
+    .steps-l { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; counter-reset: s; }
+    .steps-l li { counter-increment: s; border: 1px solid var(--ink-3); border-radius: 12px; padding: .9rem 1rem; transition: border-color .25s, background .25s, transform .25s; }
+    .steps-l li::before { content: "0" counter(s); display: block; font: 800 1.1rem var(--display); color: var(--dim); margin-bottom: .35rem; transition: color .25s; }
+    .steps-l li b { display: block; font: 800 1rem/1.15 var(--display); font-variation-settings: "wdth" 105; text-transform: uppercase; margin-bottom: .35rem; }
+    .steps-l li p { margin: 0; font-size: .72rem; line-height: 1.6; color: #cfccc2; }
+    .steps-l li.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); transform: translateY(-3px); }
+    .steps-l li.on::before { color: var(--c); }
+
     .whyl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .whyl div { border-left: 3px solid var(--ember); padding: .2rem 0 .2rem 1rem; }
+    .whyl div { border-left: 3px solid var(--c); padding: .2rem 0 .2rem 1rem; }
     .whyl h3 { margin: 0 0 .4rem; font: 800 1.2rem var(--display); font-variation-settings: "wdth" 110; text-transform: uppercase; }
     .whyl p { margin: 0; font-size: .8rem; color: var(--paper); }
-    @media (max-width: 900px) { .gate { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .gate { grid-template-columns: 1fr; } .steps-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .live { grid-template-columns: auto auto; } .live canvas { grid-column: 1 / -1; } }
+    @media (prefers-reduced-motion: reduce) { .scene .lane, .scene .beam, .scene .cable, .scene .pi-led, .scene .tf-led, .live .dot { animation: none; } }
   </style>
 </head>
 <body class="p-pi" data-page="pi">
@@ -59,35 +112,48 @@
         <div>
           <p class="kicker">03 / 04 · like</p>
           <h1 class="mega longer">Rasp<span class="out">berry</span> Pi</h1>
-          <p class="lede">From January to May 2024, a Raspberry Pi 4 of ours sat at a gate at JUST and read Bengali number plates: a camera, a LiDAR sensor and YOLOv8, running at the edge with no server behind it. This is how we built it.</p>
+          <p class="lede">From January to May 2024, a Raspberry Pi 4 of ours sat at a gate at JUST and read Bengali number plates. A LiDAR sensor sits right in front of the camera lens, always pointed at the road. When a bus comes close enough, it fires the camera, and the Pi next to it finds the plate with YOLOv8 and reads it. No server behind it. This was our university project.</p>
         </div>
-        <p class="hero-side">board <b>Pi 4</b><br>model <b>YOLOv8</b><br>plate accuracy <b>96.2%</b></p>
+        <p class="hero-side">board <b>Pi 4</b><br>trigger <b>TFMini LiDAR</b><br>model <b>YOLOv8</b><br>plate accuracy <b>96.2%</b></p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
         <div class="section-head rv">
-          <h2>Drive a car past it</h2>
-          <span class="hint">the camera sleeps until the LiDAR beam breaks</span>
+          <h2>The gate, running</h2>
+          <span class="hint">the LiDAR never stops. the camera only fires for a bus.</span>
         </div>
         <div class="gate">
           <div class="rv">
-            <svg class="scene" id="scene" viewBox="0 0 640 300" role="img" aria-label="A gate with a LiDAR beam across the lane and a camera on a post."></svg>
+            <svg class="scene" id="scene" viewBox="0 0 720 350" role="img" aria-label="A road seen from the side. On a pole at the gate is one box holding a camera with a LiDAR sensor in front of its lens, aimed down at the road. A Raspberry Pi sits at the foot of the pole, connected by a cable."></svg>
             <div class="board-controls">
-              <button class="btn" id="go" type="button">🚗 Send a car</button>
-              <button class="btn ghost" id="auto" type="button">Rush hour</button>
+              <button class="btn" id="go-bus" type="button">🚌 Send a bus</button>
+              <button class="btn ghost" id="go-walk" type="button">🚶 Send a person</button>
+              <button class="btn ghost" id="pause" type="button">Pause traffic</button>
+            </div>
+            <div class="live" aria-live="off">
+              <div><span class="lab"><i class="dot"></i>distance</span><span class="num" id="lv-d">—<small>cm</small></span></div>
+              <div><span class="lab">strength</span><span class="num" id="lv-s">—</span></div>
+              <canvas id="lv-graph" width="600" height="112" aria-label="Live graph of LiDAR strength over the last few seconds, with the 500 threshold line"></canvas>
+              <p class="verdict" id="lv-v">The rule from my <code>us.py</code>: <b>distance &lt; 500</b> and <b>strength &gt; 500</b> fires the camera.</p>
             </div>
           </div>
           <div class="capture rv">
-            <div class="plate-shot" id="shot"><span class="empty">camera idle · no frame captured</span></div>
-            <div class="read"><b id="text">—</b><span id="conf">waiting for a car</span></div>
+            <div class="plate-shot" id="shot"><span class="tag">camera</span><span class="empty">idle · nothing has crossed the threshold yet</span></div>
+            <div class="read"><b id="text">—</b><span id="conf">waiting for a bus</span></div>
             <div class="panel">
               <div class="panel-top"><i></i><i></i><i></i><span>pi@gate:~/lpr</span><span class="right">demo log</span></div>
-              <div class="panel-body log" id="log" style="height:170px" aria-live="polite"></div>
+              <div class="panel-body log" id="log" style="height:200px" aria-live="polite"></div>
             </div>
           </div>
         </div>
+        <ol class="steps-l rv" id="steps">
+          <li data-s="0"><b>The LiDAR watches</b><p>It sits in front of the lens and shoots a laser at the road about ten times a second. Each reading is a distance and how strong the echo came back.</p></li>
+          <li data-s="1"><b>Strength sorts it</b><p>A person reflects a weak echo, so nothing happens. A bus is a big flat wall of metal and glass, and the echo jumps well over the threshold.</p></li>
+          <li data-s="2"><b>Close enough, shoot</b><p>Once the bus is also nearer than 500 cm, the sensor fires the camera, which takes one photo of the front.</p></li>
+          <li data-s="3"><b>The Pi reads it</b><p>The photo goes down the cable to the Pi beside the pole. YOLOv8 finds the plate, and we get the plate number as text.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -95,7 +161,7 @@
       <div class="wrap">
         <div class="section-head rv"><h2>Why it was built this way</h2></div>
         <div class="whyl">
-          <div class="rv"><h3>LiDAR first</h3><p>Running YOLO on every frame would cook a Pi 4. A cheap LiDAR watches the lane, and the camera and model only wake up when something actually crosses it. In my <code>us.py</code> that rule is one line: <code>distance &lt; 500 and strength &gt; 500</code>.</p></div>
+          <div class="rv"><h3>LiDAR first</h3><p>Running YOLO on every frame would cook a Pi 4. Mounting the LiDAR on the camera means it sees exactly what the lens sees, and the camera and model only wake up when it says so. In my <code>us.py</code> that rule is one line: <code>distance &lt; 500 and strength &gt; 500</code>.</p></div>
           <div class="rv"><h3>Our own data</h3><p>There wasn't a good Bengali plate dataset, so we collected and annotated our own, in both YOLO and COCO formats.</p></div>
           <div class="rv"><h3>Edge, not cloud</h3><p>Campus internet isn't something you bet a gate on. Detection, reading and logging all run on the board, and a Django app shows the results.</p></div>
         </div>
@@ -122,98 +188,244 @@
   <script>
   (function () {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scene = document.getElementById('scene');
-    scene.innerHTML = `
-      <rect class="road" x="0" y="150" width="640" height="110"/>
-      <line class="lane" x1="0" y1="205" x2="640" y2="205"/>
-      <rect class="post" x="392" y="70" width="10" height="190"/>
-      <rect class="cam" x="372" y="62" width="40" height="18" rx="3"/>
-      <circle cx="372" cy="71" r="5" fill="#0b0b0a"/>
-      <polygon class="flash" id="flash" points="368,71 240,150 240,260 300,260"/>
-      <rect class="post" x="440" y="140" width="8" height="120"/>
-      <rect class="lidar" x="436" y="210" width="16" height="12" rx="2"/>
-      <line class="beam" id="beam" x1="436" y1="216" x2="0" y2="216" />
-      <rect class="pi" x="466" y="226" width="56" height="34" rx="3"/>
-      <circle class="pi-led" id="pi-led" cx="512" cy="234" r="3"/>
-      <text class="silk" x="470" y="276">Pi 4</text>
-      <text class="silk" x="378" y="56">camera</text>
-      <text class="silk" x="430" y="132">LiDAR</text>
-      <rect class="post" x="560" y="150" width="14" height="110"/>
-      <rect class="barrier" id="barrier" x="574" y="158" width="66" height="9" rx="3"/>
-      <g id="car" transform="translate(-200 0)">
-        <rect class="car-body" id="car-body" x="0" y="168" width="150" height="46" rx="10"/>
-        <path d="M24 168 L46 140 H104 L128 168 Z" fill="#0b0b0a" opacity=".5"/>
-        <rect x="132" y="186" width="18" height="10" rx="2" fill="#f4f1e8"/>
-        <circle cx="34" cy="216" r="14" fill="#0b0b0a"/><circle cx="116" cy="216" r="14" fill="#0b0b0a"/>
-        <circle cx="34" cy="216" r="6" fill="#3a3a36"/><circle cx="116" cy="216" r="6" fill="#3a3a36"/>
-      </g>`;
-    const car = document.getElementById('car'), carBody = document.getElementById('car-body');
-    const beam = document.getElementById('beam'), flash = document.getElementById('flash');
-    const led = document.getElementById('pi-led'), barrier = document.getElementById('barrier');
-    const shot = document.getElementById('shot'), text = document.getElementById('text'), conf = document.getElementById('conf');
-    const logEl = document.getElementById('log');
-    const log = (t, c) => { const d = document.createElement('div'); if (c) d.className = c; d.textContent = t; logEl.appendChild(d); while (logEl.children.length > 60) logEl.firstChild.remove(); logEl.scrollTop = logEl.scrollHeight; };
+    const $ = id => document.getElementById(id);
+    const NS = 'http://www.w3.org/2000/svg';
+    const scene = $('scene');
 
-    // Bangladeshi plate: "<city> <class letter>\n<2 digits>-<4 digits>" in Bengali numerals
+    // Geometry. The sensor box sits on a pole at the gate and looks down the road.
+    const S = { x: 540, y: 196 };          // LiDAR window
+    const G = { x: 40, y: 300 };           // where the beam lands on empty road
+    const RANGE = 1200;                    // cm at the far end of the beam (empty road)
+    const THR_D = 500, THR_S = 500;        // us.py: distance < 500 and strength > 500
+    const ROAD = 300;
+    const tThr = THR_D / RANGE;
+    const thrX = S.x + (G.x - S.x) * tThr, thrY = S.y + (G.y - S.y) * tThr;
+    const ang = Math.atan2(G.y - S.y, G.x - S.x) * 180 / Math.PI + 180;   // tilt of the box
+
+    let grid = '';
+    for (let x = 0; x <= 720; x += 40) grid += `<line class="sky-grid" x1="${x}" y1="0" x2="${x}" y2="${ROAD - 20}"/>`;
+    scene.innerHTML = `
+      ${grid}
+      <rect class="kerb" x="0" y="${ROAD - 22}" width="720" height="8"/>
+      <rect class="road" x="0" y="${ROAD - 14}" width="720" height="44"/>
+      <line class="lane" x1="0" y1="${ROAD + 12}" x2="720" y2="${ROAD + 12}"/>
+      <rect class="pole" x="566" y="${S.y + 8}" width="9" height="${ROAD - S.y - 8}"/>
+      <polygon class="cone" id="cone" points="${S.x},${S.y - 3} ${G.x},${G.y - 16} ${G.x},${G.y + 10} ${S.x},${S.y + 3}"/>
+      <line class="beam" id="beam" x1="${S.x}" y1="${S.y}" x2="${G.x}" y2="${G.y}"/>
+      <circle class="spot" id="spot" cx="${G.x}" cy="${G.y}" r="4"/>
+      <line class="thr" x1="${thrX}" y1="${thrY}" x2="${thrX}" y2="${ROAD + 30}"/>
+      <text class="silk hi" x="${thrX}" y="${ROAD + 42}" text-anchor="middle">500 cm from the sensor</text>
+      <polygon class="flash" id="flash" points="${S.x - 6},${S.y - 12} 180,${S.y - 70} 180,${ROAD} 360,${ROAD}"/>
+      <g id="actors"></g>
+      <g transform="rotate(${ang.toFixed(1)} ${S.x} ${S.y})">
+        <rect class="hood" x="${S.x - 6}" y="${S.y - 30}" width="104" height="7" rx="2"/>
+        <rect class="house" x="${S.x - 2}" y="${S.y - 24}" width="96" height="42" rx="6"/>
+        <rect class="cam-body" x="${S.x + 30}" y="${S.y - 16}" width="56" height="27" rx="4"/>
+        <circle class="lens" cx="${S.x + 30}" cy="${S.y - 2.5}" r="12"/>
+        <circle class="lens-glint" cx="${S.x + 26}" cy="${S.y - 7}" r="3"/>
+        <rect class="tf" x="${S.x}" y="${S.y - 10}" width="16" height="20" rx="2"/>
+        <circle class="tf-eye" cx="${S.x + 4}" cy="${S.y - 4}" r="3"/>
+        <circle class="tf-eye" cx="${S.x + 4}" cy="${S.y + 4}" r="3"/>
+        <circle class="tf-led" cx="${S.x + 12}" cy="${S.y - 6}" r="1.4"/>
+      </g>
+      <text class="silk hi" x="${S.x + 100}" y="${S.y - 86}" text-anchor="end">camera + LiDAR</text>
+      <text class="silk" x="${S.x + 100}" y="${S.y - 73}" text-anchor="end">one box, LiDAR on the lens</text>
+      <path class="thr" d="M${S.x + 60} ${S.y - 66} L${S.x + 50} ${S.y - 28}"/>
+      <path class="cable" id="cable" d="M${S.x + 56} ${S.y + 14} C ${S.x + 64} ${S.y + 60}, 700 ${ROAD - 110}, 680 ${ROAD - 56}"/>
+      <circle class="packet" id="packet" r="5"/>
+      <rect class="pi-box" x="618" y="${ROAD - 56}" width="88" height="40" rx="5"/>
+      <rect class="pi-chip" x="632" y="${ROAD - 46}" width="22" height="20" rx="2"/>
+      <circle class="pi-led" id="pi-led" cx="694" cy="${ROAD - 48}" r="3.2"/>
+      <text class="silk hi" x="660" y="${ROAD - 30}">Pi 4</text>
+      <text class="silk" x="618" y="${ROAD - 62}">beside the pole</text>`;
+
+    const beam = $('beam'), spot = $('spot'), cone = $('cone'), flash = $('flash');
+    const actorsG = $('actors'), cable = $('cable'), packet = $('packet'), piLed = $('pi-led');
+    const shot = $('shot'), text = $('text'), conf = $('conf'), logEl = $('log');
+    const lvD = $('lv-d'), lvS = $('lv-s'), lvV = $('lv-v'), cv = $('lv-graph'), cx = cv.getContext('2d');
+    const steps = [...$('steps').children];
+    const log = (t, c) => { const d = document.createElement('div'); if (c) d.className = c; d.textContent = t; logEl.appendChild(d); while (logEl.children.length > 60) logEl.firstChild.remove(); logEl.scrollTop = logEl.scrollHeight; };
+    const step = i => steps.forEach((li, j) => li.classList.toggle('on', j === i));
+    const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+    const css = getComputedStyle(document.body);
+    const C = css.getPropertyValue('--c').trim() || '#ff3366';
+
+    // Bangladeshi plate: "<city>-<class letter>" over "<2 digits>-<4 digits>" in Bengali numerals
     const CITY = ['ঢাকা মেট্রো', 'যশোর', 'খুলনা মেট্রো', 'চট্ট মেট্রো', 'রাজশাহী'];
-    const CLS = ['ক', 'খ', 'গ', 'ঘ', 'চ', 'ল'];
+    const CLS = ['ক', 'খ', 'গ', 'ঘ', 'চ', 'ব'];
     const BN = '০১২৩৪৫৬৭৮৯';
     const bn = n => String(n).split('').map(d => BN[+d]).join('');
-    const COLORS = ['#c8ff00', '#4d8dff', '#ffd400', '#ff2e88', '#00e0c6', '#f4f1e8'];
     const pick = a => a[Math.floor(Math.random() * a.length)];
 
-    let busy = false;
-    const anim = (from, to, dur) => new Promise(res => {
-      if (reduce) { car.setAttribute('transform', `translate(${to} 0)`); return res(); }
-      const t0 = performance.now();
-      (function step(now) {
-        const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        car.setAttribute('transform', `translate(${from + (to - from) * e} 0)`);
-        p < 1 ? requestAnimationFrame(step) : res();
-      })(t0);
-    });
+    // ---- actors ----
+    const actors = [];
+    function add(kind) {
+      const g = document.createElementNS(NS, 'g');
+      let a;
+      if (kind === 'bus') {
+        a = { kind, w: 250, top: ROAD - 128, bot: ROAD + 6, x: -270, v: 115, strength: 1500 + Math.random() * 600 };
+        g.innerHTML = `
+          <rect class="bus-body" x="0" y="${a.top}" width="${a.w}" height="${a.bot - a.top - 14}" rx="12"/>
+          ${[0, 1, 2, 3, 4].map(i => `<rect class="bus-win" x="${14 + i * 40}" y="${a.top + 12}" width="32" height="36" rx="4"/>`).join('')}
+          <rect class="bus-win" x="${a.w - 34}" y="${a.top + 10}" width="28" height="56" rx="5"/>
+          <rect class="plate-s" x="${a.w - 30}" y="${a.bot - 48}" width="26" height="14" rx="2"/>
+          <circle class="wheel" cx="52" cy="${a.bot - 12}" r="18"/><circle class="hub" cx="52" cy="${a.bot - 12}" r="7"/>
+          <circle class="wheel" cx="${a.w - 58}" cy="${a.bot - 12}" r="18"/><circle class="hub" cx="${a.w - 58}" cy="${a.bot - 12}" r="7"/>`;
+      } else {
+        a = { kind, w: 18, top: ROAD - 74, bot: ROAD, x: -30, v: 42, strength: 170 + Math.random() * 190 };
+        g.innerHTML = `
+          <circle class="human" cx="9" cy="${a.top + 8}" r="8"/>
+          <rect class="human" x="3" y="${a.top + 18}" width="12" height="28" rx="5"/>
+          <line class="leg a" x1="7" y1="${a.top + 44}" x2="7" y2="${a.bot - 2}"/>
+          <line class="leg b" x1="11" y1="${a.top + 44}" x2="11" y2="${a.bot - 2}"/>`;
+        g.classList.add('walking');
+      }
+      a.el = g; a.said = false; a.fired = false;
+      actorsG.appendChild(g);
+      actors.push(a);
+      return a;
+    }
 
-    async function drive() {
-      if (busy) return; busy = true;
-      const plateTop = `${pick(CITY)}-${pick(CLS)}`;
-      const plateNum = `${bn(String(11 + Math.floor(Math.random() * 88)))}-${bn(String(1000 + Math.floor(Math.random() * 9000)))}`;
-      carBody.setAttribute('fill', pick(COLORS));
-      shot.innerHTML = '<span class="empty">camera idle · no frame captured</span>';
-      text.textContent = '—'; conf.textContent = 'car approaching';
-      log('lidar: lane clear (4.8 m)', 'd');
-      await anim(-200, 285, 1400);
-      beam.classList.add('hit');
-      log('lidar: object at 1.9 m → TRIGGER', 'c');
-      led.classList.add('on');
+    // Where does the beam stop? Walk along it from the sensor and find the first actor it touches.
+    const beamY = x => S.y + (G.y - S.y) * (S.x - x) / (S.x - G.x);
+    function hit() {
+      let best = { t: 1, a: null };
+      for (const a of actors) {
+        const x0 = a.x, x1 = a.x + a.w;
+        if (x1 < G.x || x0 > S.x - 10) continue;
+        const fy = beamY(Math.min(x1, S.x - 10));
+        let hx = null;
+        if (fy >= a.top && fy <= a.bot) hx = Math.min(x1, S.x - 10);
+        else if (fy < a.top) {   // passes over the front, comes down onto the roof
+          const xr = S.x - (a.top - S.y) * (S.x - G.x) / (G.y - S.y);
+          if (xr >= x0 && xr <= x1) hx = xr;
+        }
+        if (hx == null) continue;
+        const t = (S.x - hx) / (S.x - G.x);
+        if (t < best.t) best = { t, a };
+      }
+      return best;
+    }
+
+    // ---- live readings, about 10 per second ----
+    const hist = [];
+    let reading = { d: RANGE, s: 80, a: null };
+    function sample() {
+      const h = hit();
+      const d = Math.round(h.t * RANGE + (Math.random() - .5) * 6);
+      const s = Math.round(h.a ? h.a.strength + (Math.random() - .5) * 120 : 70 + Math.random() * 40);
+      reading = { d, s, a: h.a };
+      hist.push(s); if (hist.length > 90) hist.shift();
+      lvD.innerHTML = `${d}<small>cm</small>`; lvD.classList.toggle('ok', d < THR_D);
+      lvS.textContent = s; lvS.classList.toggle('ok', s > THR_S);
+      const a = h.a;
+      if (!a) { lvV.innerHTML = 'Empty road: the beam lands on the asphalt, far away, with a weak echo. <b>Camera off.</b>'; if (!busy) step(0); }
+      else if (s <= THR_S) {
+        lvV.innerHTML = `Something at <b>${d} cm</b>, but strength <b>${s}</b> is under 500. Too weak to be a bus. <b>Camera stays off.</b>`;
+        if (!busy) step(1);
+        if (!a.said) { a.said = true; log(`lidar: ${d}cm  strength ${s} → under 500, ignored`, 'd'); }
+      } else if (d >= THR_D) {
+        lvV.innerHTML = `Strength <b class="ok">${s}</b> says it's big. Distance <b>${d} cm</b> is still over 500. <b>Waiting…</b>`;
+        if (!busy) step(1);
+        if (!a.said) { a.said = true; log(`lidar: strong echo (${s}) at ${d}cm, waiting for < 500`, 'd'); }
+      } else {
+        lvV.innerHTML = `<b class="ok">distance ${d} &lt; 500 and strength ${s} &gt; 500 → True.</b> Fire the camera.`;
+        if (!a.fired) { a.fired = true; capture(a, d, s); }
+      }
+      draw();
+    }
+
+    function draw() {
+      const w = cv.width, h = cv.height, max = 2400;
+      cx.clearRect(0, 0, w, h);
+      const y = v => h - 6 - (Math.min(v, max) / max) * (h - 12);
+      cx.strokeStyle = 'rgba(244,241,232,.45)'; cx.setLineDash([4, 4]); cx.lineWidth = 1.5;
+      cx.beginPath(); cx.moveTo(0, y(THR_S)); cx.lineTo(w, y(THR_S)); cx.stroke(); cx.setLineDash([]);
+      cx.fillStyle = 'rgba(244,241,232,.55)'; cx.font = '18px ui-monospace, monospace'; cx.fillText('500', 6, y(THR_S) - 6);
+      const dx = w / 89;
+      cx.beginPath();
+      hist.forEach((v, i) => { const X = w - (hist.length - 1 - i) * dx; i ? cx.lineTo(X, y(v)) : cx.moveTo(X, y(v)); });
+      cx.strokeStyle = C; cx.lineWidth = 3; cx.lineJoin = 'round'; cx.stroke();
+      if (hist.length) { const v = hist[hist.length - 1]; cx.fillStyle = C; cx.beginPath(); cx.arc(w - 4, y(v), 5, 0, 7); cx.fill(); }
+    }
+
+    // ---- one capture ----
+    let busy = false;
+    async function capture(a, d, s) {
+      busy = true;
+      log(`lidar: ${d}cm  strength ${s} → True. TRIGGER`, 'c');
+      step(2);
       flash.classList.remove('on'); void flash.getBBox(); flash.classList.add('on');
-      log('camera: frame captured', 'd');
-      await wait(350);
-      const ms = 80 + Math.floor(Math.random() * 60);
-      const c = (.9 + Math.random() * .09).toFixed(2);
-      shot.innerHTML = `<div class="plate">${plateTop}<br>${plateNum}<div class="bbox"><span>plate ${c}</span></div></div>`;
+      log('camera: 1 frame captured', 'd');
+      shot.classList.remove('got');
+      shot.innerHTML = '<span class="tag">camera</span><span class="empty">frame captured · sending to the Pi…</span>';
+      // the photo travels down the cable to the Pi
+      step(3);
+      cable.classList.add('busy');
+      const L = cable.getTotalLength();
+      packet.style.opacity = 1;
+      await new Promise(res => {
+        if (reduce) return res();
+        const t0 = performance.now();
+        (function f(now) {
+          const q = Math.min(1, (now - t0) / 650), p = cable.getPointAtLength(q * L);
+          packet.setAttribute('cx', p.x); packet.setAttribute('cy', p.y);
+          q < 1 ? requestAnimationFrame(f) : res();
+        })(t0);
+      });
+      packet.style.opacity = 0;
+      cable.classList.remove('busy');
+      piLed.classList.add('act');
+      const top = `${pick(CITY)}-${pick(CLS)}`;
+      const num = `${bn(11 + Math.floor(Math.random() * 88))}-${bn(1000 + Math.floor(Math.random() * 9000))}`;
+      const ms = 80 + Math.floor(Math.random() * 60), c = (.9 + Math.random() * .09).toFixed(2);
+      await wait(250);
+      shot.classList.add('got');
+      shot.innerHTML = `<span class="tag">camera → Pi</span><div class="plate">${top}<br>${num}<div class="bbox"><span>plate ${c}</span></div></div>`;
       log(`yolov8: plate found, conf ${c} (${ms} ms)`, 'c');
-      await wait(400);
-      text.textContent = `${plateTop} ${plateNum}`;
+      await wait(450);
+      text.textContent = `${top} ${num}`;
       conf.textContent = 'read on the Pi';
-      log(`ocr: ${plateTop} ${plateNum}`, 'w');
-      log('django: entry logged · barrier up', 'd');
-      barrier.classList.add('up');
-      await wait(500);
-      beam.classList.remove('hit');
-      await anim(285, 700, 1200);
-      barrier.classList.remove('up'); led.classList.remove('on');
-      log('camera: back to sleep', 'd');
+      log(`plate: ${top} ${num}`, 'w');
+      log('saved on the Pi · camera back to sleep', 'd');
+      await wait(600);
+      piLed.classList.remove('act');
       busy = false;
     }
-    document.getElementById('go').addEventListener('click', drive);
-    let rush = null;
-    const autoBtn = document.getElementById('auto');
-    autoBtn.addEventListener('click', () => {
-      if (rush) { clearInterval(rush); rush = null; autoBtn.textContent = 'Rush hour'; return; }
-      autoBtn.textContent = 'Stop traffic'; drive();
-      rush = setInterval(drive, 900);
-    });
-    log('lpr service started · waiting on lidar', 'd');
+
+    // ---- the loop ----
+    let last = performance.now(), acc = 0, running = false, raf = 0, traffic = !reduce, nextAuto = 0, n = 0;
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      for (const a of actors) { a.x += a.v * dt; a.el.setAttribute('transform', `translate(${a.x.toFixed(1)} 0)`); }
+      for (let i = actors.length - 1; i >= 0; i--) if (actors[i].x > 740) { actors[i].el.remove(); actors.splice(i, 1); }
+      const h = hit();
+      const ex = S.x + (G.x - S.x) * h.t, ey = S.y + (G.y - S.y) * h.t;
+      beam.setAttribute('x2', ex.toFixed(1)); beam.setAttribute('y2', ey.toFixed(1));
+      spot.setAttribute('cx', ex.toFixed(1)); spot.setAttribute('cy', ey.toFixed(1));
+      cone.setAttribute('points', `${S.x},${S.y - 3} ${ex},${ey - 16 * h.t} ${ex},${ey + 10 * h.t} ${S.x},${S.y + 3}`);
+      beam.classList.toggle('hit', !!h.a && h.a.kind === 'bus');
+      beam.classList.toggle('weak', !h.a);
+      acc += dt;
+      if (acc >= .1) { acc = 0; sample(); }
+      if (traffic && now > nextAuto && actors.length < 3) {
+        // mostly buses, a person now and then
+        add(n++ % 3 === 1 ? 'walk' : 'bus');
+        nextAuto = now + 4200 + Math.random() * 2600;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: .1 }).observe(scene);
+
+    $('go-bus').addEventListener('click', () => { add('bus'); start(); });
+    $('go-walk').addEventListener('click', () => { add('walk'); start(); });
+    const pb = $('pause');
+    pb.textContent = traffic ? 'Pause traffic' : 'Start traffic';
+    pb.addEventListener('click', () => { traffic = !traffic; nextAuto = 0; pb.textContent = traffic ? 'Pause traffic' : 'Start traffic'; });
+    log('lpr service started · lidar on /dev/ttyACM0', 'd');
+    step(0); draw();
   })();
   </script>
 </body>
