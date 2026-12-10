@@ -480,7 +480,7 @@ main .story h2::after { content: none; }
 .v-key .k-you { background: var(--you); margin-left: .6rem; box-shadow: 0 0 0 3px color-mix(in srgb, var(--you) 30%, transparent); }
 @media (max-width: 560px) {
   .visitors { padding: 1rem .9rem .9rem; }
-  .v-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+  .v-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
   .v-stats b, .v-stats div:first-child b { font-size: 1.35rem; }
   .v-stats span { font-size: .55rem; letter-spacing: .04em; }
 }

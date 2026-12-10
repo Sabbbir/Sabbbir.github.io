@@ -41,7 +41,7 @@ const LIKES = [
   const foot = document.getElementById('lk-foot');
   if (foot) {
     foot.className = 'lk-foot';
-    foot.innerHTML = `<span>~/likes · the off-the-clock part of <a href="../index.html">sabbbir.github.io</a></span><span>made in a terminal, mostly</span>`;
+    foot.innerHTML = `<span>~/likes · the off-the-clock part of <a href="../index.html">sabbbir.github.io</a></span>`;
   }
 
   // ---- marquee: duplicate the track so the loop is seamless ----

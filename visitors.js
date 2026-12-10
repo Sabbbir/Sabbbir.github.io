@@ -119,7 +119,7 @@
     }
     const countries = new Set(data.places.map(p => p.cc).filter(Boolean)).size;
     // stats
-    const stats = [['pageviews', data.views || data.total], ['visitors', data.total], ['countries', countries], ['continents', Object.keys(byCont).filter(c => CONT[c]).length]];
+    const stats = [['views', data.views || data.total], ['countries', countries], ['continents', Object.keys(byCont).filter(c => CONT[c]).length]];
     const st = box.querySelector('#v-stats');
     if (data.offline) {
       st.innerHTML = stats.map(([l]) => `<div><b>—</b><span>${l}</span></div>`).join('');
