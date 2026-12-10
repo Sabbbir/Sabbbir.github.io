@@ -30,6 +30,10 @@ const CONTENT = {
     "Outside research, I teach machine learning labs to undergraduates and like building things with cameras and microcontrollers, mostly from a Linux terminal. <a href=\"likes/\">That side of me lives here</a>."
   ],
 
+  // Visitor world map at the bottom of the homepage. Paste the address of the
+  // Cloudflare Worker from visitor-counter/ here. Leave "" to hide the map.
+  visitors: { endpoint: "" },
+
   // Set to "" to hide.
   announcement: "I'm applying for <strong>PhD positions</strong> in computer vision and multimodal learning. If my work sounds relevant to your group, <a href=\"contact.html\">please get in touch</a>.",
 
