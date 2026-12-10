@@ -1,13 +1,11 @@
 // ============================================================
 // Everything on the site comes from this file.
-// Edit it to update your bio, news, papers, projects and CV.
 // Text fields accept simple HTML (<a>, <strong>, <em>).
 // ============================================================
 const CONTENT = {
   profile: {
     name: "Sabbir Ahmed",
-    title: "M.Sc. student · ML researcher",
-    affiliation: "Jashore University of Science and Technology",
+    title: "M.Sc. student, JUST",
     location: "Jashore, Bangladesh",
     email: "sabbir.ahmed.cse19.just@gmail.com",
     photo: "assets/dp.jpg",
@@ -19,176 +17,133 @@ const CONTENT = {
       { label: "LinkedIn", url: "https://www.linkedin.com/in/sabbbir-ahmed1925/", icon: "linkedin" },
       { label: "Kaggle", url: "https://www.kaggle.com/sabbbirr", icon: "kaggle" },
       { label: "Hugging Face", url: "https://huggingface.co/sabbbbir", icon: "huggingface" }
-      // Add Google Scholar once you have a profile:
       // { label: "Google Scholar", url: "https://scholar.google.com/citations?user=XXXX", icon: "scholar" },
     ]
   },
 
-  // Short bio on the homepage. Two or three short paragraphs is plenty.
-  bio: [
-    "I'm an M.Sc. student in Computer Science and Engineering at <a href=\"https://just.edu.bd/\">Jashore University of Science and Technology</a>, where I also teach machine learning labs.",
-    "I study how models learn from data. At the <strong>Visual Machine Intelligence Lab</strong> with Dr. A F M Shahab Uddin, I work on image mixing augmentation and generalization. With <strong>Dr. Nur Ahmed</strong> (MIT / University of Arkansas) at the Bangladesh Computational Social Science Lab, I fine-tune and run large language models to study institutional discourse at scale. My master's thesis is on robust fine-tuning and alignment of LLMs."
+  // Homepage intro. Write it the way you'd introduce yourself to a professor
+  // over coffee: what you care about, what you're doing now. No lists.
+  intro: [
+    "I'm a master's student in computer science at Jashore University of Science and Technology in Bangladesh. I'm interested in how training data shapes what a model learns, and why some ways of creating or curating that data help while others quietly hurt.",
+    "Right now I'm coming at this from two sides. With <a href=\"research.html#image-mixing\">Dr. A F M Shahab Uddin</a>, I'm testing what image-mixing augmentations like CutMix actually teach vision models. With <a href=\"research.html#discourse\">Dr. Nur Ahmed</a> (MIT / University of Arkansas), I fine-tune large language models to read millions of tweets from U.S. universities for a social-science study. My master's thesis asks how to make that kind of fine-tuning more robust.",
+    "Outside research, I teach machine learning labs to undergraduates and like building things with cameras and microcontrollers."
   ],
 
-  // Shown as a highlighted line under the bio. Set to "" to hide.
-  announcement: "I'm looking for <strong>PhD positions</strong> in computer vision and multimodal learning. If you think we'd be a good fit, <a href=\"mailto:sabbir.ahmed.cse19.just@gmail.com\">I'd love to hear from you</a>.",
+  // Set to "" to hide.
+  announcement: "I'm applying for <strong>PhD positions</strong> in computer vision and multimodal learning. If my work sounds relevant to your group, <a href=\"mailto:sabbir.ahmed.cse19.just@gmail.com\">please get in touch</a>.",
 
-  interests: [
-    "Computer vision",
-    "Vision-language models",
-    "Multimodal learning",
-    "Data augmentation and generalization",
-    "Fine-tuning and alignment of LLMs"
-  ],
-
-  // Newest first. Keep each item to one line.
-  news: [
-    { date: "2025", text: "Awarded the <strong>Asian Development Bank Scholarship</strong> for graduate studies." },
-    { date: "2025", text: "Finished my B.Sc. in CSE at JUST and started the M.Sc. program." },
-    { date: "Feb 2025", text: "Network operations internship at BdREN." },
-    { date: "Oct 2024", text: "Started as a teaching assistant for ML, Data Structures and IoT labs at JUST." },
-    { date: "Jul 2024", text: "Joined the Bangladesh Computational Social Science Lab as a research assistant." },
-    { date: "2023", text: "Joined the Visual Machine Intelligence Lab at JUST." },
-    { date: "2023", text: "Team Entergalactic reached the second round of the <strong>NASA Space Apps Challenge</strong>." },
-    { date: "Aug 2022", text: "Attended the Erasmus+ MELBU Summer School at the University of Leipzig." }
-  ],
-
-  // Papers and preprints. "me" is bolded automatically in the author list.
-  // links: add { label: "arXiv", url: "..." }, { label: "code", url: "..." } as they appear.
-  papers: [
+  // Research, newest/most important first. Shown as cards on the homepage
+  // and as longer write-ups on the Research page.
+  //   meta: small grey line under the card.
+//   art: picture on the card (mix, discourse, align, seg). To use a real
+  //        figure instead, set image: "assets/your-figure.png".
+  work: [
     {
-      title: "Revisiting Image Mixing Augmentations: Inter- and Intra-Class Dynamics",
+      id: "image-mixing",
+      title: "What does image mixing actually teach a model?",
+      paper: "Revisiting Image Mixing Augmentations: Inter- and Intra-Class Dynamics",
+      teaser: "CutMix and its cousins paste pieces of one image into another. We ask whether it matters if those pieces come from the same class or a different one.",
+      story: [
+        "Mixing augmentations such as CutMix, MixUp, SaliencyMix and PuzzleMix are standard tricks for training image classifiers, but most of them mix images from any two classes at random. We wanted to know what changes when you control that choice: mixing two cats versus mixing a cat with a truck.",
+        "Across 273 training runs on CIFAR and ImageNet with several architectures, we compare intra-class and inter-class variants of each method and look beyond accuracy, at the features the networks learn and how well they generalize."
+      ],
+      with: "Dr. A F M Shahab Uddin, Visual Machine Intelligence Lab",
       authors: "Sabbir Ahmed, A F M Shahab Uddin",
-      venue: "Working paper",
-      summary: "How does the choice of what to mix change what a model learns? 273 experiments across CutMix, SaliencyMix, MixUp and PuzzleMix on CIFAR and ImageNet.",
-      tag: "Vision",
+      status: "Working paper",
+      meta: "Working paper · with Dr. A F M Shahab Uddin",
+      art: "mix",
       links: []
     },
     {
-      title: "Institutional DEI Discourse in US Higher Education Amid Political Backlash",
+      id: "discourse",
+      title: "Reading 9 million tweets with fine-tuned LLMs",
+      paper: "Institutional DEI Discourse in US Higher Education Amid Political Backlash",
+      teaser: "How did 500 U.S. universities talk about diversity as the political climate shifted? Language models make that question answerable at scale.",
+      story: [
+        "This project studies how universities' public messaging on diversity, equity and inclusion changed under political pressure. The raw material is a corpus of 9 million tweets from 500 institutions, far too many to read by hand.",
+        "I built the classification side: fine-tuning BERTweet and Qwen models from 4B to 27B parameters, including a 27B model trained on 4,500 examples with generated reasoning traces, and the distributed inference that labeled 700,000 relevant tweets."
+      ],
+      with: "Dr. Nur Ahmed, Bangladesh Computational Social Science Lab",
       authors: "Nur Ahmed, Sabbir Ahmed",
-      venue: "Working paper",
-      summary: "LLM-based classification of 700K tweets from 500 U.S. universities within a 9M-tweet corpus, using fine-tuned BERTweet and Qwen models.",
-      tag: "Language",
+      status: "Working paper",
+      meta: "Working paper · with Dr. Nur Ahmed",
+      art: "discourse",
+      links: []
+    },
+    {
+      id: "alignment",
+      title: "Fine-tuning LLMs that hold up",
+      paper: "Robust Fine-Tuning and Alignment of Large Language Models",
+      teaser: "My master's thesis: making fine-tuned and aligned language models stay reliable when the data shifts.",
+      story: [
+        "Fine-tuning a language model on a small labeled set often works well on data that looks like the training set and poorly on anything else. My master's thesis looks at fine-tuning and alignment methods that keep models reliable when the inputs drift."
+      ],
+      with: "M.Sc. thesis, JUST",
+      status: "In progress",
+      meta: "M.Sc. thesis · in progress",
+      art: "align",
+      links: []
+    },
+    {
+      id: "segmentation",
+      title: "Finding tumors without labels",
+      paper: "Guided Unsupervised Segmentation via Cross-Model Prompting",
+      teaser: "My undergraduate thesis turned one model's mistakes into prompts for another, to segment brain tumors zero-shot.",
+      story: [
+        "Medical segmentation usually needs pixel-level labels that are expensive to get. In my undergraduate thesis I built a zero-shot pipeline for brain MRI (BraTS): OneFormer's misclassifications on a scan become visual prompts for SegGPT, which then outlines the tumor region."
+      ],
+      with: "B.Sc. thesis, JUST, 2025",
+      status: "Thesis",
+      meta: "B.Sc. thesis · 2025",
+      art: "seg",
       links: []
     }
   ],
-  me: "Sabbir Ahmed",
 
-  theses: [
-    {
-      title: "Robust Fine-Tuning and Alignment of Large Language Models",
-      kind: "M.Sc. thesis · ongoing",
-      summary: "Methods for fine-tuning and aligning LLMs that stay reliable under distribution shift."
-    },
-    {
-      title: "Guided Unsupervised Segmentation via Cross-Model Prompting",
-      kind: "B.Sc. thesis · 2025",
-      summary: "A zero-shot medical segmentation pipeline that uses OneFormer misclassifications as visual prompts for SegGPT to find tumors in BraTS MRI scans."
-    }
-  ],
-
-  // Research positions (Research page + CV).
-  research: [
-    {
-      role: "Research Assistant",
-      org: "Bangladesh Computational Social Science Lab",
-      location: "Remote",
-      date: "Jul 2024 – Present",
-      points: [
-        "PI: Dr. Nur Ahmed (Digital Fellow, MIT; Assistant Professor, University of Arkansas).",
-        "Built an LLM-based framework to study DEI discourse across 500 U.S. universities, classifying 700,000 tweets within a 9-million-tweet corpus.",
-        "Fine-tuned and evaluated BERTweet and Qwen models (4B to 27B), including Qwen3.6-27B trained on 4,500 examples with generated reasoning traces.",
-        "Engineered distributed 27B inference with adaptive batching and fault-tolerant worker coordination."
-      ]
-    },
-    {
-      role: "Research Assistant",
-      org: "Visual Machine Intelligence Lab, JUST",
-      location: "Jashore, Bangladesh",
-      date: "2023 – Present",
-      points: [
-        "PI: Dr. A F M Shahab Uddin, Assistant Professor, JUST.",
-        "Benchmarked image mixing augmentation across 273 experiments on CIFAR/ImageNet and several architectures.",
-        "Designed CutMix, SaliencyMix, MixUp and PuzzleMix variants to compare intra-class and inter-class mixing.",
-        "Analyzed feature representations to characterize how synthetic mixing affects generalization."
-      ]
-    }
-  ],
+  // How many research cards to show on the homepage.
+  homeWork: 3,
 
   projects: [
     {
-      title: "Bengali license plate recognition",
-      date: "2024",
-      tools: "YOLOv8 · PyTorch · Django · OpenCV",
-      description: "End-to-end detection pipeline, from an annotated multi-format dataset to a LiDAR-triggered Raspberry Pi 4 deployment. 96.2% accuracy on the project dataset.",
+      title: "Reading Bengali license plates",
+      teaser: "A YOLOv8 detector that runs on a Raspberry Pi and only wakes up when a LiDAR sensor sees a car. 96.2% accuracy on our dataset.",
+      tools: "YOLOv8, PyTorch, OpenCV, Django",
+      art: "plate",
       links: [{ label: "code", url: "https://github.com/Sabbbir/image-segmentation" }]
     },
     {
-      title: "Aquaculture water-quality monitoring",
-      date: "2023 – 2024",
-      tools: "ESP32 · sensor arrays · dashboards",
-      description: "A 36-sensor ESP32 array tracking six water parameters for saltwater-shrimp research, with a live dashboard and NVR video. A collaboration between JUST, Khulna University and the Ministry of Fisheries and Livestock.",
+      title: "Watching shrimp ponds",
+      teaser: "36 ESP32 sensors and a live dashboard tracking water quality for aquaculture researchers at JUST and Khulna University.",
+      tools: "ESP32, sensors, dashboards",
+      art: "water",
       links: []
     },
     {
-      title: "Mars exploration in 3D (NASA Space Apps)",
-      date: "2023",
-      tools: "Three.js · Python",
-      description: "Led Team Entergalactic to build an interactive 3D Mars app that pulls rover imagery, helicopter telemetry and weather from nine NASA APIs. Reached the second round.",
+      title: "Mars in the browser",
+      teaser: "An interactive 3D Mars built on nine NASA APIs for the NASA Space Apps Challenge. My team made the second round.",
+      tools: "Three.js, Python",
+      art: "mars",
       links: [{ label: "code", url: "https://github.com/Sabbbir/nasa-space-apps" }]
     },
     {
-      title: "Document-grounded chatbot",
-      date: "2024",
-      tools: "Ollama (Llama 3 8B) · Streamlit",
-      description: "A local chatbot that answers questions from a source PDF using an open-source LLM.",
+      title: "Chat with a PDF, locally",
+      teaser: "A small Streamlit app that answers questions about a document with Llama 3 8B running on my own machine.",
+      tools: "Ollama, Streamlit",
+      art: "chat",
       links: [{ label: "code", url: "https://github.com/Sabbbir/ai-chatbot" }]
     }
   ],
 
-  education: [
-    {
-      degree: "M.Sc. in Computer Science and Engineering",
-      org: "Jashore University of Science and Technology",
-      date: "2025 – 2027 (expected)",
-      details: "CGPA 3.69/4.00 after the first semester. Thesis: Robust Fine-Tuning and Alignment of Large Language Models."
-    },
-    {
-      degree: "B.Sc. in Computer Science and Engineering",
-      org: "Jashore University of Science and Technology",
-      date: "2025",
-      details: "Thesis: Guided Unsupervised Segmentation via Cross-Model Prompting."
-    }
+  // Newest first. Only things you'd mention in conversation.
+  news: [
+    { date: "2025", text: "Received the <strong>Asian Development Bank Scholarship</strong> for my master's." },
+    { date: "2025", text: "Finished my B.Sc. and started the M.Sc. at JUST." },
+    { date: "Oct 2024", text: "Started teaching ML, Data Structures and IoT labs at JUST." },
+    { date: "Jul 2024", text: "Joined Dr. Nur Ahmed's Computational Social Science Lab." },
+    { date: "2023", text: "My team reached the second round of the NASA Space Apps Challenge." },
+    { date: "Aug 2022", text: "Spent two weeks at the Erasmus+ summer school in Leipzig." }
   ],
+  newsShown: 4,
 
-  teaching: [
-    {
-      role: "Teaching Assistant",
-      org: "Dept. of CSE, JUST",
-      date: "Oct 2024 – Present",
-      points: ["Lead labs for 200+ students in Machine Learning, Data Structures and IoT, and write course materials and assessments."]
-    },
-    {
-      role: "Network Operations Intern",
-      org: "BdREN",
-      date: "Feb – Apr 2025",
-      points: ["Monitored 195 networks with Wireshark and SolarWinds and handled data-center support tickets."]
-    }
-  ],
-
-  awards: [
-    { title: "Asian Development Bank Scholarship", org: "Graduate studies", date: "2025 – 2026" },
-    { title: "National Innovation Challenge, finalist", org: "a2i and UNDP", date: "2022" },
-    { title: "Erasmus+ MELBU Summer School", org: "University of Leipzig, Germany", date: "2022" },
-    { title: "Reviewer", org: "IEEE COMPAS", date: "" },
-    { title: "Grant proposal co-author ($215K, ADB)", org: "SPADE-AI, hyperspectral imaging methodology", date: "" }
-  ],
-
-  skills: {
-    "Languages": ["Python", "R", "C/C++", "Java"],
-    "ML": ["PyTorch", "Hugging Face Transformers", "OpenCV", "YOLO", "NLTK"],
-    "Tools": ["Git", "Linux", "Docker", "Weights & Biases", "LaTeX", "MySQL", "Firebase"],
-    "Spoken": ["English (IELTS 7.0)", "Bengali (native)"]
-  }
+  me: "Sabbir Ahmed"
 };

@@ -20,8 +20,7 @@ const PAGES = [
   { href: "index.html", label: "About" },
   { href: "research.html", label: "Research" },
   { href: "projects.html", label: "Projects" },
-  { href: "cv.html", label: "CV" },
-  { href: "contact.html", label: "Contact" }
+  { href: "assets/Sabbir_Ahmed_Academic_CV.pdf", label: "CV" }
 ];
 
 const $ = id => document.getElementById(id);
@@ -39,7 +38,7 @@ function renderMasthead() {
   if (!root) return;
   const cur = currentPage();
   const nav = PAGES.map(p =>
-    `<a href="${p.href}"${p.href === cur ? ' aria-current="page"' : ''}>${p.label}</a>`).join('');
+    `<a href="${p.href}"${p.href === cur ? ' aria-current="page"' : ''}${p.href.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : ''}>${p.label}</a>`).join('');
   root.innerHTML = `
     <div class="masthead-inner">
       <a class="site-name" href="index.html">${CONTENT.profile.name}</a>
@@ -59,7 +58,6 @@ function renderSidebar() {
     <div class="who">
       <h2 class="name">${p.name}</h2>
       <p class="role">${p.title}</p>
-      <p class="aff">${p.affiliation}</p>
     </div>
     <ul class="profile-links">
       <li class="loc">${ICONS.pin}<span>${p.location}</span></li>
@@ -73,47 +71,94 @@ function renderFooter() {
   root.innerHTML = `© ${new Date().getFullYear()} ${CONTENT.profile.name}`;
 }
 
-// ---------- helpers ----------
-function authorList(authors) {
-  return authors.split(',').map(a => a.trim())
-    .map(a => a === CONTENT.me ? `<strong>${a}</strong>` : a).join(', ');
-}
+// ---------- illustrations ----------
+// Small theme-aware drawings for cards. Swap for a real figure by
+// setting `image:` on the item in content.js.
+const ART = {
+  mix: `<rect x="12" y="22" width="40" height="40" rx="4" class="a1"/>
+    <rect x="12" y="22" width="40" height="40" rx="4" fill="url(#stripes)"/>
+    <text x="60" y="47" class="op">+</text>
+    <rect x="72" y="22" width="40" height="40" rx="4" class="a2"/>
+    <text x="118" y="47" class="op">=</text>
+    <rect x="130" y="22" width="40" height="40" rx="4" class="a1" transform="translate(-14 0)"/>
+    <rect x="116" y="22" width="40" height="40" rx="4" fill="url(#stripes)"/>
+    <rect x="132" y="38" width="20" height="20" class="a2"/>
+    <rect x="132" y="38" width="20" height="20" class="cut"/>
+    <text x="12" y="82" class="cap">class A</text><text x="72" y="82" class="cap">class B</text><text x="116" y="82" class="cap">mixed</text>`,
+  discourse: `<g class="a1"><rect x="12" y="16" width="34" height="12" rx="6"/><rect x="20" y="34" width="44" height="12" rx="6"/><rect x="8" y="52" width="30" height="12" rx="6"/><rect x="26" y="70" width="38" height="12" rx="6"/></g>
+    <path d="M70 49h18m-6-6 6 6-6 6" class="ln"/>
+    <rect x="100" y="54" width="14" height="28" rx="2" class="a2"/><rect x="120" y="34" width="14" height="48" rx="2" class="a1"/><rect x="140" y="62" width="14" height="20" rx="2" class="a3"/>
+    <path d="M96 84h62" class="ln"/>`,
+  align: `<g class="a1"><rect x="20" y="16" width="60" height="12" rx="3"/><rect x="20" y="34" width="60" height="12" rx="3"/><rect x="20" y="52" width="60" height="12" rx="3"/><rect x="20" y="70" width="60" height="12" rx="3"/></g>
+    <rect x="84" y="34" width="10" height="30" rx="2" class="a2"/>
+    <path d="M104 74 C118 74 116 30 132 28 S150 30 156 28" class="ln"/>
+    <path d="M104 74 C118 74 122 56 132 54 S150 70 156 72" class="ln dash"/>
+    <circle cx="156" cy="28" r="3" class="a3"/>`,
+  seg: `<ellipse cx="62" cy="50" rx="40" ry="34" class="a1"/>
+    <path d="M62 18v64" class="ln faint"/>
+    <path d="M70 36c10-4 20 2 18 12s-12 16-20 10-8-18 2-22z" class="a2"/>
+    <path d="M66 32c14-6 26 4 24 16s-16 20-26 12-10-22 2-28z" class="cut"/>
+    <path d="M108 50h14m-6-6 6 6-6 6" class="ln"/>
+    <rect x="128" y="34" width="32" height="32" rx="4" class="tile"/>
+    <path d="M138 42c6-2 12 1 11 7s-7 9-12 6-5-11 1-13z" class="a2"/>`,
+  plate: `<rect x="22" y="30" width="116" height="44" rx="6" class="a1"/>
+    <rect x="34" y="42" width="22" height="20" rx="2" class="tile"/><rect x="62" y="42" width="22" height="20" rx="2" class="tile"/><rect x="90" y="42" width="36" height="20" rx="2" class="tile"/>
+    <rect x="14" y="22" width="132" height="60" rx="4" class="cut"/>
+    <rect x="14" y="12" width="44" height="12" rx="2" class="a2"/>`,
+  water: `<path d="M8 60c12-8 24 8 36 0s24 8 36 0 24 8 36 0 24 8 36 0v32H8z" class="a1"/>
+    <path d="M8 72c12-8 24 8 36 0s24 8 36 0 24 8 36 0 24 8 36 0" class="ln faint"/>
+    <g class="a2"><circle cx="34" cy="40" r="5"/><circle cx="80" cy="32" r="5"/><circle cx="126" cy="40" r="5"/></g>
+    <path d="M34 45v20M80 37v24M126 45v20" class="ln"/>`,
+  mars: `<ellipse cx="80" cy="52" rx="66" ry="16" class="ln faint"/>
+    <circle cx="80" cy="50" r="28" class="a2"/>
+    <circle cx="70" cy="42" r="5" class="tile"/><circle cx="90" cy="60" r="3.5" class="tile"/><circle cx="92" cy="38" r="2.5" class="tile"/>
+    <circle cx="140" cy="44" r="4" class="a1"/>`,
+  chat: `<rect x="22" y="14" width="56" height="72" rx="4" class="tile"/>
+    <path d="M32 30h36M32 40h36M32 50h28M32 60h36M32 70h20" class="ln faint"/>
+    <rect x="90" y="24" width="62" height="22" rx="10" class="a1"/>
+    <rect x="96" y="54" width="56" height="22" rx="10" class="a2"/>`
+};
+const ART_DEFS = `<defs><pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="6" class="stripe"/></pattern></defs>`;
 
-function linkButtons(links) {
-  if (!links || !links.length) return '';
-  return `<span class="pub-links">${links.map(l =>
-    `<a href="${l.url}"${ext(l.url)}>${l.label}</a>`).join('')}</span>`;
-}
-
-function paperHTML(p) {
-  return `
-    <li class="pub">
-      <div class="pub-title">${p.title}</div>
-      <div class="pub-authors">${authorList(p.authors)}</div>
-      <div class="pub-venue"><em>${p.venue}</em>${linkButtons(p.links)}</div>
-      ${p.summary ? `<p class="pub-summary">${p.summary}</p>` : ''}
-    </li>`;
+function figure(item, cls = 'thumb') {
+  if (item.image) return `<div class="${cls}"><img src="${item.image}" alt="" loading="lazy"></div>`;
+  const art = ART[item.art];
+  if (!art) return '';
+  return `<div class="${cls}" aria-hidden="true"><svg viewBox="0 0 172 100">${ART_DEFS}${art}</svg></div>`;
 }
 
 // ---------- page sections ----------
 function renderHome() {
-  if ($('bio')) $('bio').innerHTML = CONTENT.bio.map(t => `<p>${t}</p>`).join('');
+  if ($('intro')) $('intro').innerHTML = CONTENT.intro.map(t => `<p>${t}</p>`).join('');
   if ($('announcement')) {
     if (CONTENT.announcement) $('announcement').innerHTML = CONTENT.announcement;
     else $('announcement').remove();
   }
-  if ($('interests')) $('interests').innerHTML = CONTENT.interests.map(i => `<li>${i}</li>`).join('');
+
+  const hw = $('home-work');
+  if (hw) hw.innerHTML = CONTENT.work.slice(0, CONTENT.homeWork || 3).map(w => `
+    <a class="card" href="research.html#${w.id}">
+      ${figure(w)}
+      <div class="card-body">
+        <h3>${w.title}</h3>
+        <p>${w.teaser}</p>
+        <span class="card-meta">${w.meta || w.status}</span>
+      </div>
+    </a>`).join('');
+
+  const hp = $('home-projects');
+  if (hp) hp.innerHTML = CONTENT.projects.map(projectCard).join('');
 
   const news = $('news');
   if (news) {
-    const LIMIT = 6;
-    const row = n => `<li><span class="date">${n.date}</span><span>${n.text}</span></li>`;
-    news.innerHTML = CONTENT.news.map((n, i) => row(n).replace('<li>', i >= LIMIT ? '<li class="more" hidden>' : '<li>')).join('');
-    if (CONTENT.news.length > LIMIT) {
+    const shown = CONTENT.newsShown || 4;
+    news.innerHTML = CONTENT.news.map((n, i) =>
+      `<li${i >= shown ? ' class="more" hidden' : ''}><span class="date">${n.date}</span><span>${n.text}</span></li>`).join('');
+    if (CONTENT.news.length > shown) {
       const btn = document.createElement('button');
       btn.className = 'text-btn';
       btn.type = 'button';
-      btn.textContent = 'Show older news';
+      btn.textContent = 'Older news';
       btn.addEventListener('click', () => {
         news.querySelectorAll('.more').forEach(li => li.hidden = false);
         btn.remove();
@@ -121,57 +166,48 @@ function renderHome() {
       news.after(btn);
     }
   }
+}
 
-  if ($('home-papers')) $('home-papers').innerHTML = CONTENT.papers.map(paperHTML).join('');
+function projectCard(p) {
+  return `
+    <div class="mini">
+      ${figure(p, 'thumb small')}
+      <h3>${p.title}${linkButtons(p.links)}</h3>
+      <p>${p.teaser}</p>
+      <span class="card-meta">${p.tools}</span>
+    </div>`;
+}
 
-  const hp = $('home-projects');
-  if (hp) hp.innerHTML = CONTENT.projects.slice(0, 3).map(p => `
-    <li><span class="proj-title">${p.title}</span>${linkButtons(p.links)}
-      <span class="proj-desc">${p.description}</span></li>`).join('');
+function authorList(authors) {
+  return authors.split(',').map(a => a.trim())
+    .map(a => a === CONTENT.me ? `<strong>${a}</strong>` : a).join(', ');
+}
+
+function linkButtons(links) {
+  if (!links || !links.length) return '';
+  return ` <span class="pub-links">${links.map(l =>
+    `<a href="${l.url}"${ext(l.url)}>${l.label}</a>`).join('')}</span>`;
 }
 
 function renderResearch() {
-  if ($('papers')) $('papers').innerHTML = CONTENT.papers.map(paperHTML).join('');
-  if ($('theses')) $('theses').innerHTML = CONTENT.theses.map(t => `
-    <li class="pub">
-      <div class="pub-title">${t.title}</div>
-      <div class="pub-venue"><em>${t.kind}</em></div>
-      <p class="pub-summary">${t.summary}</p>
-    </li>`).join('');
-  if ($('positions')) $('positions').innerHTML = CONTENT.research.map(entryHTML).join('');
-}
-
-function entryHTML(e) {
-  const sub = [e.org, e.location].filter(Boolean).join(' · ');
-  return `
-    <div class="entry">
-      <div class="entry-head"><h3>${e.role || e.degree || e.title}</h3><span class="date">${e.date || ''}</span></div>
-      ${sub ? `<p class="entry-sub">${sub}</p>` : ''}
-      ${e.details ? `<p>${e.details}</p>` : ''}
-      ${e.points ? `<ul>${e.points.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-    </div>`;
+  const root = $('stories');
+  if (!root) return;
+  root.innerHTML = CONTENT.work.map(w => `
+    <article class="story" id="${w.id}">
+      ${figure(w, 'banner')}
+      <h2>${w.title}</h2>
+      ${w.story.map(t => `<p>${t}</p>`).join('')}
+      <div class="cite">
+        <div class="pub-title">${w.paper}</div>
+        ${w.authors ? `<div class="pub-authors">${authorList(w.authors)}</div>` : ''}
+        <div class="pub-venue"><em>${w.status}</em> · ${w.with}${linkButtons(w.links)}</div>
+      </div>
+    </article>`).join('');
 }
 
 function renderProjects() {
   const root = $('projects');
-  if (!root) return;
-  root.innerHTML = CONTENT.projects.map(p => `
-    <li class="project">
-      <div class="entry-head"><h3>${p.title}</h3><span class="date">${p.date}</span></div>
-      <p class="entry-sub">${p.tools}</p>
-      <p>${p.description}</p>
-      ${linkButtons(p.links)}
-    </li>`).join('');
-}
-
-function renderCV() {
-  if ($('cv-education')) $('cv-education').innerHTML = CONTENT.education.map(entryHTML).join('');
-  if ($('cv-research')) $('cv-research').innerHTML = CONTENT.research.map(entryHTML).join('');
-  if ($('cv-teaching')) $('cv-teaching').innerHTML = CONTENT.teaching.map(entryHTML).join('');
-  if ($('cv-awards')) $('cv-awards').innerHTML = CONTENT.awards.map(a =>
-    `<li><span>${a.title}<span class="muted">, ${a.org}</span></span><span class="date">${a.date}</span></li>`).join('');
-  if ($('cv-skills')) $('cv-skills').innerHTML = Object.entries(CONTENT.skills).map(([k, v]) =>
-    `<dt>${k}</dt><dd>${v.join(', ')}</dd>`).join('');
+  if (root) root.innerHTML = CONTENT.projects.map(projectCard).join('');
 }
 
 // ---------- behaviour ----------
@@ -241,7 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHome();
   renderResearch();
   renderProjects();
-  renderCV();
   initTheme();
   initAvatarFallback();
   initContactForm();
