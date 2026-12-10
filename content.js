@@ -47,7 +47,7 @@ const CONTENT = {
       teaser: "CutMix and its cousins paste pieces of one image into another. We ask whether it matters if those pieces come from the same class or a different one.",
       story: [
         "Mixing augmentations such as CutMix, MixUp, SaliencyMix and PuzzleMix are standard tricks for training image classifiers, but most of them mix images from any two classes at random. We wanted to know what changes when you control that choice: mixing two cats versus mixing a cat with a truck.",
-        "Across 273 training runs on CIFAR and ImageNet with several architectures, we compare intra-class and inter-class variants of each method and look beyond accuracy, at the features the networks learn and how well they generalize."
+        "Across 273 experiments on CIFAR and ImageNet with diverse architectures, we compare intra-class and inter-class variants of each method and look beyond accuracy, at the features the networks learn and how well they generalize."
       ],
       with: "<a href=\"https://scholar.google.com/citations?user=Ckkj9gQAAAAJ&hl=en\">Dr. A F M Shahab Uddin</a>, Visual Machine Intelligence Lab",
       authors: "Sabbir Ahmed, A F M Shahab Uddin",
@@ -76,9 +76,9 @@ const CONTENT = {
       id: "alignment",
       title: "Fine-tuning LLMs that hold up",
       paper: "Robust Fine-Tuning and Alignment of Large Language Models",
-      teaser: "My master's thesis: making fine-tuned and aligned language models stay reliable when the data shifts.",
+      teaser: "My master's thesis, on fine-tuning and aligning large language models so they stay reliable.",
       story: [
-        "Fine-tuning a language model on a small labeled set often works well on data that looks like the training set and poorly on anything else. My master's thesis looks at fine-tuning and alignment methods that keep models reliable when the inputs drift."
+        "My master's thesis at JUST is on robust fine-tuning and alignment of large language models. More here once there are results to share."
       ],
       with: "M.Sc. thesis, JUST",
       status: "In progress",
@@ -92,7 +92,7 @@ const CONTENT = {
       paper: "Guided Unsupervised Segmentation via Cross-Model Prompting",
       teaser: "My undergraduate thesis turned one model's mistakes into prompts for another, to segment brain tumors zero-shot.",
       story: [
-        "Medical segmentation usually needs pixel-level labels that are expensive to get. In my undergraduate thesis I built a zero-shot pipeline for brain MRI (BraTS): OneFormer's misclassifications on a scan become visual prompts for SegGPT, which then outlines the tumor region."
+        "Medical segmentation usually needs pixel-level labels that are expensive to get. In my undergraduate thesis I built a zero-shot pipeline for brain tumor segmentation on BraTS MRI scans that combines OneFormer and SegGPT, repurposing model misclassifications as visual prompts."
       ],
       with: "B.Sc. thesis, JUST, 2025",
       status: "Thesis",
@@ -108,14 +108,14 @@ const CONTENT = {
   projects: [
     {
       title: "Reading Bengali license plates",
-      teaser: "A YOLOv8 detector that runs on a Raspberry Pi and only wakes up when a LiDAR sensor sees a car. 96.2% accuracy on our dataset.",
+      teaser: "A YOLOv8 pipeline deployed on a Raspberry Pi 4, triggered by a LiDAR sensor to keep compute time low. 96.2% accuracy on our dataset.",
       tools: "YOLOv8, PyTorch, OpenCV, Django",
       art: "plate",
       url: ""
     },
     {
       title: "Watching shrimp ponds",
-      teaser: "36 ESP32 sensors and a live dashboard tracking water quality for aquaculture researchers at JUST and Khulna University.",
+      teaser: "A 36-sensor ESP32 array and a live dashboard tracking six water-quality parameters for saltwater-shrimp research at JUST and Khulna University.",
       tools: "ESP32, sensors, dashboards",
       art: "water",
       url: "https://github.com/Sabbbir/aquarium_monitoring"
@@ -129,7 +129,7 @@ const CONTENT = {
     },
     {
       title: "Chat with a PDF, locally",
-      teaser: "A small Streamlit app that answers questions about a document with Llama 3 8B running on my own machine.",
+      teaser: "A Streamlit chatbot that answers questions from a source PDF, built on Llama 3 8B through Ollama.",
       tools: "Ollama, Streamlit",
       art: "chat",
       url: ""

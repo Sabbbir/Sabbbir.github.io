@@ -56,7 +56,7 @@ function renderSidebar() {
   const links = p.links.map(l =>
     `<li><a href="${l.url}"${ext(l.url)}>${ICONS[l.icon] || ''}<span>${l.label}</span></a></li>`).join('');
   root.innerHTML = `
-    <img class="avatar" src="${p.photo}" alt="Photo of ${p.name}" width="180" height="180">
+    <div class="avatar-wrap"><img class="avatar" src="${p.photo}" alt="Photo of ${p.name}" width="176" height="176"></div>
     <div class="who">
       <h2 class="name">${p.name}</h2>
       <p class="role">${p.title}</p>
@@ -70,7 +70,7 @@ function renderSidebar() {
 function renderFooter() {
   const root = $('footer');
   if (!root) return;
-  root.innerHTML = `© ${new Date().getFullYear()} ${CONTENT.profile.name}`;
+  root.innerHTML = `<span>© ${new Date().getFullYear()} ${CONTENT.profile.name} · Jashore → wherever the research goes</span><a href="#top">Back to top ↑</a>`;
 }
 
 // ---------- illustrations ----------
@@ -234,7 +234,7 @@ function initTheme() {
 }
 
 function initAvatarFallback() {
-  const img = document.querySelector('.avatar');
+  const img = document.querySelector('img.avatar');
   if (!img) return;
   const swap = () => {
     const d = document.createElement('div');
@@ -271,6 +271,23 @@ function initContactForm() {
   });
 }
 
+// Gentle staggered fade-in as things come into view.
+function initReveal() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const items = [$('sidebar'), ...document.querySelectorAll('main > *:not(footer), .cards > *, .minis > *, .story')]
+    .filter(Boolean).filter(el => !el.matches('.cards, .minis, #stories'));
+  const io = new IntersectionObserver(entries => {
+    let i = 0;
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty('--d', `${Math.min(i++ * 70, 560)}ms`);
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderMasthead();
   renderSidebar();
@@ -281,4 +298,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initAvatarFallback();
   initContactForm();
+  initReveal();
 });
