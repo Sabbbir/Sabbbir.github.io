@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ESP32 · ~/likes · Sabbir Ahmed</title>
-  <meta name="description" content="Why I like the ESP32, with a dev board you can actually poke.">
+  <meta name="description" content="How I used the ESP32: flashing MicroPython from Linux, wiring four water probes and a TFT screen, and putting one board in each of six hatchery tanks.">
   <meta name="theme-color" content="#0b0b0a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,85 +16,104 @@
   <header id="lk-bar"></header>
   <main>
     <section class="wrap hero">
-      <div class="hero-grid">
+      <p class="kicker">04 / 04 · like</p>
+      <h1 class="mega">ESP<span class="out">32</span></h1>
+      <div class="photo-hero">
         <div>
-          <p class="kicker">01 / 06 · like</p>
-          <h1 class="mega">ESP<span class="out">32</span></h1>
-          <p class="lede">A microcontroller with Wi-Fi and Bluetooth that costs about as much as lunch. Cheap enough that frying one is a lesson, not a loss. My <a href="https://github.com/Sabbbir/aquarium_monitoring" target="_blank" rel="noopener">shrimp-pond monitor</a> runs on these.</p>
+          <p class="lede">I picked one up in late 2024 to read a single thermometer. By 2025 there was one in each of six hatchery tanks, reading four probes and drawing on a tiny screen. All of it is in <a href="https://github.com/Sabbbir/aquarium_monitoring">my aquarium_monitoring repo</a>. This page is how I actually used it.</p>
         </div>
-        <p class="hero-side">dual-core <b>240 MHz</b><br>Wi-Fi <b>+</b> Bluetooth<br>baud <b>115200</b></p>
+        <figure class="hero-photo">
+          <img src="img/esp32-unit.jpg" width="1000" height="750" alt="My hand holding a small TFT screen that reads Aquarium Monitor Unit 02, WiFi online, Firebase connected, with water readings. Behind it, an open wooden box full of wires and sensor boards.">
+          <figcaption>unit 02, mid-build. photo from the repo README.</figcaption>
+        </figure>
       </div>
     </section>
 
+    <!-- 1. laptop to board -->
     <section class="section">
       <div class="wrap">
         <div class="section-head rv">
-          <h2>Poke the board</h2>
-          <span class="hint">click pins · <kbd>EN</kbd> resets · <kbd>BOOT</kbd> flashes</span>
+          <h2>From my laptop to a tank</h2>
+          <span class="hint">five steps, the way I really did them. click through</span>
         </div>
-        <div class="board-stage">
-          <div class="rv">
-            <div class="board-wrap" id="board-wrap">
-              <svg class="board" id="board" viewBox="0 0 570 250" role="img" aria-label="ESP32 dev board. Pins are buttons."></svg>
-              <div class="pin-tip" id="pin-tip"></div>
-            </div>
-            <p class="board-help">
-              <span><b>D2</b> is wired to the blue LED</span>
-              <span><b>D34–D39</b> are input-only</span>
-              <span><b>3V3 / GND / VIN</b> please don't</span>
-            </p>
-            <div class="board-controls">
-              <button class="btn" id="btn-blink" type="button">▶ Run blink</button>
-              <button class="btn ghost" id="btn-stream" type="button">Stream sensors</button>
-              <button class="btn ghost" id="btn-flash" type="button">Flash firmware</button>
-            </div>
-            <div class="flash-bar" aria-hidden="true"><i id="flash-bar"></i></div>
+        <div class="flow rv">
+          <ol class="flow-steps" id="flow-steps"></ol>
+          <div class="panel">
+            <div class="panel-top"><i></i><i></i><i></i><span id="flow-title">me@fedora:~/aquarium_monitoring</span></div>
+            <div class="panel-body log" id="flow-log" style="height:280px" aria-live="polite"></div>
           </div>
+        </div>
+        <p class="aside rv">No Arduino IDE, no Thonny. <b>VS Code was plenty</b>: the MicroPico extension uploads the folder and opens a REPL on the board, which is why the repo has a <code>.micropico</code> file in it.</p>
+      </div>
+    </section>
+
+    <!-- 2. wiring -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>One board, four probes, one screen</h2>
+          <span class="hint">hover or tap a part. pins are from my code</span>
+        </div>
+        <div class="wire rv">
+          <svg class="wire-svg" id="wire-svg" viewBox="0 0 760 430" role="img" aria-label="Wiring: temperature probe on GPIO2, TDS on GPIO12, turbidity on GPIO14, conductivity on GPIO27, TFT screen on SPI pins 18, 23, 5, 19 and 21."></svg>
+          <div class="wire-info" id="wire-info" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. the screen -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>What the screen says when it boots</h2>
+          <span class="hint">the messages are from <kbd>wifi.py</kbd>. readings copied from the photo of unit 02</span>
+        </div>
+        <div class="tft-row rv">
+          <div class="tft" aria-hidden="true">
+            <div class="tft-pins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="tft-screen" id="tft"></div>
+          </div>
+          <div class="tft-notes">
+            <p>Each probe runs in its <b>own thread</b> with MicroPython's <code>_thread</code>, so a slow sensor never holds up the others. Temperature reads every second, the rest every two.</p>
+            <div class="threads" id="threads"></div>
+            <button class="btn" id="reboot" type="button">↻ Reboot the board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. before -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv"><h2>Before the aquarium</h2><span class="hint">Nov 2024, in my <a href="https://github.com/Sabbbir/Arduino/tree/master/esp-temp">Arduino repo</a></span></div>
+        <div class="before">
           <div class="panel rv">
-            <div class="panel-top"><i></i><i></i><i></i><span>serial monitor · /dev/ttyUSB0</span><span class="right">115200 baud</span></div>
-            <div class="panel-body log" id="serial" aria-live="polite"></div>
+            <div class="panel-top"><i></i><i></i><i></i><span>temperature_data.csv</span></div>
+            <pre class="panel-body csv">Timestamp,Celsius,Fahrenheit
+<mark>2000-01-01</mark> 00:10:37,28048c8300000079,25.75,78.35
+<mark>2000-01-01</mark> 00:10:43,28048c8300000079,25.69,78.24
+<mark>2000-01-01</mark> 00:10:49,28048c8300000079,25.75,78.35</pre>
+          </div>
+          <div class="rv">
+            <p class="prose">My first ESP32 job: one DS18B20 probe logging to a CSV, and <code>"Hello World!"</code> on the ST7735 screen. The board has no clock battery, so every row says it's <b>1 January 2000</b>.</p>
+            <p class="prose">The fix came later: once the units were on Wi-Fi, they asked an online time API for the time in Asia/Dhaka.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 5. what it became -->
     <section class="section">
       <div class="wrap">
-        <div class="section-head rv"><h2>The pond rig</h2><span class="hint">2023–2024 · JUST, Khulna University, Ministry of Fisheries and Livestock</span></div>
-        <div class="pond rv">
-          <div class="pond-step"><b>36</b><span>sensors in saltwater-shrimp ponds</span></div>
-          <div class="pond-arrow" aria-hidden="true">→</div>
-          <div class="pond-step"><b>ESP32</b><span>nodes read six water parameters</span></div>
-          <div class="pond-arrow" aria-hidden="true">→</div>
-          <div class="pond-step"><b>Wi-Fi</b><span>readings leave the pond</span></div>
-          <div class="pond-arrow" aria-hidden="true">→</div>
-          <div class="pond-step"><b>Live</b><span>dashboards plus NVR video for the researchers</span></div>
+        <div class="section-head rv"><h2>What it turned into</h2><span class="hint">photos from the repo</span></div>
+        <div class="gallery">
+          <figure class="rv"><img src="img/esp32-dashboard.jpg" width="1000" height="750" loading="lazy" alt="A monitor showing the Tech-Hatchery web dashboard with six tank cards, each with dissolved oxygen, temperature, pH, salinity, turbidity and solidity tiles in green or red."><figcaption><b>Tech-Hatchery</b>: all six tanks on one page. Green is in range, red needs a look.</figcaption></figure>
+          <figure class="rv"><img src="img/esp32-nvr.jpg" width="900" height="675" loading="lazy" alt="A monitor showing an NVR screen with six camera feeds of the hatchery tanks."><figcaption><b>Six cameras</b> on an NVR, one per tank, next to the sensor data.</figcaption></figure>
         </div>
-        <p class="prose rv" style="margin-top:1.6rem">This was the project that made me like hardware. Fisheries researchers needed to know what the water was doing between visits, and the answer had to survive salt, heat and patchy power. The "Stream sensors" button above prints the same kind of reading.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <div class="rv">
-          <div class="section-head"><h2>Hello, world<br>(blinking)</h2></div>
-          <div class="prose">
-            <p>Every board starts here. Ten lines, one LED, and the first moment of knowing the toolchain, the cable and the chip all agree with each other.</p>
-            <p>Hit <strong>Run blink</strong> above and watch the line that's executing light up.</p>
-          </div>
-        </div>
-        <pre class="code rv" id="code"></pre>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head rv"><h2>Spec sheet, abridged</h2></div>
-        <div class="facts">
-          <div class="fact rv"><span class="big">2×240</span><p>Two Xtensa cores at up to 240 MHz. One handles Wi-Fi, the other does what I actually wanted.</p></div>
-          <div class="fact rv"><span class="big">520K</span><p>Kilobytes of SRAM. Feels like nothing until you remember it's a chip the size of a fingernail.</p></div>
-          <div class="fact rv"><span class="big">~10µA</span><p>In deep sleep. Wake up, read the sensors, send them over Wi-Fi, go back to sleep.</p></div>
-          <div class="fact rv"><span class="big">36</span><p>Sensors in the pond array I built around ESP32s: temperature, pH, salinity and friends.</p><small>see: projects</small></div>
+        <div class="facts" style="margin-top:1.5rem">
+          <div class="fact rv"><span class="big">6</span><p>Tanks, each with its own ESP32, probes and screen.</p></div>
+          <div class="fact rv"><span class="big">v1.24</span><p>The MicroPython build I flashed, kept in the repo's <code>bin/</code> folder next to the code.</p></div>
+          <div class="fact rv"><span class="big">IoT lab</span><p>What I learned here goes straight into the IoT labs I teach at JUST.</p></div>
         </div>
       </div>
     </section>
@@ -106,237 +125,118 @@
   <script src="likes.js"></script>
   <script>
   (function () {
-    const NS = 'http://www.w3.org/2000/svg';
-    const board = document.getElementById('board');
-    const serial = document.getElementById('serial');
-    const tip = document.getElementById('pin-tip');
-    const wrap = document.getElementById('board-wrap');
-    const TOP = ['D23','D22','TX0','RX0','D21','D19','D18','D5','TX2','RX2','D4','D2','D15','GND','3V3'];
-    const BOT = ['VIN','GND','D13','D12','D14','D27','D26','D25','D33','D32','D35','D34','VN','VP','EN'];
-    const POWER = ['GND','3V3','VIN'];
-    const INPUT_ONLY = { D34: 34, D35: 35, VN: 39, VP: 36 };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = id => document.getElementById(id);
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-    // ---- draw the board ----
-    board.innerHTML = `
-      <rect class="pcb" x="20" y="22" width="520" height="206" rx="12"/>
-      <path class="trace" d="M270 125 H300 M350 125 H380 V100 H400 M350 140 H380 V160 H400 M440 64 V95 M440 155 V186"/>
-      <path class="antenna" d="M40 74 h44 v14 h-44 v14 h44 v14 h-44 v14 h44 v14 h-44 v14 h44 v14 h-44"/>
-      <rect class="shield" x="96" y="66" width="168" height="118" rx="4"/>
-      <rect class="shield-in" x="104" y="74" width="152" height="102" rx="2"/>
-      <text class="shield-txt" x="180" y="118" text-anchor="middle">ESP32-WROOM-32</text>
-      <text class="shield-txt" x="180" y="134" text-anchor="middle" style="font-size:7px;font-weight:500">Wi-Fi · BT · 4MB</text>
-      <rect class="chip" x="300" y="105" width="50" height="40" rx="3"/>
-      <text class="silk" x="325" y="128" text-anchor="middle" fill="#55554f">CP2102</text>
-      <rect class="usb" x="520" y="102" width="40" height="46" rx="4"/>
-      <circle class="led led-red" cx="410" cy="100" r="5"/>
-      <text class="silk" x="410" y="88" text-anchor="middle">PWR</text>
-      <circle class="glow" id="glow" cx="410" cy="150" r="22"/>
-      <circle class="led led-blue" id="led" cx="410" cy="150" r="5"/>
-      <text class="silk" x="410" y="170" text-anchor="middle">D2</text>
-      <g class="btn-hw" id="hw-en" tabindex="0" role="button" aria-label="EN: reset the board"><rect x="455" y="78" width="30" height="30" rx="3"/><circle cx="470" cy="93" r="9"/></g>
-      <text class="silk" x="470" y="120" text-anchor="middle">EN</text>
-      <g class="btn-hw" id="hw-boot" tabindex="0" role="button" aria-label="BOOT: flash firmware"><rect x="455" y="140" width="30" height="30" rx="3"/><circle cx="470" cy="155" r="9"/></g>
-      <text class="silk" x="470" y="182" text-anchor="middle">BOOT</text>
-      <text class="silk" x="300" y="94" style="font-size:8px;fill:#7d7d75">ESP32 DEVKIT V1</text>`;
-
-    const pins = {};
-    const addRow = (names, y, ly) => names.forEach((name, i) => {
-      const x = 118 + i * 27;
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'pin' + (POWER.includes(name) ? ' power' : ''));
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', 'Pin ' + name);
-      g.dataset.name = name;
-      g.innerHTML = `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="2"/><circle cx="${x}" cy="${y}" r="3.2"/>`;
-      board.appendChild(g);
-      const t = document.createElementNS(NS, 'text');
-      t.setAttribute('class', 'silk'); t.setAttribute('x', x); t.setAttribute('y', ly); t.setAttribute('text-anchor', 'middle');
-      t.textContent = name;
-      board.appendChild(t);
-      pins[name] = { g, x, y, high: false };
-    });
-    addRow(TOP, 36, 58);
-    addRow(BOT, 214, 200);
-
-    // ---- serial helpers ----
-    const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    function log(text, cls) {
-      const atBottom = serial.scrollHeight - serial.scrollTop - serial.clientHeight < 30;
-      const line = document.createElement('div');
-      if (cls) line.className = cls;
-      line.innerHTML = esc(text);
-      serial.appendChild(line);
-      while (serial.childNodes.length > 300) serial.firstChild.remove();
-      if (atBottom) serial.scrollTop = serial.scrollHeight;
-    }
-
-    // ---- LED + pins ----
-    const led = document.getElementById('led'), glow = document.getElementById('glow');
-    function setLed(on) {
-      pins.D2.high = on;
-      pins.D2.g.classList.toggle('high', on);
-      led.classList.toggle('on', on);
-      glow.classList.toggle('on', on);
-    }
-    let blinkTimer = null;
-    function pressPin(name) {
-      const p = pins[name];
-      if (POWER.includes(name)) {
-        log(`!! ${name} is a power pin. Not today.`, 'e');
-        p.g.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 220 });
-        return;
-      }
-      if (name === 'EN') return reset();
-      if (name in INPUT_ONLY) {
-        log(`analogRead(${INPUT_ONLY[name]}) -> ${Math.floor(Math.random() * 4096)}   // input-only, can't drive it`, 'd');
-        return;
-      }
-      if (name === 'TX0' || name === 'RX0') { log(`// ${name} is the serial line you're reading right now. Leave it be.`, 'd'); return; }
-      if (name === 'D2') { stopBlink(); setLed(!p.high); log(`digitalWrite(2, ${p.high ? 'HIGH' : 'LOW'})`, 'c'); return; }
-      p.high = !p.high;
-      p.g.classList.toggle('high', p.high);
-      const gpio = name.replace(/\D/g, '') || name;
-      log(`digitalWrite(${gpio}, ${p.high ? 'HIGH' : 'LOW'})`, 'c');
-    }
-    Object.values(pins).forEach(({ g }) => {
-      const name = g.dataset.name;
-      g.addEventListener('click', () => pressPin(name));
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pressPin(name); } });
-      g.addEventListener('pointerenter', () => showTip(name));
-      g.addEventListener('focus', () => showTip(name));
-      g.addEventListener('pointerleave', () => tip.classList.remove('on'));
-      g.addEventListener('blur', () => tip.classList.remove('on'));
-    });
-    function showTip(name) {
-      const p = pins[name];
-      const r = board.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-      const k = r.width / 570;
-      tip.textContent = name in INPUT_ONLY ? `GPIO${INPUT_ONLY[name]} · input only`
-        : POWER.includes(name) ? `${name} · power` : name === 'EN' ? 'EN · reset' : name === 'D2' ? 'GPIO2 · blue LED' : `${name} · ${p.high ? 'HIGH' : 'LOW'}`;
-      tip.style.left = (r.left - wr.left + p.x * k) + 'px';
-      tip.style.top = (r.top - wr.top + (p.y - 6) * k) + 'px';
-      tip.classList.add('on');
-    }
-
-    // ---- blink ----
-    const code = document.getElementById('code');
-    const SRC = [
-      ['<span class="k">#define</span> LED <span class="n">2</span>            <span class="cm">// the blue one</span>'],
-      [''],
-      ['<span class="k">void</span> setup() {'],
-      ['  pinMode(LED, OUTPUT);'],
-      ['  Serial.begin(<span class="n">115200</span>);'],
-      ['}'],
-      [''],
-      ['<span class="k">void</span> loop() {'],
-      ['  digitalWrite(LED, HIGH);'],
-      ['  delay(<span class="n">500</span>);'],
-      ['  digitalWrite(LED, LOW);'],
-      ['  delay(<span class="n">500</span>);'],
-      ['}']
+    // ---------- 1. laptop → board ----------
+    const FLOW = [
+      { t: 'Plug it in', s: 'USB shows up as a file',
+        cmd: 'ls /dev/ttyUSB*', out: ['/dev/ttyUSB0', '# the board is just a file now. permission denied? add yourself to dialout.'] },
+      { t: 'Wipe it', s: 'esptool.py',
+        cmd: 'esptool.py --port /dev/ttyUSB0 erase_flash', out: ['Connecting....', 'Erasing flash (this may take a while)...', 'Chip erase completed successfully'] },
+      { t: 'Flash MicroPython', s: 'v1.24, from the repo',
+        cmd: 'esptool.py --port /dev/ttyUSB0 write_flash -z 0x1000 bin/ESP32_GENERIC-20241025-v1.24.0.bin', out: ['Writing at 0x00001000... (100 %)', 'Hash of data verified.', 'Hard resetting via RTS pin...'] },
+      { t: 'Open in VS Code', s: 'MicroPico uploads it',
+        cmd: 'code TDS_temp_tbd_sal/', out: ['# MicroPico: Upload project to Pico', 'main.py  temp_class.py  tdss.py  tbd.py  salinity.py  ph.py  thread_manager.py', '# all of it lands on the board. no other IDE.'] },
+      { t: 'Boot', s: 'threads start, numbers flow',
+        cmd: '# REPL on the board', out: ['========================', 'TDS Value: … ppm', 'Temperature: … deg C', 'Turbidity: … NTU', '# one thread per probe, printing forever'] }
     ];
-    code.innerHTML = SRC.map((l, i) => `<span class="hl off" data-l="${i}">${l[0] || ' '}</span>`).join('\n');
-    const lines = code.querySelectorAll('.hl');
-    const mark = i => lines.forEach(l => l.classList.toggle('off', +l.dataset.l !== i));
-    const btnBlink = document.getElementById('btn-blink');
-    function stopBlink() {
-      if (!blinkTimer) return;
-      clearInterval(blinkTimer); blinkTimer = null;
-      btnBlink.textContent = '▶ Run blink'; mark(-1);
-    }
-    btnBlink.addEventListener('click', () => {
-      if (blinkTimer) { stopBlink(); setLed(false); log('// blink stopped', 'd'); return; }
-      btnBlink.textContent = '■ Stop blink';
-      log('// running blink.ino', 'd');
-      let step = 0;
-      const tick = () => {
-        const phase = step++ % 4;
-        mark([8, 9, 10, 11][phase]);
-        if (phase === 0) setLed(true);
-        if (phase === 2) setLed(false);
-      };
-      tick();
-      blinkTimer = setInterval(tick, 250);
-    });
-
-    // ---- sensor stream (made-up numbers in the shape of the real pond rig) ----
-    let streamTimer = null;
-    const btnStream = document.getElementById('btn-stream');
-    const r = (a, b, d = 1) => (a + Math.random() * (b - a)).toFixed(d);
-    btnStream.addEventListener('click', () => {
-      if (streamTimer) {
-        clearInterval(streamTimer); streamTimer = null;
-        btnStream.textContent = 'Stream sensors'; log('// stream paused', 'd'); return;
+    const steps = $('flow-steps'), flog = $('flow-log');
+    steps.innerHTML = FLOW.map((f, i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><span class="n">${i + 1}</span><b>${f.t}</b><small>${f.s}</small></button></li>`).join('');
+    let run = 0;
+    async function flow(i) {
+      const f = FLOW[i], me = ++run;
+      steps.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+      steps.querySelectorAll('li').forEach((li, j) => li.classList.toggle('done', j < i));
+      flog.innerHTML = '<div><span class="c">$ </span><span class="w"></span></div>';
+      const typed = flog.querySelector('.w');
+      for (const ch of f.cmd) { if (me !== run) return; typed.textContent += ch; await wait(reduce ? 0 : 14); }
+      await wait(reduce ? 0 : 250);
+      for (const l of f.out) {
+        if (me !== run) return;
+        const d = document.createElement('div');
+        d.className = l.startsWith('#') ? 'd' : '';
+        d.textContent = l; flog.appendChild(d);
+        await wait(reduce ? 0 : 280);
       }
-      btnStream.textContent = 'Pause stream';
-      log('// demo numbers, shaped like the shrimp-pond rig', 'd');
-      let n = 0;
-      const tick = () => {
-        const pond = String(1 + (n++ % 6)).padStart(2, '0');
-        log(`pond[${pond}]  t=${r(27, 31)}°C  pH=${r(7.6, 8.4, 2)}  sal=${r(10, 20)}ppt  DO=${r(4, 7)}mg/L`);
-      };
-      tick();
-      streamTimer = setInterval(tick, 900);
+    }
+    steps.addEventListener('click', e => { const b = e.target.closest('button'); if (b) flow(+b.dataset.i); });
+    flow(0);
+
+    // ---------- 2. wiring ----------
+    const PARTS = [
+      { id: 'temp', name: 'DS18B20 temperature', pin: 'GPIO 2', bus: 'OneWire', x: 40, y: 40, side: 'l', py: 120,
+        txt: 'A waterproof probe on a single data wire. <code>ds18x20</code> scans the bus, then reads every second.', code: 'TempSensor(2, 1000)' },
+      { id: 'tds', name: 'TDS (dissolved solids)', pin: 'GPIO 12', bus: 'ADC', x: 40, y: 150, side: 'l', py: 170,
+        txt: 'Analog probe. Voltage in, ppm out, through a calibration factor.', code: 'TDSSensor(adc_pin_num=12,\n  calibration_factor=300.0)' },
+      { id: 'tbd', name: 'Turbidity', pin: 'GPIO 14', bus: 'ADC', x: 40, y: 260, side: 'l', py: 220,
+        txt: 'How cloudy the water is. 10 ADC samples averaged, then a straight-line calibration.', code: 'TBD(delay=2,\n  calibration_a=100, calibration_b=-100)' },
+      { id: 'ec', name: 'Conductivity → salinity', pin: 'GPIO 27', bus: 'ADC', x: 40, y: 360, side: 'l', py: 270,
+        txt: 'Reads conductivity and uses the temperature thread\'s reading to correct it into salinity.', code: 'Salinity(pin=27)\n.start_continuous_reading(\n  temperature=temperature)' },
+      { id: 'tft', name: 'ST7735 TFT, 1.8"', pin: 'SPI · 18 23 5 19 21', bus: 'SPI', x: 560, y: 150, side: 'r', py: 195,
+        txt: 'SCK→D18, MOSI→D23, A0/DC→D5, RESET→D19, CS→D21, LED and VCC on 3.3 V. The pin table is in the repo README.', code: 'spi = SPI(1, baudrate=10000000,\n  sck=Pin(18), mosi=Pin(23))' },
+      { id: 'wifi', name: 'Wi-Fi → dashboard', pin: 'built in', bus: 'Wi-Fi', x: 560, y: 320, side: 'r', py: 270,
+        txt: 'The radio on the chip. Each unit joins the hatchery network and sends readings up to the Tech-Hatchery dashboard.', code: 'network.WLAN(network.STA_IF)\n  .connect(ssid, password)' }
+    ];
+    const NS = 'http://www.w3.org/2000/svg';
+    const wsvg = $('wire-svg'), info = $('wire-info');
+    let g = `<rect class="esp" x="300" y="90" width="160" height="230" rx="10"/>
+      <rect class="esp-can" x="322" y="108" width="116" height="80" rx="4"/>
+      <text class="esp-t" x="380" y="154" text-anchor="middle">ESP32</text>
+      <text class="esp-s" x="380" y="214" text-anchor="middle">MicroPython 1.24</text>
+      <text class="esp-s" x="380" y="232" text-anchor="middle">main.py · 4 threads</text>
+      <rect class="usb" x="362" y="318" width="36" height="16" rx="3"/>`;
+    for (let i = 0; i < 9; i++) g += `<rect class="pinh" x="294" y="${112 + i * 22}" width="8" height="6"/><rect class="pinh" x="458" y="${112 + i * 22}" width="8" height="6"/>`;
+    PARTS.forEach((p, i) => {
+      const bx = p.side === 'l' ? p.x + 170 : p.x, ex = p.side === 'l' ? 298 : 462, by = p.y + 22;
+      const mx = (bx + ex) / 2;
+      g += `<g class="part" data-i="${i}" tabindex="0" role="button" aria-label="${p.name}, ${p.pin}">
+        <path class="wire-p" d="M${bx} ${by} C${mx} ${by} ${mx} ${p.py} ${ex} ${p.py}"/>
+        <rect class="box" x="${p.x}" y="${p.y}" width="170" height="44" rx="8"/>
+        <text class="nm" x="${p.x + 12}" y="${p.y + 19}">${p.name.length > 20 ? p.name.slice(0, 19) + '…' : p.name}</text>
+        <text class="pn" x="${p.x + 12}" y="${p.y + 35}">${p.bus} · ${p.pin}</text>
+      </g>`;
     });
-
-    // ---- reset & flash ----
-    let busy = false;
-    async function reset(first) {
-      if (busy) return;
-      busy = true;
-      stopBlink(); setLed(false);
-      Object.values(pins).forEach(p => { p.high = false; p.g.classList.remove('high'); });
-      if (!first) log('');
-      const boot = [
-        'ets Jun  8 2016 00:22:57', '',
-        `rst:${first ? '0x1 (POWERON_RESET)' : '0xc (SW_CPU_RESET)'},boot:0x13 (SPI_FAST_FLASH_BOOT)`,
-        'configsip: 0, SPIWP:0xee',
-        'mode:DIO, clock div:2',
-        'load:0x3fff0030,len:1184',
-        'load:0x40078000,len:13232',
-        'load:0x40080400,len:3028',
-        'entry 0x400805e4'
-      ];
-      for (const l of boot) { log(l, 'd'); await wait(first ? 40 : 70); }
-      log('hello from ~/likes/esp32 :)', 'w');
-      log('try: click a pin, or hit Run blink', 'c');
-      busy = false;
+    wsvg.innerHTML = g;
+    const partEls = [...wsvg.querySelectorAll('.part')];
+    function part(i) {
+      const p = PARTS[i];
+      partEls.forEach((el, j) => el.classList.toggle('on', j === i));
+      info.innerHTML = `<p class="wi-pin">${p.bus} · ${p.pin}</p><h3>${p.name}</h3><p>${p.txt}</p><pre>${esc(p.code)}</pre>`;
     }
-    const bar = document.getElementById('flash-bar');
-    const btnFlash = document.getElementById('btn-flash');
-    async function flash() {
-      if (busy) return;
-      busy = true; btnFlash.disabled = true;
-      stopBlink();
-      if (streamTimer) btnStream.click();
-      log(''); log('$ idf.py -p /dev/ttyUSB0 flash', 'w');
-      for (const l of ['esptool.py v4.7.0', 'Serial port /dev/ttyUSB0', 'Connecting....', 'Chip is ESP32-D0WD-V3 (revision v3.1)',
-        'Features: WiFi, BT, Dual Core, 240MHz', 'Crystal is 40MHz', 'Uploading stub...', 'Stub running...',
-        'Changing baud rate to 460800', 'Compressed 792112 bytes to 501387...']) { log(l, 'd'); await wait(110); }
-      for (let p = 0; p <= 100; p += 4) {
-        bar.style.width = p + '%';
-        if (p % 12 === 0 || p === 100) log(`Writing at 0x${(0x10000 + Math.round(p / 100 * 0xc1fff)).toString(16).padStart(8, '0')}... (${p} %)`, 'c');
-        await wait(70);
+    wsvg.addEventListener('pointerover', e => { const el = e.target.closest('.part'); if (el) part(+el.dataset.i); });
+    wsvg.addEventListener('click', e => { const el = e.target.closest('.part'); if (el) part(+el.dataset.i); });
+    wsvg.addEventListener('focusin', e => { const el = e.target.closest('.part'); if (el) part(+el.dataset.i); });
+    part(0);
+
+    // ---------- 3. the screen ----------
+    const tft = $('tft');
+    const READ = [['DissolvedO2', '5.72', 'mg/l'], ['Temperature', '32.88', 'C'], ['Turbidity', '0.00', 'ntu'], ['Solidity', '0.57', 'ppm'], ['pH', '7.01', '']];
+    let boot = 0;
+    async function reboot() {
+      const me = ++boot;
+      const line = (t, c) => { const d = document.createElement('div'); d.textContent = t; if (c) d.className = c; tft.appendChild(d); };
+      const clear = () => { tft.innerHTML = ''; };
+      const step = async (ms) => { await wait(reduce ? 0 : ms); return me === boot; };
+      clear(); if (!await step(300)) return;
+      line('Searching for WiFi', 'b'); if (!await step(1400)) return;
+      clear(); line('WiFi Found!', 'g'); if (!await step(700)) return;
+      line('Attempting connection...', 'g'); if (!await step(1200)) return;
+      clear();
+      line('Aquarium Monitor Unit 02', 'h');
+      line('WiFi: Online(TechHatchery)', 'g');
+      line('Firebase: Connected', 'g');
+      tft.insertAdjacentHTML('beforeend', '<div class="sp"></div>');
+      for (const [k, v, u] of READ) {
+        if (!await step(180)) return;
+        tft.insertAdjacentHTML('beforeend', `<div class="rd"><span>${k}</span><b>${v}</b><i>${u}</i></div>`);
       }
-      log('Wrote 792112 bytes (501387 compressed) at 0x00010000 in 3.1 seconds', 'd');
-      log('Hash of data verified.', 'w');
-      log('Hard resetting via RTS pin...', 'd');
-      await wait(400);
-      bar.style.width = '0';
-      btnFlash.disabled = false; busy = false;
-      reset();
     }
-    btnFlash.addEventListener('click', flash);
-    const hw = (id, fn) => {
-      const el = document.getElementById(id);
-      el.addEventListener('click', () => fn());
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
-    };
-    hw('hw-en', () => reset());
-    hw('hw-boot', flash);
-
-    reset(true);
+    $('reboot').addEventListener('click', reboot);
+    const TH = [['temp', 1000], ['tds', 2000], ['turbidity', 2000], ['salinity', 2000]];
+    $('threads').innerHTML = TH.map(([n, ms]) => `<div class="th" style="--ms:${ms}ms"><code>_thread · ${n}</code><span class="tick"><i></i></span><small>every ${ms / 1000}s</small></div>`).join('');
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { reboot(); o.disconnect(); } }), { threshold: .4 }).observe(tft);
   })();
   </script>
 </body>

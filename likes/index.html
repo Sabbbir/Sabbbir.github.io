@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>~/likes · Sabbir Ahmed</title>
-  <meta name="description" content="The off-the-clock side of Sabbir Ahmed: ESP32 boards, Linux, Fedora and the command line.">
+  <meta name="description" content="The off-the-clock side of Sabbir Ahmed: Linux, Arduino, Raspberry Pi and ESP32, as one git tree.">
   <meta property="og:title" content="~/likes · Sabbir Ahmed">
-  <meta property="og:description" content="The off-the-clock side: ESP32 boards, Linux, Fedora and the command line.">
+  <meta property="og:description" content="Linux, Arduino, Raspberry Pi and ESP32, as one git tree.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sabbbir.github.io/likes/">
   <meta name="theme-color" content="#0b0b0a">
@@ -26,7 +26,7 @@
         <span class="w">Things</span><span class="w">I</span><span class="w">like</span>
       </h1>
       <div class="hub-row">
-        <p class="lede">The research lives <a href="../index.html">over there</a>. This is what I do with my hands: sensor boards sitting in shrimp ponds in Khulna, a Raspberry Pi reading number plates at a gate, Arduino labs I teach, and the Fedora machine and terminal it all runs from. Every page has something to poke at.</p>
+        <p class="lede">The research lives <a href="../index.html">over there</a>. This is the other branch: six years of Linux, and the boards that grew out of it. Read the tree from the top, where it started, down to now. Click any commit to open its page.</p>
         <svg class="hub-stamp" viewBox="0 0 128 128" aria-hidden="true">
           <defs><path id="ring" d="M64 64m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
           <text><textPath href="#ring">not on the CV ✳ not on the CV ✳</textPath></text>
@@ -35,59 +35,142 @@
       </div>
     </section>
 
-    <nav class="bands" id="bands" aria-label="Things I like"></nav>
+    <section class="wrap tree-sec" aria-labelledby="tree-h">
+      <div class="tree-head">
+        <h2 id="tree-h"><span>$</span> git log --graph --reverse</h2>
+        <div class="tree-legend" id="tree-legend" role="group" aria-label="Highlight a branch"></div>
+      </div>
+      <div class="tree" id="tree">
+        <svg class="tree-svg" id="tree-svg" aria-hidden="true"></svg>
+        <ol class="tree-rows" id="tree-rows"></ol>
+      </div>
+    </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track"><span>idf.py flash monitor</span><span>sudo dnf upgrade</span><span>ls -lah</span><span>git commit -m "it works now"</span><span>Ctrl-R</span><span>uname -r</span></div>
+      <div class="marquee-track"><span>esptool.py --port /dev/ttyUSB0 write_flash</span><span>sudo dnf upgrade</span><span>Serial.println("Counter reset")</span><span>tmux attach</span><span>distance &lt; 500 and strength &gt; 500</span><span>set number relativenumber</span></div>
     </div>
   </main>
   <footer id="lk-foot"></footer>
-  <div class="peek" id="peek" aria-hidden="true"></div>
 
   <script src="likes.js"></script>
   <script>
-    // ---- bands ----
-    const PEEK = {
-      esp32: "<pre>┌──────┐\n│ ESP32│~~\n└┬┬┬┬┬┘\n blink</pre>",
-      arduino: "<pre> ┌─UNO─┐\n │ ◉ ▣ │\n └┬┬┬┬┘\n lab 01</pre>",
-      pi: "<pre>🚗 ─ ─ ┊\n   [◉]\n ঢাকা মেট্রো</pre>",
-      linux: "<pre>  .--.\n |o_o |\n |:_/ |\n//   \\ \\</pre>",
-      fedora: "<pre>  ____\n_|____|_\n\ndnf upgrade</pre>",
-      cli: "<pre>$ _\n\ntype `help`</pre>"
-    };
-    const bands = document.getElementById('bands');
-    bands.innerHTML = LIKES.map((l, i) => `
-      <a class="band${l.label.length > 8 ? ' long' : ''}" href="${l.href}" data-id="${l.id}" style="--bc:${l.color}">
-        <span class="num">0${i + 1}</span>
-        <span class="word">${l.label}</span>
-        <span class="tag">${l.tag}</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>`).join('');
-
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    // ---- floating peek over the bands ----
-    const peek = document.getElementById('peek');
-    if (fine && !reduce) {
-      let tx = -300, ty = -300, px = tx, py = ty, s = 0, ts = 0;
-      bands.addEventListener('pointermove', e => {
-        const b = e.target.closest('.band');
-        tx = e.clientX + 110; ty = e.clientY - 20;
-        if (b && peek.dataset.id !== b.dataset.id) {
-          peek.dataset.id = b.dataset.id;
-          peek.innerHTML = PEEK[b.dataset.id];
-          peek.style.setProperty('--pc', b.style.getPropertyValue('--bc'));
-        }
-        ts = b ? 1 : 0;
+    // ---- the tree: one git graph for everything on these pages ----
+    // lanes, left to right. me in the middle-left, Linux left of it, boards to the right.
+    const LANE = {
+      linux:   { x: 30,  c: '#ffd400', name: 'linux',   href: 'linux.html' },
+      me:      { x: 66,  c: '#f4f1e8', name: 'me',      href: '../index.html' },
+      arduino: { x: 102, c: '#3b9dff', name: 'arduino', href: 'arduino.html' },
+      pi:      { x: 134, c: '#ff3366', name: 'raspberry-pi', href: 'pi.html' },
+      esp32:   { x: 166, c: '#2bff88', name: 'esp32',   href: 'esp32.html' }
+    };
+    const T = [
+      { l: 'me', d: 'school', h: 'A Windows PC, like everyone', p: 'Where every branch below starts.' },
+      { l: 'linux', d: '7th grade', stub: true, h: 'A cousin dual-boots my PC with Linux', p: 'I didn\'t understand it and went back to Windows. It stuck anyway.', href: 'linux.html' },
+      { l: 'linux', d: '2020', ref: 'linux', h: 'Lockdown: Kali in a VM', p: 'Security videos made me curious. I learned I like building more than breaking.', href: 'linux.html' },
+      { l: 'linux', d: '2021', h: 'Arch on bare metal', p: 'r/unixporn did it. Every package picked by hand.', href: 'linux.html' },
+      { l: 'arduino', d: '2023 · 3.2', ref: 'arduino', h: 'My first Arduino', p: 'Third year, second semester. A blink, a button counter, a 25-minute timer.', href: 'arduino.html' },
+      { l: 'pi', d: '~2023', ref: 'raspberry-pi', h: 'My first Raspberry Pi', p: 'A Linux box small enough to bolt to a gate.', href: 'pi.html' },
+      { l: 'linux', d: '2023', h: 'Fedora, whole disk', p: 'Left Arch over drivers, deleted Windows, and stayed.', href: 'linux.html' },
+      { l: 'pi', d: 'Jan–May 2024', h: 'Reading Bengali number plates', p: 'YOLOv8 on a Pi 4 at a JUST gate, 96.2% on our test set.', href: 'pi.html' },
+      { l: 'pi', d: 'Mar 2024', from: 'arduino', end: true, h: 'Merge: the LiDAR trigger', p: 'An Arduino decodes TFMini frames and hands clean lines to Python on the Pi.', href: 'arduino.html' },
+      { l: 'arduino', d: 'Oct 2024', h: 'Teaching the IoT labs at JUST', p: 'Now I\'m on the other side of the bench.', href: 'arduino.html' },
+      { l: 'esp32', d: 'Nov 2024', from: 'arduino', ref: 'esp32', h: 'My first ESP32', p: 'One thermometer, a CSV that thinks it\'s 1 Jan 2000, and "Hello World!" on a TFT.', href: 'esp32.html' },
+      { l: 'esp32', d: '2025', from: 'linux', h: 'Six hatchery tanks, one ESP32 each', p: 'MicroPython flashed from Fedora, four probes, a screen and a dashboard.', href: 'esp32.html' },
+      { l: 'linux', d: 'May 2026', h: 'Fedora 44, fresh install', p: '30,000+ commands since 2021. My .vimrc and tools are on the page.', href: 'linux.html' },
+      { l: 'me', d: 'now', head: true, ref: 'HEAD', h: 'You are here', p: 'The research lives on the main site. This tree keeps growing.', href: '../index.html' }
+    ];
+    const tree = document.getElementById('tree'), tsvg = document.getElementById('tree-svg'), trows = document.getElementById('tree-rows');
+    const side = r => (r.l === 'linux' || r.l === 'me') ? 'l' : 'r';
+    trows.innerHTML = T.map((r, i) => {
+      const L = LANE[r.l], tag = r.href ? 'a' : 'div';
+      return `<li class="t-row ${side(r)}" data-i="${i}" data-l="${r.l}" style="--lc:${L.c}">
+        <${tag} class="t-card${r.stub ? ' stub' : ''}${r.head ? ' head' : ''}"${r.href ? ` href="${r.href}"` : ''}>
+          <span class="t-meta"><span class="t-date">${r.d}</span>${r.ref ? `<span class="t-ref">${r.ref}</span>` : ''}</span>
+          <b>${r.h}</b><span class="t-p">${r.p}</span>${r.href ? '<span class="t-go" aria-hidden="true">↗</span>' : ''}
+        </${tag}>
+      </li>`;
+    }).join('');
+    const tEls = [...trows.children];
+    const legend = document.getElementById('tree-legend');
+    legend.innerHTML = Object.entries(LANE).map(([k, L]) => `<button type="button" data-l="${k}" style="--lc:${L.c}" aria-pressed="false"><i></i>${L.name}</button>`).join('');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const GW = 196;
+    function drawTree() {
+      const box = tree.getBoundingClientRect();
+      const col = tsvg.getBoundingClientRect();
+      const H = tree.offsetHeight;
+      const Y = tEls.map(li => { const c = li.querySelector('.t-card').getBoundingClientRect(); return c.top - box.top + Math.min(c.height / 2, 34); });
+      const W = col.width || GW, k = W / GW, narrow = W < GW;
+      tsvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      tsvg.setAttribute('height', H);
+      tsvg.innerHTML = '';
+      const on = tree.classList.contains('in');
+      let delay = 0;
+      const line = (d, l, dash) => {
+        const p = mk('path', { d, stroke: LANE[l].c, class: 'gl-line' + (dash ? ' dash' : '') + (on ? ' on' : ''), pathLength: 1, 'data-l': l });
+        p.style.setProperty('--dl', (delay += 70) + 'ms');
+        tsvg.appendChild(p);
+      };
+      const X = l => LANE[l].x * k;
+      const vert = (l, a, b) => `M${X(l)} ${a} L${X(l)} ${b}`;
+      const fork = (l1, y1, l2, y2) => `M${X(l1)} ${y1} C${X(l1)} ${y1 + (y2 - y1) * .6} ${X(l2)} ${y1 + (y2 - y1) * .4} ${X(l2)} ${y2}`;
+      const first = l => T.findIndex(r => r.l === l && !r.stub);
+      const last = l => T.length - 1 - [...T].reverse().findIndex(r => r.l === l);
+      const iHead = T.length - 1;
+      // trunk
+      line(vert('me', Y[0], Y[iHead]), 'me');
+      // the cousin's stub
+      line(fork('me', Y[0] + 10, 'linux', Y[1]), 'linux', true);
+      // lanes: fork off something, run down, and (if still alive) merge into HEAD
+      const lanes = [['linux', 'me'], ['arduino', 'me'], ['pi', 'me'], ['esp32', 'arduino']];
+      for (const [l, parent] of lanes) {
+        const f = first(l), z = last(l);
+        const py = Y[f - 1] + (Y[f] - Y[f - 1]) * .25;
+        line(fork(parent, py, l, Y[f]), l);
+        if (T[z].end) line(vert(l, Y[f], Y[z]), l);
+        else { line(vert(l, Y[f], Y[iHead] - 46), l); line(fork(l, Y[iHead] - 46, 'me', Y[iHead]), l); }
+      }
+      // cross-lane merges
+      T.forEach((r, i) => {
+        if (!r.from || i === first(r.l)) return;
+        line(fork(r.from, Y[i] - 40, r.l, Y[i]), r.from, r.from === 'linux');
       });
-      bands.addEventListener('pointerleave', () => { ts = 0; });
-      (function loop() {
-        px += (tx - px) * .16; py += (ty - py) * .16; s += (ts - s) * .2;
-        peek.style.transform = `translate3d(${px}px, ${py}px, 0) scale(${s.toFixed(3)}) rotate(${(tx - px) * .05}deg)`;
-        requestAnimationFrame(loop);
-      })();
+      // dots + little ticks out to the card
+      T.forEach((r, i) => {
+        const x = X(r.l), L = LANE[r.l];
+        const tx = side(r) === 'l' && !narrow ? 0 : W;
+        tsvg.appendChild(mk('path', { d: `M${x} ${Y[i]} L${tx} ${Y[i]}`, class: 't-tick', stroke: L.c, 'data-i': i }));
+        const hollow = r.stub || r.end;
+        tsvg.appendChild(mk('circle', { cx: x, cy: Y[i], r: r.head ? 9 : 6, class: 'gl-dot t-dot' + (r.head ? ' head' : ''), stroke: L.c, fill: hollow ? '#0b0b0a' : L.c, 'data-i': i, 'data-l': r.l }));
+      });
+      applyFocus();
     }
+    let focusL = null, hotI = -1;
+    function applyFocus() {
+      tree.classList.toggle('focus', !!focusL);
+      tsvg.querySelectorAll('[data-l]').forEach(e => e.classList.toggle('dim', !!focusL && e.dataset.l !== focusL));
+      tEls.forEach(li => li.classList.toggle('dim', !!focusL && li.dataset.l !== focusL));
+      tsvg.querySelectorAll('.t-dot').forEach(d => d.classList.toggle('hot', +d.dataset.i === hotI));
+      tsvg.querySelectorAll('.t-tick').forEach(d => d.classList.toggle('hot', +d.dataset.i === hotI));
+      legend.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === focusL)));
+    }
+    legend.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; focusL = focusL === b.dataset.l ? null : b.dataset.l; applyFocus(); });
+    trows.addEventListener('pointerover', e => { const li = e.target.closest('.t-row'); hotI = li ? +li.dataset.i : -1; applyFocus(); });
+    trows.addEventListener('pointerleave', () => { hotI = -1; applyFocus(); });
+    trows.addEventListener('focusin', e => { const li = e.target.closest('.t-row'); hotI = li ? +li.dataset.i : -1; applyFocus(); });
+    drawTree();
+    new ResizeObserver(drawTree).observe(tree);
+    if (document.fonts) document.fonts.ready.then(drawTree);
+    if (reduce) tree.classList.add('in'), drawTree();
+    else new IntersectionObserver((es, o) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      tree.classList.add('in');
+      tsvg.querySelectorAll('.gl-line').forEach(p => p.classList.add('on'));
+      o.disconnect();
+    }), { threshold: .05 }).observe(tree);
 
     // ---- headline letters stretch toward the pointer ----
     const word = document.getElementById('flex-word');

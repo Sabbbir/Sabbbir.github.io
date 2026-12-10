@@ -57,9 +57,9 @@
     <section class="wrap hero">
       <div class="hero-grid">
         <div>
-          <p class="kicker">03 / 06 · like</p>
+          <p class="kicker">03 / 04 · like</p>
           <h1 class="mega longer">Rasp<span class="out">berry</span> Pi</h1>
-          <p class="lede">A whole Linux computer for the price of a textbook. Mine sat at a gate at JUST and read Bengali number plates: a camera, a LiDAR sensor and YOLOv8, running at the edge with no server behind it.</p>
+          <p class="lede">From January to May 2024, a Raspberry Pi 4 of ours sat at a gate at JUST and read Bengali number plates: a camera, a LiDAR sensor and YOLOv8, running at the edge with no server behind it. This is how we built it.</p>
         </div>
         <p class="hero-side">board <b>Pi 4</b><br>model <b>YOLOv8</b><br>plate accuracy <b>96.2%</b></p>
       </div>
@@ -95,7 +95,7 @@
       <div class="wrap">
         <div class="section-head rv"><h2>Why it was built this way</h2></div>
         <div class="whyl">
-          <div class="rv"><h3>LiDAR first</h3><p>Running YOLO on every frame would cook a Pi 4. A cheap LiDAR watches the lane, and the camera and model only wake up when something actually crosses it.</p></div>
+          <div class="rv"><h3>LiDAR first</h3><p>Running YOLO on every frame would cook a Pi 4. A cheap LiDAR watches the lane, and the camera and model only wake up when something actually crosses it. In my <code>us.py</code> that rule is one line: <code>distance &lt; 500 and strength &gt; 500</code>.</p></div>
           <div class="rv"><h3>Our own data</h3><p>There wasn't a good Bengali plate dataset, so we collected and annotated our own, in both YOLO and COCO formats.</p></div>
           <div class="rv"><h3>Edge, not cloud</h3><p>Campus internet isn't something you bet a gate on. Detection, reading and logging all run on the board, and a Django app shows the results.</p></div>
         </div>
@@ -107,7 +107,7 @@
         <div class="section-head rv"><h2>The numbers</h2></div>
         <div class="facts">
           <div class="fact rv"><span class="big">96.2%</span><p>Plate recognition accuracy on our test set.</p></div>
-          <div class="fact rv"><span class="big">Pi 4</span><p>Quad-core ARM, a few watts, and it runs a full Linux, so the same Python I use everywhere else.</p></div>
+          <div class="fact rv"><span class="big">ttyACM0</span><p>Where the LiDAR's Arduino shows up on the Pi. Python reads its lines with <code>pyserial</code>. <a href="arduino.html">The byte-level side is on the Arduino page.</a></p></div>
           <div class="fact rv"><span class="big">5 mo</span><p>January to May 2024, with JUST CSE and the university's ICT Cell.</p></div>
           <div class="fact rv"><span class="big">0</span><p>Servers. Everything happens on the board at the gate.</p></div>
         </div>

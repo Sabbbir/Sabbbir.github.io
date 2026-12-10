@@ -3,12 +3,10 @@
 // Add a page: add it to LIKES, then copy one of the pages.
 // ============================================================
 const LIKES = [
-  { id: "esp32",   href: "esp32.html",   label: "ESP32",   color: "#c8ff00", tag: "36 sensors in shrimp ponds, Khulna" },
-  { id: "arduino", href: "arduino.html", label: "Arduino", color: "#00e0c6", tag: "the board I teach IoT labs on" },
-  { id: "pi",      href: "pi.html",      label: "Raspberry Pi", color: "#ff5a36", tag: "reads Bengali number plates at the gate" },
-  { id: "linux",   href: "linux.html",   label: "Linux",   color: "#ffd400", tag: "six years, four distros, one terminal" },
-  { id: "fedora",  href: "fedora.html",  label: "Fedora",  color: "#4d8dff", tag: "my daily driver. new things, early." },
-  { id: "cli",     href: "cli.html",     label: "CLI",     color: "#ff2e88", tag: "where all of the above actually happens" }
+  { id: "linux",   href: "linux.html",   label: "Linux",        color: "#ffd400", tag: "six years, four distros, 30,000+ commands" },
+  { id: "arduino", href: "arduino.html", label: "Arduino",      color: "#3b9dff", tag: "since 3.2: switches, a timer, a LiDAR" },
+  { id: "pi",      href: "pi.html",      label: "Raspberry Pi", color: "#ff3366", tag: "reads Bengali number plates at a gate" },
+  { id: "esp32",   href: "esp32.html",   label: "ESP32",        color: "#2bff88", tag: "six aquarium tanks, one board each" }
 ];
 
 (function () {

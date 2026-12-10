@@ -4,55 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arduino · ~/likes · Sabbir Ahmed</title>
-  <meta name="description" content="The board I teach IoT labs on, with a potentiometer you can turn.">
+  <meta name="description" content="How I used the Arduino: the sketches that survived in my repo, a 25-minute button timer, and decoding a TFMini LiDAR byte by byte.">
   <meta name="theme-color" content="#0b0b0a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
   <link rel="stylesheet" href="likes.css">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <style>
-    body.p-arduino { --on-c: #04211d; }
-    .bench { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-    .rig { width: 100%; height: auto; display: block; border-radius: 14px; background: #050505; border: 1px solid var(--ink-3); }
-    .rig .uno { fill: #00796b; }
-    .rig .uno-in { fill: none; stroke: #00a693; stroke-width: 1; }
-    .rig .hdr { fill: #111; }
-    .rig .chip { fill: #111; }
-    .rig .silk { fill: #b8f3ea; font: 600 11px var(--mono); }
-    .rig .silk-d { fill: #8d8a80; font: 500 10px var(--mono); }
-    .rig .bb { fill: #e9e6dc; }
-    .rig .hole { fill: #bdb9ad; }
-    .rig .w1 { stroke: var(--teal); stroke-width: 3; fill: none; stroke-linecap: round; }
-    .rig .w2 { stroke: #ff5a36; stroke-width: 3; fill: none; stroke-linecap: round; }
-    .rig .w3 { stroke: #ffd400; stroke-width: 3; fill: none; stroke-linecap: round; }
-    .rig .w4 { stroke: #4d8dff; stroke-width: 3; fill: none; stroke-linecap: round; }
-    .rig .knob { fill: #2a6bd8; }
-    .rig .knob-mark { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
-    .rig .servo { fill: #1d1d1b; }
-    .rig .horn { fill: #f4f1e8; transform-box: view-box; }
-    .rig .led-glow { fill: #ff3b30; }
-    .controls { display: grid; gap: 1rem; margin-top: 1.2rem; }
-    .slider { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; font-size: .78rem; }
-    .slider input { width: 100%; accent-color: var(--teal); height: 24px; }
-    .slider output { color: var(--teal); font-weight: 600; min-width: 5ch; text-align: right; font-variant-numeric: tabular-nums; }
-    .readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
-    .readout div { border: 1px solid var(--ink-3); border-radius: 12px; padding: .7rem .8rem; }
-    .readout b { display: block; font: 900 1.8rem/1 var(--display); font-variation-settings: "wdth" 110; color: var(--teal); font-variant-numeric: tabular-nums; }
-    .readout span { font-size: .66rem; color: var(--dim); }
-    .code .live { color: var(--ink); background: var(--teal); padding: 0 .25rem; border-radius: 3px; }
-    .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; perspective: 900px; }
-    .q { position: relative; height: 170px; cursor: pointer; border: 0; background: none; padding: 0; text-align: left; }
-    .q .in { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); transform-style: preserve-3d; }
-    .q.flip .in { transform: rotateY(180deg); }
-    .q .f, .q .b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 1.1rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .q .f { background: var(--ink-2); border: 1px solid var(--ink-3); }
-    .q .f b { font: 800 1.3rem/1.15 var(--display); font-variation-settings: "wdth" 100; }
-    .q .f small { color: var(--dim); font-size: .66rem; }
-    .q .b { background: var(--teal); color: var(--on-c); transform: rotateY(180deg); font-size: .78rem; line-height: 1.6; }
-    .q:hover .f { border-color: var(--teal); }
-    @media (max-width: 900px) { .bench { grid-template-columns: 1fr; } }
-  </style>
 </head>
 <body class="p-arduino" data-page="arduino">
   <header id="lk-bar"></header>
@@ -60,52 +18,87 @@
     <section class="wrap hero">
       <div class="hero-grid">
         <div>
-          <p class="kicker">02 / 06 · like</p>
-          <h1 class="mega longer">Ard<span class="out">uino</span></h1>
-          <p class="lede">The board I teach on. As a TA at JUST I've run IoT labs for undergraduates, and nearly every one starts here: one LED, one knob, and the moment a student realises the code they wrote is moving something in the real world.</p>
+          <p class="kicker">02 / 04 · like</p>
+          <h1 class="mega long">Ard<span class="out">uino</span></h1>
+          <p class="lede">My first board, in 3.2 (third year, second semester), 2023. My repo's README says it better than I could now:</p>
+          <blockquote class="readme">"Recently all my Arduino code has been deleted. So this repo will contain all the codes that I will be doing from now on. I love hardware but not dedicated enough."<cite>— <a href="https://github.com/Sabbbir/Arduino">Sabbbir/Arduino</a>, README.md</cite></blockquote>
         </div>
-        <p class="hero-side">role <b>lab TA, JUST</b><br>labs <b>ML · DS · IoT</b><br>first lab <b>blink</b></p>
+        <p class="hero-side">first board <b>2023</b><br>LiDAR <b>Mar 2024</b><br>teaching IoT labs <b>since Oct 2024</b></p>
       </div>
     </section>
 
+    <!-- 1. the sketches -->
     <section class="section">
       <div class="wrap">
         <div class="section-head rv">
-          <h2>Lab 03: turn the knob</h2>
-          <span class="hint">a potentiometer drives an LED and a servo</span>
+          <h2>What survived the wipe</h2>
+          <span class="hint">my three sketches, running on a board you can press</span>
         </div>
-        <div class="bench">
-          <div class="rv">
-            <svg class="rig" id="rig" viewBox="0 0 560 300" role="img" aria-label="Arduino Uno wired to a potentiometer, an LED and a servo on a breadboard."></svg>
-            <div class="controls">
-              <label class="slider"><span>knob</span><input type="range" id="pot" min="0" max="1023" value="300" aria-label="Potentiometer"><output id="pot-out">300</output></label>
-              <div class="readout">
-                <div><b id="r-a">300</b><span>analogRead(A0)</span></div>
-                <div><b id="r-pwm">75</b><span>LED PWM (0–255)</span></div>
-                <div><b id="r-deg">53°</b><span>servo angle</span></div>
-              </div>
+        <div class="sk-tabs rv" id="sk-tabs" role="tablist" aria-label="Sketch"></div>
+        <div class="uno-row rv">
+          <div class="uno-wrap">
+            <svg class="uno" id="uno" viewBox="0 0 420 300" aria-hidden="true"></svg>
+            <div class="uno-btns">
+              <button class="btn" id="b1" type="button">press A1</button>
+              <button class="btn ghost" id="b2" type="button">press A3</button>
+              <label class="fast"><input type="checkbox" id="fast" checked> 60× speed</label>
             </div>
           </div>
-          <pre class="code rv" id="code"></pre>
+          <div class="uno-side">
+            <div class="panel">
+              <div class="panel-top"><i></i><i></i><i></i><span>Serial Monitor · 9600 baud</span><span class="right" id="sk-file"></span></div>
+              <div class="panel-body log" id="serial" style="height:170px" aria-live="polite"></div>
+            </div>
+            <pre class="sk-code" id="sk-code"></pre>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- 2. lidar -->
     <section class="section">
       <div class="wrap">
-        <div class="section-head rv"><h2>What I check first in every lab</h2><span class="hint">click a card</span></div>
-        <div class="qs" id="qs"></div>
+        <div class="section-head rv">
+          <h2>The LiDAR job</h2>
+          <span class="hint">Mar 2024 · <a href="https://github.com/Sabbbir/LiDAR-sensor">Sabbbir/LiDAR-sensor</a></span>
+        </div>
+        <p class="prose rv">For the <a href="pi.html">number-plate gate</a> I needed to know when a car was in the lane. A TFMini LiDAR streams 9-byte frames over serial. I read them on an Arduino with <code>SoftwareSerial</code> on pin 2, checked each frame myself, and sent clean lines to Python on the Pi. Move the car and watch the bytes.</p>
+        <div class="lidar rv">
+          <div class="lidar-ctl">
+            <label for="dist">object distance <b id="dist-v">312 cm</b></label>
+            <input type="range" id="dist" min="30" max="1200" value="312">
+            <label for="str">return strength <b id="str-v">1450</b></label>
+            <input type="range" id="str" min="50" max="3000" value="1450">
+            <button class="btn ghost" id="noise" type="button">Inject a bad byte</button>
+          </div>
+          <div class="frame-wrap">
+            <div class="frame" id="frame"></div>
+            <div class="frame-key"><span class="k-h">header 0x59 0x59</span><span class="k-d">distance L H</span><span class="k-s">strength L H</span><span class="k-x">other</span><span class="k-c">checksum</span></div>
+            <div class="frame-math" id="frame-math"></div>
+          </div>
+        </div>
+        <div class="handoff rv">
+          <div class="panel">
+            <div class="panel-top"><i></i><i></i><i></i><span>Arduino → Serial.print</span></div>
+            <div class="panel-body log" id="ard-out" style="height:150px"></div>
+          </div>
+          <div class="arrow-pipe" aria-hidden="true"><span>USB</span><b>/dev/ttyACM0</b></div>
+          <div class="panel">
+            <div class="panel-top"><i></i><i></i><i></i><span>us.py on the Pi · detection()</span></div>
+            <div class="panel-body log" id="py-out" style="height:150px"></div>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- 3. teaching -->
     <section class="section">
-      <div class="wrap split">
-        <div class="rv">
-          <div class="section-head"><h2>Arduino or ESP32?</h2></div>
-        </div>
-        <div class="prose rv">
-          <p>For teaching, Arduino. It's 5 V and forgiving, the IDE hides almost nothing that matters on day one, and when it breaks there are a thousand forum posts for the exact error.</p>
-          <p>For a project that needs Wi-Fi, an <a href="esp32.html">ESP32</a>. The pond monitor would have been a mess of shields on an Uno. Knowing both tells you when to reach for which.</p>
+      <div class="wrap">
+        <div class="section-head rv"><h2>Now I'm on the other side of the bench</h2></div>
+        <div class="facts">
+          <div class="fact rv"><span class="big">Oct 2024</span><p>Started teaching the IoT labs at JUST, two years after my own first board.</p></div>
+          <div class="fact rv"><span class="big">0x59</span><p>Every TFMini frame starts with two of these. My sketch drops any frame that doesn't, or whose checksum is off.</p></div>
+          <div class="fact rv"><span class="big">→ ESP32</span><p>Where I went next when I needed Wi-Fi and more than one thing at a time. <a href="esp32.html">The aquarium build</a>.</p></div>
         </div>
       </div>
     </section>
@@ -117,91 +110,114 @@
   <script src="likes.js"></script>
   <script>
   (function () {
-    const rig = document.getElementById('rig');
-    let holes = '';
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 22; c++) holes += `<rect class="hole" x="${322 + c * 10}" y="${186 + r * 10}" width="4" height="4"/>`;
-    rig.innerHTML = `
-      <rect class="uno" x="24" y="40" width="250" height="180" rx="10"/>
-      <rect class="uno-in" x="32" y="48" width="234" height="164" rx="6"/>
-      <rect class="hdr" x="90" y="48" width="160" height="12"/>
-      <rect class="hdr" x="110" y="200" width="140" height="12"/>
-      <rect x="14" y="70" width="40" height="34" rx="3" fill="#9a9a96"/>
-      <rect x="14" y="150" width="34" height="30" rx="3" fill="#111"/>
-      <rect class="chip" x="130" y="120" width="96" height="26" rx="2"/>
-      <text class="silk" x="150" y="100">UNO</text>
-      <text class="silk-d" x="232" y="76">~9</text>
-      <text class="silk-d" x="196" y="76">~5</text>
-      <text class="silk-d" x="224" y="196">A0</text>
-      <text class="silk-d" x="130" y="196">5V GND</text>
-      <rect class="bb" x="310" y="176" width="236" height="62" rx="4"/>
-      ${holes}
-      <path class="w1" d="M200 60 V22 H360 V186"/>
-      <path class="w4" d="M236 60 V30 H470 V96"/>
-      <path class="w3" d="M232 212 V258 H420 V236"/>
-      <path class="w2" d="M140 212 V270 H500 V236"/>
-      <circle class="led-glow" id="glow" cx="360" cy="166" r="22" opacity="0"/>
-      <path d="M352 186 V168 a8 8 0 0 1 16 0 V186 Z" id="led" fill="#5a1410"/>
-      <text class="silk-d" x="346" y="252">LED</text>
-      <circle class="knob" cx="420" cy="214" r="18"/>
-      <line class="knob-mark" id="knob" x1="420" y1="214" x2="420" y2="200"/>
-      <text class="silk-d" x="398" y="290">10kΩ pot</text>
-      <rect class="servo" x="440" y="96" width="70" height="40" rx="4"/>
-      <text class="silk-d" x="452" y="152">servo</text>
-      <g id="horn"><rect class="horn" x="471" y="76" width="8" height="34" rx="4"/></g>
-      <circle cx="475" cy="106" r="7" fill="#f4f1e8"/>`;
-
-    const SRC = [
-      '<span class="k">#include</span> &lt;Servo.h&gt;',
-      'Servo arm;',
-      '',
-      '<span class="k">void</span> setup() {',
-      '  pinMode(<span class="n">5</span>, OUTPUT);',
-      '  arm.attach(<span class="n">9</span>);',
-      '}',
-      '',
-      '<span class="k">void</span> loop() {',
-      '  <span class="k">int</span> v = analogRead(A0);       <span class="cm">// <span class="live" id="c-a">300</span></span>',
-      '  analogWrite(<span class="n">5</span>, v / <span class="n">4</span>);        <span class="cm">// <span class="live" id="c-p">75</span></span>',
-      '  arm.write(map(v, <span class="n">0</span>, <span class="n">1023</span>, <span class="n">0</span>, <span class="n">180</span>)); <span class="cm">// <span class="live" id="c-d">52</span>°</span>',
-      '}'
-    ];
-    document.getElementById('code').innerHTML = SRC.join('\n');
-
-    const pot = document.getElementById('pot');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const $ = id => document.getElementById(id);
-    function update() {
-      const v = +pot.value;
-      const pwm = Math.floor(v / 4);
-      const deg = Math.round(v * 180 / 1023);
-      $('pot-out').value = v; $('pot-out').textContent = v;
-      $('r-a').textContent = v; $('r-pwm').textContent = pwm; $('r-deg').textContent = deg + '°';
-      $('c-a').textContent = v; $('c-p').textContent = pwm; $('c-d').textContent = deg;
-      const k = pwm / 255;
-      $('led').setAttribute('fill', `rgb(${90 + 165 * k}, ${20 + 50 * k}, ${16 + 30 * k})`);
-      $('glow').setAttribute('opacity', (k * .55).toFixed(2));
-      $('knob').setAttribute('transform', `rotate(${-135 + v / 1023 * 270} 420 214)`);
-      $('horn').setAttribute('transform', `rotate(${deg - 90} 475 106)`);
-    }
-    pot.addEventListener('input', update);
-    update();
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-    // ---- the questions I ask before anything else ----
-    const QS = [
-      ['Is GND shared?', 'Two parts, two grounds, no common reference. Half of all "it does nothing" bugs end right here.'],
-      ['Which COM port?', 'The upload "worked"... to the board on the next bench. Check Tools → Port.'],
-      ['Baud rate?', 'Serial monitor full of garbage? The sketch says 9600, the monitor says 115200.'],
-      ['LED backwards?', 'The long leg is the anode. LEDs only light one way round, and they will not tell you which.'],
-      ['Resistor in series?', 'No resistor, very bright LED, very briefly. Then a smell.'],
-      ['Did it actually upload?', '"Done compiling" isn\'t "Done uploading". Read the last line, not the first one.']
-    ];
-    const qs = document.getElementById('qs');
-    qs.innerHTML = QS.map(([q, a], i) => `
-      <button class="q rv" type="button" aria-label="${q}"><span class="in">
-        <span class="f"><b>${q}</b><small>0${i + 1} · tap for why</small></span>
-        <span class="b">${a}</span>
-      </span></button>`).join('');
-    qs.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-    qs.addEventListener('click', e => { const q = e.target.closest('.q'); if (q) q.classList.toggle('flip'); });
+    // ---------- the Uno ----------
+    const uno = $('uno');
+    let u = `<rect x="10" y="20" width="400" height="260" rx="14" class="pcb"/>
+      <rect x="0" y="60" width="64" height="70" rx="4" class="usbb"/><rect x="0" y="180" width="54" height="56" rx="6" class="jack"/>
+      <text x="230" y="160" class="logo" text-anchor="middle">UNO</text>
+      <rect x="170" y="190" width="150" height="34" rx="3" class="chip"/>`;
+    for (let i = 0; i < 14; i++) u += `<rect x="${140 + i * 17}" y="30" width="11" height="14" class="hdr"/>`;
+    for (let i = 0; i < 12; i++) u += `<rect x="${200 + i * 17}" y="256" width="11" height="14" class="hdr"/>`;
+    u += `<text x="${140 + 13 * 17 - 6}" y="58" class="pinl">13</text><text x="${200 + 7 * 17 - 4}" y="250" class="pinl">A1</text><text x="${200 + 9 * 17 - 4}" y="250" class="pinl">A3</text>
+      <circle id="led13" cx="${140 + 13 * 17 + 5}" cy="74" r="9" class="led"/>
+      <circle id="ledpow" cx="100" cy="74" r="5" class="ledp"/><text x="100" y="94" class="pinl" text-anchor="middle">ON</text>
+      <g id="sw1" class="sw"><rect x="320" y="150" width="56" height="44" rx="6"/><circle cx="348" cy="172" r="13"/></g>
+      <text x="348" y="212" class="pinl" text-anchor="middle">A1</text>
+      <g id="sw2" class="sw"><rect x="320" y="74" width="56" height="44" rx="6"/><circle cx="348" cy="96" r="13"/></g>
+      <text x="348" y="136" class="pinl" text-anchor="middle">A3</text>`;
+    uno.innerHTML = u;
+    const led = $('led13'), serial = $('serial');
+    const say = (t) => { const d = document.createElement('div'); d.textContent = t; serial.appendChild(d); while (serial.children.length > 80) serial.firstChild.remove(); serial.scrollTop = serial.scrollHeight; };
+
+    const SK = {
+      light: { file: 'light/light.ino', title: 'Blink', b1: null, b2: null,
+        code: 'void setup() {\n  Serial.begin(9600);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}' },
+      count: { file: 'two_switches/two_switches.ino', title: 'Counter + reset', b1: 'press A1 to count', b2: 'press A3 to reset',
+        code: '// count on release, reset on the other button\nif (digitalRead(buttonPin) == LOW && !counterStarted)\n  counterStarted = true;\nif (counterStarted && digitalRead(buttonPin) == HIGH) {\n  Serial.print("Counter: ");\n  Serial.println(counter);\n  counterStarted = false;\n  counter++;\n}\nif (digitalRead(buttonPin2) == HIGH) {\n  counter = 0;\n  Serial.println("Counter reset");\n  delay(1000); // debounce\n}' },
+      timer: { file: 'timerByPressingButton/timerByPressingButton.ino', title: '25-minute timer', b1: 'press A1 to start', b2: null,
+        code: 'int twentyfiveMin = 25*60;\n\nvoid startTimer() {\n  Serial.print("Timer started: ");\n  Serial.print(twentyfiveMin/60);\n  Serial.println(":00");\n  int x = twentyfiveMin;\n  for (int i = 0; i < twentyfiveMin; i++) {\n    delay(1000);\n    x--;\n    // prints "Remaining: MM:SS"\n  }\n}' }
+    };
+    const tabs = $('sk-tabs');
+    tabs.innerHTML = Object.entries(SK).map(([k, s]) => `<button type="button" role="tab" data-k="${k}" aria-selected="false">${s.title}<small>${s.file.split('/')[1]}</small></button>`).join('');
+    let cur = null, blinkT = 0, timerT = 0, counter = 1, started = false;
+    const b1 = $('b1'), b2 = $('b2');
+    function stopAll() { clearInterval(blinkT); clearInterval(timerT); led.classList.remove('on'); started = false; }
+    function load(k) {
+      stopAll(); cur = k; const s = SK[k];
+      tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === k)));
+      $('sk-file').textContent = s.file.split('/')[1];
+      $('sk-code').innerHTML = esc(s.code).replace(/("[^"\n]*")/g, '\u0001$1\u0002').replace(/(\/\/[^\n]*)/g, '<span class="cm">$1</span>').replace(/\u0001/g, '<span class="st">').replace(/\u0002/g, '</span>');
+      serial.innerHTML = '';
+      b1.hidden = !s.b1; b2.hidden = !s.b2;
+      if (s.b1) b1.textContent = s.b1; if (s.b2) b2.textContent = s.b2;
+      if (k === 'light') {
+        let on = false;
+        const tick = () => { on = !on; led.classList.toggle('on', on); };
+        tick(); blinkT = setInterval(tick, 1000);
+        say('# nothing printed. it just blinks pin 13, forever.');
+      } else if (k === 'count') { counter = 1; say('# ready'); }
+      else if (k === 'timer') say('Press button to start timer');
+    }
+    const press = (sw) => { const g = $(sw); g.classList.add('down'); setTimeout(() => g.classList.remove('down'), 160); };
+    b1.addEventListener('click', () => {
+      press('sw1');
+      if (cur === 'count') { say(`Counter: ${counter}`); counter++; led.classList.add('on'); setTimeout(() => led.classList.remove('on'), 120); }
+      if (cur === 'timer' && !started) {
+        started = true; let x = 25 * 60;
+        say('Timer started: 25:00');
+        const step = () => {
+          x--; const m = String(Math.floor(x / 60)).padStart(2, '0'), s = String(x % 60).padStart(2, '0');
+          say(`Remaining: ${m}:${s}`);
+          if (x <= 0) { clearInterval(timerT); say('# loop ends. no buzzer. I looked at the serial monitor.'); started = false; }
+        };
+        const speed = () => $('fast').checked ? 1000 / 60 : 1000;
+        timerT = setInterval(step, speed());
+        $('fast').onchange = () => { if (started) { clearInterval(timerT); timerT = setInterval(step, speed()); } };
+      }
+    });
+    b2.addEventListener('click', () => { press('sw2'); if (cur === 'count') { counter = 0; say('Counter reset'); } });
+    tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(b.dataset.k); });
+    load('timer');
+
+    // ---------- TFMini frames ----------
+    const frameEl = $('frame'), math = $('frame-math'), ardOut = $('ard-out'), pyOut = $('py-out');
+    const dist = $('dist'), str = $('str');
+    const hex = b => '0x' + b.toString(16).padStart(2, '0').toUpperCase();
+    let bad = false;
+    const push = (el, t, c) => { const d = document.createElement('div'); d.textContent = t; if (c) d.className = c; el.appendChild(d); while (el.children.length > 40) el.firstChild.remove(); el.scrollTop = el.scrollHeight; };
+    function frame() {
+      const d = +dist.value + Math.round((Math.random() - .5) * 4), s = +str.value + Math.round((Math.random() - .5) * 30);
+      const rx = [0x59, 0x59, d & 255, d >> 8, s & 255, s >> 8, 0x00, 0x00];
+      rx.push(rx.reduce((a, b) => a + b, 0) % 256);
+      const corrupt = bad; if (bad) { rx[3] ^= 0x04; bad = false; }
+      const sum = rx.slice(0, 8).reduce((a, b) => a + b, 0) % 256;
+      const ok = sum === rx[8];
+      const cls = ['k-h', 'k-h', 'k-d', 'k-d', 'k-s', 'k-s', 'k-x', 'k-x', 'k-c'];
+      frameEl.innerHTML = rx.map((b, i) => `<span class="${cls[i]}${corrupt && i === 3 ? ' bad' : ''}"><small>rx[${i}]</small>${hex(b)}</span>`).join('');
+      frameEl.classList.toggle('fail', !ok);
+      const dd = rx[2] + rx[3] * 256, ss = rx[4] + rx[5] * 256;
+      math.innerHTML = ok
+        ? `distance = rx[2] + rx[3]·256 = <b>${dd} cm</b> · strength = <b>${ss}</b> · checksum ${hex(sum)} <span class="okk">✓</span>`
+        : `sum of rx[0..7] % 256 = ${hex(sum)} ≠ rx[8] ${hex(rx[8])} <span class="bad">✗ frame dropped, i = 0</span>`;
+      if (ok) {
+        push(ardOut, `${dd}cm\tstrength: ${ss}`);
+        const hit = dd < 500 && ss > 500;
+        push(pyOut, `distance < 500 and strength > 500 → ${hit ? 'True' : 'False'}`, hit ? 'c' : 'd');
+      } else push(ardOut, '# bad checksum, nothing printed', 'e');
+    }
+    dist.addEventListener('input', () => { $('dist-v').textContent = dist.value + ' cm'; });
+    str.addEventListener('input', () => { $('str-v').textContent = str.value; });
+    $('noise').addEventListener('click', () => { bad = true; frame(); });
+    frame();
+    let ft = 0;
+    new IntersectionObserver(es => es.forEach(e => {
+      clearInterval(ft);
+      if (e.isIntersecting && !reduce) ft = setInterval(frame, 900);
+    }), { threshold: .2 }).observe(frameEl);
   })();
   </script>
 </body>

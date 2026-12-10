@@ -18,9 +18,9 @@
     <section class="wrap hero">
       <div class="linux-hero">
         <div>
-          <p class="kicker">04 / 06 · like</p>
+          <p class="kicker">01 / 04 · like</p>
           <h1 class="mega long">Lin<span class="out">ux</span></h1>
-          <p class="lede">Six years, four distros, one terminal. Today it's Fedora on my laptop and Ubuntu on a lab GPU box I only ever reach over SSH. Below is how I got here, and what my shell history says about me. The numbers are real.</p>
+          <p class="lede">Six years, four distros and well over 30,000 commands. Today it's Fedora on my laptop and Ubuntu on a lab GPU box I only ever reach over SSH. Below: how I got here, what my shell history says, my <kbd>.vimrc</kbd>, and the small tools I wrote for my own machine.</p>
         </div>
         <div class="penguin-wrap">
           <div class="bubble" id="bubble"></div>
@@ -103,27 +103,44 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
           </details>
         </div>
 
-        <div class="facts bt-facts">
-          <div class="fact rv"><span class="big">219</span><p>Times I've typed <code>poweroff</code> on the laptop instead of opening the power menu.</p></div>
-          <div class="fact rv"><span class="big">562</span><p><code>tmux</code> sessions on the lab box, so a training run survives my SSH connection dropping.</p></div>
-          <div class="fact rv"><span class="big">297</span><p>Times I checked the lab GPU with <code>nvidia-smi</code> (170) or <code>nvtop</code> (127). Watching VRAM is a hobby now.</p></div>
-          <div class="fact rv"><span class="big">0</span><p>Flatpaks. All 4,158 packages on the laptop came through <code>dnf</code>, over 84 transactions.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="vim">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>My <span class="hl">.vimrc</span></h2>
+          <span class="hint">the real file, from <a href="https://github.com/Sabbbir/vim_zsh">github.com/Sabbbir/vim_zsh</a>. <kbd>j</kbd> <kbd>k</kbd> or click a line</span>
+        </div>
+        <div class="vim-wrap rv">
+          <div class="panel vim" id="vim-box" tabindex="0" aria-label="My vimrc. Use j and k to move between lines.">
+            <div class="panel-top"><i></i><i></i><i></i><span>vim ~/.vimrc</span><span class="right">133× <code>vim</code> in the lab history</span></div>
+            <ol class="vim-lines" id="vim-lines"></ol>
+            <div class="vim-status"><span class="mode" id="vim-mode">NORMAL</span><span>.vimrc - FileType: [vim]</span><span class="right" id="vim-pos">1:1</span></div>
+            <div class="vim-cmd" id="vim-cmd">:help why</div>
+          </div>
+          <aside class="vim-why" id="vim-why" aria-live="polite"></aside>
+        </div>
+        <div class="zsh rv">
+          <p class="zsh-h"><b>and the shell around it</b> · <kbd>.zshrc</kbd></p>
+          <div class="zsh-row">
+            <span class="chip">oh-my-zsh</span><span class="chip">powerlevel10k</span><span class="chip">zsh-autosuggestions</span><span class="chip">zsh-syntax-highlighting</span>
+          </div>
+          <pre class="zsh-al"><span class="k">alias</span> nvidia-smi=<span class="s">"watch -n1 nvidia-smi"</span>   <span class="d"># refresh every second</span>
+<span class="k">alias</span> cdd=<span class="s">"conda deactivate"</span></pre>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="src">
       <div class="wrap">
         <div class="section-head rv">
-          <h2>Everything is a file</h2>
-          <span class="hint">pick a directory</span>
+          <h2>Things I wrote for my own machine</h2>
+          <span class="hint">all on my GitHub. click a row</span>
         </div>
-        <div class="fs">
-          <div class="fs-list rv" id="fs-list" role="group" aria-label="Directories"></div>
-          <div class="panel fs-out rv">
-            <div class="panel-top"><i></i><i></i><i></i><span id="fs-title">zsh</span></div>
-            <div class="panel-body log" id="fs-log" aria-live="polite"></div>
-          </div>
+        <div class="panel src rv">
+          <div class="panel-top"><i></i><i></i><i></i><span>~/src $ ls -lt</span><span class="right" id="src-n"></span></div>
+          <ul class="src-list" id="src-list"></ul>
         </div>
       </div>
     </section>
@@ -132,19 +149,9 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
       <div class="wrap">
         <div class="section-head rv"><h2>Where it shows up in my work</h2></div>
         <div class="facts">
+          <div class="fact rv"><span class="big">ttyUSB0</span><p>Every <a href="esp32.html">ESP32</a> in the aquarium build was erased and flashed with <code>esptool.py</code> from this laptop.</p></div>
           <div class="fact rv"><span class="big">gate</span><p>The <a href="pi.html">Raspberry Pi</a> reading number plates ran Linux, so the same Python stack I use on my laptop ran at the edge.</p></div>
-          <div class="fact rv"><span class="big">GPUs</span><p>Every free GPU box I've borrowed on Kaggle and Colab is a headless Linux machine. Fine-tuning large models is mostly shell work.</p></div>
           <div class="fact rv"><span class="big">195</span><p>Institutions on the national research network I helped monitor as a BdREN intern, with Wireshark and a lot of terminal windows.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head rv"><h2>Linux has been around for</h2></div>
-        <div class="rv">
-          <div class="uptime" id="uptime" aria-live="off">…</div>
-          <p class="uptime-sub">counting from <b>17 Sep 1991</b>, when Linux 0.01 went up on an FTP server. "Just a hobby, won't be big and professional like gnu."</p>
         </div>
       </div>
     </section>
@@ -176,7 +183,7 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
     if (!reduce) (function blink() {
       setTimeout(() => { peng.classList.add('blink'); setTimeout(() => { peng.classList.remove('blink'); blink(); }, 130); }, 2200 + Math.random() * 3500);
     })();
-    const LINES = ['have you tried rebooting?', 'poweroff #220', 'sudo dnf upgrade --refresh', 'read the man page :)', 'works on my machine™', 'it\'s 8 pm. peak typing hour.', 'tmux attach. still training.'];
+    const LINES = ['have you tried rebooting?', 'sudo dnf upgrade --refresh', 'read the man page :)', 'works on my machine™', 'it\'s 8 pm. peak typing hour.', 'tmux attach. still training.'];
     const bubble = document.getElementById('bubble');
     let li = 0, bt;
     const poke = () => {
@@ -189,7 +196,7 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
     peng.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
 
     // ---- the git log of my distros ----
-    const COL = { win: '#8d8a80', kali: '#ff2e88', arch: '#22d3ee', fedora: '#4d8dff', ubuntu: '#ff6a2a' };
+    const COL = { win: '#9a968a', kali: '#ff2e88', arch: '#19f0a8', fedora: '#4d8dff', ubuntu: '#ff8a1f' };
     const X = [16, 42, 68];
     const ROWS = [
       { l: 1, c: 'fedora', head: true, date: '2026', refs: ['HEAD → fedora'], h: 'Fedora 44, kernel 7.1',
@@ -294,13 +301,6 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
         hours: [807, 607, 297, 242, 209, 20, 25, 45, 62, 356, 231, 518, 620, 376, 435, 353, 445, 469, 459, 402, 854, 381, 513, 573]
       }
     };
-    // First and last timestamp in each ~/.zsh_history (checked 10 Dec 2026), and
-    // when I started using that machine, for the estimate.
-    const WINDOW = {
-      laptop: { first: '2026-05-25', last: '2026-12-10', since: '2021-01-01' }, // history starts at the May 2026 reinstall
-      lab: { first: '2024-10-16', last: '2026-12-10', since: '2023-11-07' }     // machine set up Nov 2023
-    };
-
     const merged = {};
     for (const k of ['laptop', 'lab']) for (const [n, v, a] of M[k].top) merged[n] = [n, (merged[n] ? merged[n][1] : 0) + v, a];
     M.both = {
@@ -362,70 +362,119 @@ grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
     tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
     show('both');
 
-    // how far back the history goes, and what that means since 2021
+    // how far back the files go. The rest of the 30,000+ is older than these files.
     const winEl = document.getElementById('bt-window');
-    const days = (a, b) => (new Date(b) - new Date(a)) / 864e5;
-    if (WINDOW.laptop && WINDOW.lab) {
-      const span = k => days(WINDOW[k].first, WINDOW[k].last);
-      const raw = ['laptop', 'lab'].reduce((s, k) => s + M[k].entries / span(k) * days(WINDOW[k].since, WINDOW[k].last), 0);
-      const est = Math.round(raw / 1000) * 1000;
-      const counted = M.laptop.entries + M.lab.entries;
-      const nice = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-      winEl.hidden = false;
-      winEl.innerHTML = `<p><b>How far back this goes:</b> not far. The laptop history starts ${nice(WINDOW.laptop.first)}, the day I last reinstalled Fedora (${Math.round(span('laptop'))} days). The lab history starts ${nice(WINDOW.lab.first)} (${(span('lab') / 365).toFixed(1)} years). Both machines run at about ${Math.round(M.laptop.entries / span('laptop'))} commands a day.</p>
-        <p class="est"><span>estimate, not a count</span>At that pace since I put Arch on bare metal in 2021, plus the lab box since Nov 2023: roughly <b>${fmt(est)}</b> commands, about ${(raw / counted).toFixed(1)}× what's counted above.</p>`;
-    }
+    winEl.hidden = false;
+    winEl.innerHTML = `<p><b>30,000+</b> commands since 2021, by my own count. The <b>${fmt(M.laptop.entries + M.lab.entries)}</b> above are only what the history files still hold: the laptop's starts at my May 2026 reinstall, the lab's in Oct 2024. Everything from the Arch years is gone with those disks.</p>`;
 
-    // ---- uptime since Linux 0.01 ----
-    const born = Date.UTC(1991, 8, 17);
-    const upEl = document.getElementById('uptime');
-    const pad = n => String(n).padStart(2, '0');
-    function tick() {
-      let s = Math.floor((Date.now() - born) / 1000);
-      const d = Math.floor(s / 86400); s %= 86400;
-      upEl.textContent = `${fmt(d)}d ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
-    }
-    tick(); setInterval(tick, 1000);
-
-    // ---- the filesystem tour ----
-    const FS = [
-      { dir: '/', note: 'where it all hangs', cmd: 'ls /', out: ['bin  boot  dev  etc  home  proc  root  sys  tmp  usr  var', '', '# one tree. disks, USB sticks and the kernel all hang off it.'] },
-      { dir: '/home', note: 'my stuff', cmd: 'ls ~', out: ['dotfiles/  esp32/  research/  papers-to-read/  scratch/', '', '# papers-to-read/ only ever grows.'] },
-      { dir: '/etc', note: 'configuration', cmd: 'cat /etc/fedora-release', out: ['Fedora release 44 (Forty Four)', '', '# plain text all the way down. diff it, grep it, git it.'] },
-      { dir: '/proc', note: 'the kernel, as text', cmd: 'cat /proc/sys/kernel/osrelease', out: ['7.1.6-201.fc44.x86_64', '', '# this file doesn\'t exist on disk.', '# the kernel makes it up when you read it.'] },
-      { dir: '/dev', note: 'hardware as files', cmd: 'ls /dev/ttyUSB*', out: ['/dev/ttyUSB0', '', '# that\'s an ESP32 plugged into USB.', '# reading from it = reading its serial output.'] },
-      { dir: '/dev/null', note: 'the void', cmd: 'make 2> /dev/null', out: ['', '# warnings? what warnings.'] },
-      { dir: '/tmp', note: 'gone on reboot', cmd: 'ls /tmp', out: ['test.py  test2.py  test_final.py  test_final_ACTUAL.py', '', '# all experiments start here. a few get promoted.'] },
-      { dir: '/var/log', note: 'what went wrong', cmd: 'journalctl -b -p err | tail -2', out: ['nvidia: GPU has fallen off the bus.', 'me: (sighs, types poweroff)', '', '# the logs always know.'] }
+    // ---- my real .vimrc, with why each line is there ----
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const VIM = [
+      ['" Highlighted search'], ['set hlsearch', 'Every match of the last search stays highlighted.'],
+      [''], ['"Wrap text'], ['set wrap', 'Long lines wrap instead of running off the screen.'],
+      [''], ['"mouse support'], ['set mouse=a', 'Yes, a mouse in vim: click to move the cursor, wheel to scroll.'],
+      [''], ['"highlight current line'], ['set cursorline', 'Highlights the line the cursor is on. The next line makes it bold on black.'],
+      [':highlight Cursorline cterm=bold ctermbg=black'],
+      [''], ['" search casesensitive'], ['set ignorecase', 'Search ignores case…'], ['set smartcase', '…until I type a capital letter. Then it means it.'],
+      [''], ['"show matching part'], ['set showmatch', 'Jumps briefly to the matching bracket. Saves me in nested Python and C.'],
+      [''], ['" search incrementally'], ['set incsearch', 'Jumps to matches while I type the search.'],
+      [''], ['" tab size = 4 '], ['set tabstop=4'], ['set softtabstop=4', 'Tab moves four columns, in and out.'],
+      [''], ['" basic'], ['syntax on'], ['set encoding=utf-8'],
+      ['set number relativenumber', 'The current line shows its real number, every other line shows how far away it is, so 7j or 12dd needs no counting.'],
+      [''], ['" status bar'], ['set laststatus=2'], ['set statusline=%f\\ -\\ FileType:\\ %y', 'File name and type, always. It\'s the status bar at the bottom of this box.'],
+      [''], ['" auto complete (ctrl+n to turn on)'], ['set wildmode=longest,list,full', 'Tab-completion on the : line behaves like zsh.'],
+      [''], ['" background'], ['set background=dark'],
+      [''], ['" Dont show the insert/visual'], ['set noshowmode', 'lightline already shows the mode, so vim doesn\'t print it twice.'],
+      [''], ['" vertically center document in insert mode'], ['autocmd InsertEnter * norm zz', 'My own trick: the moment I start typing, the line jumps to the middle of the screen. I never write at the bottom edge.'],
+      [''], ['call plug#begin(\'~/.vim/plugged\')'], ['Plug \'tpope/vim-fugitive\'', 'git from inside vim: :Git blame, :Git diff.'], ['Plug \'itchyny/lightline.vim\'', 'The coloured status line with the mode in it.'], ['call plug#end()']
     ];
-    const list = document.getElementById('fs-list');
-    const out = document.getElementById('fs-log');
-    const title = document.getElementById('fs-title');
-    list.innerHTML = FS.map((f, i) => `<button type="button" aria-pressed="false" data-i="${i}">${f.dir}<small>${f.note}</small></button>`).join('');
-    let run = 0;
-    async function open(i) {
-      const f = FS[i], me = ++run;
-      list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
-      title.textContent = `me@fedora:${f.dir === '/home' ? '~' : f.dir}`;
-      out.innerHTML = '<div><span class="c">$ </span><span class="w" id="typed"></span></div>';
-      const typed = out.querySelector('#typed');
-      for (const ch of f.cmd) {
-        if (me !== run) return;
-        typed.textContent += ch;
-        await wait(reduce ? 0 : 22);
-      }
-      await wait(reduce ? 0 : 160);
-      for (const l of f.out) {
-        if (me !== run) return;
-        const div = document.createElement('div');
-        div.className = l.startsWith('#') ? 'd' : '';
-        div.textContent = l || ' ';
-        out.appendChild(div);
-        await wait(reduce ? 0 : 60);
-      }
+    const vimLines = document.getElementById('vim-lines');
+    const why = document.getElementById('vim-why');
+    const pos = document.getElementById('vim-pos');
+    const cmd = document.getElementById('vim-cmd');
+    const hl = t => {
+      if (!t) return ' ';
+      if (t[0] === '"') return `<span class="cm">${esc(t)}</span>`;
+      return esc(t).replace(/^(:?\w+(?:#\w+)?)/, '<span class="kw">$1</span>').replace(/('[^']*')/g, '<span class="st">$1</span>').replace(/(=)([\w,.\\%: -]+)/, '$1<span class="vl">$2</span>');
+    };
+    vimLines.innerHTML = VIM.map(([t, w], i) => `<li data-i="${i}"${w ? ' class="has"' : ''}><span class="ln"></span><code>${hl(t)}</code></li>`).join('');
+    const vEls = [...vimLines.children];
+    const explained = VIM.map((v, i) => v[1] ? i : -1).filter(i => i >= 0);
+    let cur = explained.indexOf(VIM.findIndex(v => v[0] === 'set number relativenumber'));
+    function vimGo(k, scroll) {
+      cur = (k + explained.length) % explained.length;
+      const i = explained[cur];
+      vEls.forEach((li, j) => {
+        li.classList.toggle('cur', j === i);
+        li.firstChild.textContent = j === i ? j + 1 : Math.abs(j - i);
+      });
+      pos.textContent = `${i + 1}:1`;
+      why.innerHTML = `<code>${hl(VIM[i][0])}</code><p>${VIM[i][1]}</p><span class="n">${cur + 1} / ${explained.length}</span>`;
+      cmd.textContent = `:${cur + 1 < explained.length ? 'next j · prev k' : 'q! (or keep reading)'}`;
+      if (scroll) { const li = vEls[i]; vimLines.scrollTop = li.offsetTop - vimLines.clientHeight / 2 + li.offsetHeight / 2; }
     }
-    list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(+b.dataset.i); });
-    open(0);
+    vimLines.addEventListener('click', e => {
+      const li = e.target.closest('li'); if (!li) return;
+      let i = +li.dataset.i, k = explained.indexOf(i);
+      if (k < 0) k = explained.findIndex(x => x > i), k = k < 0 ? explained.length - 1 : k;
+      vimGo(k, false);
+    });
+    const vimBox = document.getElementById('vim-box');
+    vimBox.addEventListener('keydown', e => {
+      if (e.key === 'j' || e.key === 'ArrowDown') { e.preventDefault(); vimGo(cur + 1, true); }
+      else if (e.key === 'k' || e.key === 'ArrowUp') { e.preventDefault(); vimGo(cur - 1, true); }
+    });
+    vimBox.addEventListener('focus', () => document.getElementById('vim-mode').textContent = 'NORMAL');
+    vimGo(cur, true);
+
+    // ---- things I wrote for my own machine (github.com/Sabbbir) ----
+    const SRC = [
+      { name: 'External_Monitor_Brightness_control_GUI', date: '2025', lang: 'python · ddcutil',
+        what: 'My external monitor has no brightness keys. This sets real backlight over DDC/CI with <code>ddcutil</code>, from a small Tk window or straight from the terminal.',
+        why: 'I tried <code>xrandr</code> first. It only fakes brightness through gamma, which wrecked the 1.6 gamma I keep on that monitor and made anything under 60% unreadable.',
+        code: '$ python3 brgui 50\n# brightness → 50%. ddcutil is slow, so the CLI\n# argument is quicker than dragging the slider.' },
+      { name: 'Made_by_me_for_my_convenience', date: '2025', lang: 'bash · yt-dlp · ffprobe',
+        what: 'The one-liners I kept retyping: lecture playlists with subtitles via <code>yt-dlp</code>, 10-connection downloads with <code>axel</code>, slides to PDF with headless LibreOffice.',
+        code: '# how many minutes of lectures are in this folder?\nfor f in *.*; do ffprobe -v quiet -of csv=p=0 \\\n  -show_entries format=duration "$f"; done \\\n  | awk \'{sum+=$1} END{print sum/60}\'' },
+      { name: 'vim_zsh', date: 'Dec 2023', lang: 'vimrc · zshrc',
+        what: 'My dotfiles, so a new machine feels like mine in five minutes. Separate <code>.zshrc</code> files for my user and for root.',
+        code: '$ curl -fLo ~/.vim/autoload/plug.vim --create-dirs \\\n    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim\n$ vim +PlugInstall' },
+      { name: 'OS_nd_Linux', date: 'Jul 2023', lang: 'C · POSIX',
+        what: 'For the OS course I wrote my own tiny shell, plus small versions of <code>ls</code>, <code>grep</code> and <code>stat</code> straight on top of system calls.',
+        why: 'After years of typing commands, writing the loop that runs them was the moment the terminal stopped being magic.',
+        code: 'Shell> ls -l\n// pid_t pid = fork();\n// child:  execvp(args[0], args);\n// parent: wait(NULL);' },
+      { name: 'terminal_color_scheme', date: 'May 2023', lang: 'bash · pywal · gsettings',
+        what: 'Picks a random wallpaper, sets it on GNOME, and recolours the terminal to match it with <code>pywal</code>. The r/unixporn years never fully left.',
+        code: 'picv=$(find ~/Pictures/wallpaper/vertical -type f \\\n  -name "*.jpg" -o -name "*.png" | shuf -n1)\ngsettings set org.gnome.desktop.background \\\n  picture-uri-dark file://$picv\nwal -c; wal -i $picv' },
+      { name: 'adb_n_scrcpy', date: 'May 2023', lang: 'adb · scrcpy',
+        what: 'My phone mirrored on the desktop over Wi-Fi, no cable: wireless debugging, <code>adb connect</code>, then <code>scrcpy</code>.',
+        code: '$ adb start-server\n$ adb connect <phone-ip>:<port>\n$ scrcpy' },
+      { name: 'KeyboardShortchutForMyLinuxOS', date: 'Feb 2023', lang: 'README only',
+        what: 'The shortcuts I\'d used every day for three years at that point, written down: <kbd>Super</kbd>+<kbd>Tab</kbd> between workspaces, <kbd>Ctrl</kbd>+<kbd>Super</kbd>+arrows to carry a window along.',
+        why: 'Half of it was practice for writing a nice GitHub README.' },
+      { name: 'DropCache', date: 'Jan 2023', lang: 'bash',
+        what: 'Type <code>drop</code>, the page cache is gone. My own README: "Who needs it? Nobody. Why I made this? Don\'t know."',
+        code: '#!/bin/bash\necho 1 | sudo tee /proc/sys/vm/drop_caches' }
+    ];
+    const srcList = document.getElementById('src-list');
+    document.getElementById('src-n').textContent = `total ${SRC.length}`;
+    srcList.innerHTML = SRC.map((r, i) => `
+      <li>
+        <button type="button" aria-expanded="${i === 0}" aria-controls="src-${i}">
+          <span class="perm">drwxr-xr-x</span><span class="dt">${r.date}</span><span class="nm">${r.name}/</span><span class="lg">${r.lang}</span>
+        </button>
+        <div class="src-body" id="src-${i}"${i === 0 ? '' : ' hidden'}>
+          <div><p>${r.what}</p>${r.why ? `<p class="why">${r.why}</p>` : ''}
+          <a href="https://github.com/Sabbbir/${r.name}" target="_blank" rel="noopener">github.com/Sabbbir/${r.name} ↗</a></div>
+          ${r.code ? `<pre>${esc(r.code)}</pre>` : ''}
+        </div>
+      </li>`).join('');
+    srcList.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.nextElementSibling.hidden = !open;
+    });
   })();
   </script>
 </body>
