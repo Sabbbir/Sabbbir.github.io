@@ -1,42 +1,16 @@
-# Sabbir Ahmed — research portfolio
+# sabbbir.github.io
 
-## Install in your existing repository
+Plain static site (no build step). Everything you see is in `content.js`.
 
-Extract this archive. Copy its HTML files, content.js, script.js, and styles.css into:
-/home/druglord/Documents/Code/Sabbbir.github.io/
+## Update the site
+- Bio, news, papers, projects, CV: edit `content.js`, then commit and push.
+- Add a news item: put a new line at the top of `news`.
+- Add a paper link: add `{ label: "arXiv", url: "..." }` to that paper's `links`.
+- Colors: the two variable blocks at the top of `styles.css` (light and dark).
 
-Merge the included assets folder into your existing assets folder. Do not delete your existing assets. Keep dp.jpg, apple-touch-icon.png, favicon-16x16.png, and favicon-32x32.png.
+## Dark mode
+Follows the visitor's system setting until they click the sun/moon button; the choice is saved in localStorage.
 
-The package supplies assets/Sabbir_Ahmed_Academic_CV.pdf (the PDF you uploaded) and assets/favicon.svg. The site uses your existing assets/dp.jpg for the portrait; initials appear when it is unavailable.
-
-## CV link fix
-
-All CV links expect exactly:
-assets/Sabbir_Ahmed_Academic_CV.pdf
-
-Your listed filename, Sabbir_Ahmed_Academic_CV, does not have the .pdf extension. Either copy the PDF supplied in this archive into assets/ or, if your existing extensionless file is the correct PDF, rename it locally:
-
-```bash
-cd /home/druglord/Documents/Code/Sabbbir.github.io
-mv assets/Sabbir_Ahmed_Academic_CV assets/Sabbir_Ahmed_Academic_CV.pdf
-```
-
-Use one method. Do not run the rename over an existing newer PDF. Filenames are case-sensitive on GitHub Pages. Commit the PDF together with the updated pages using your normal deployment workflow. Open the CV link after deployment to check that the PDF is included in the published files.
-
-## Structure
-
-About: short personal introduction, PhD interest, profile photo, selected research, working papers, then a small link to applied projects.
-Research: image mixing/generalization, language-model research, thesis work, and working papers clearly identified as works in progress.
-Projects: four project stories with conceptual illustrations, contributions, and outcomes.
-CV: direct PDF link. cv.html is retained for older links.
-Contact: direct email and the existing Formspree form.
-
-## Updating
-
-Edit index.html for the introduction, PhD statement, and research highlights. Edit research.html for research narratives. Edit content.js for working papers, project stories (CONTENT.work), and CV data. Replace assets/Sabbir_Ahmed_Academic_CV.pdf to update the downloadable CV.
-
-The source contains no application-cycle or geographic restrictions on your PhD search. None were provided.
-
-## Verification
-
-JavaScript syntax and local page links checked. The bundled CV is a valid two-page PDF. Browser inspection covers desktop layout and project navigation; mobile-device verification remains outstanding. The profile photo and existing PNG icons were not attached and are not included in this archive. Keep them when merging. No contact-form message was submitted, and external repository links were not verified. This package has not been deployed to your live site.
+## Install
+Copy everything in this folder into the repo root, replacing the old files.
+The old FIX-*.md, DEPLOY-git-commands.md and generate-favicon.py are no longer needed and can be deleted.

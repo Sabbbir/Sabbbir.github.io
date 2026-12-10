@@ -2,52 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research — Sabbir Ahmed</title>
-  <meta id="meta-description" name="description" content="Research experience of Sabbir Ahmed, Machine Learning Researcher.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Sabbir Ahmed</title>
+  <meta name="description" content="Papers, theses and research positions of Sabbir Ahmed.">
+  <meta property="og:title" content="Research · Sabbir Ahmed">
+  <meta property="og:description" content="Papers, theses and research positions of Sabbir Ahmed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sabbbir.github.io/research.html">
+  <meta property="og:image" content="https://sabbbir.github.io/assets/dp.jpg">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
   <script>
     (function () {
-      var stored; try { stored = localStorage.getItem('theme'); } catch (_) {}
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
     })();
   </script>
-
   <link rel="stylesheet" href="styles.css">
-
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="masthead"><div class="header-inner"><a class="wordmark" href="index.html">Sabbir Ahmed<span> / Research</span></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="assets/Sabbir_Ahmed_Academic_CV.pdf" target="_blank" rel="noopener">CV ↗</a><a href="contact.html">Contact</a></nav></div></header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead" id="masthead"></header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Profile"></aside>
+    <main id="main">
 
-  <div class="top-controls">
-    <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">
-      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-    </button>
-  </div>
+      <h1>Research</h1>
+      <p class="lede">I'm interested in how training data shapes what models learn, from augmentation in vision models to fine-tuning large language models.</p>
 
-  <button id="back-to-top" class="icon-btn" aria-label="Back to top">
-    <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </button>
+      <h2>Papers and preprints</h2>
+      <ul class="pubs" id="papers"></ul>
 
-  <div class="layout portfolio-layout">
-    
+      <h2>Theses</h2>
+      <ul class="pubs" id="theses"></ul>
 
-    <main id="main" tabindex="-1">
-<section><p class="eyebrow">EXPERIMENTS & OPEN QUESTIONS</p><h1>Research in progress</h1><p class="page-intro">I study how models learn from data and how to build reliable workflows around them.</p>
-<article class="research-story" id="image-mixing"><p class="eyebrow">COMPUTER VISION</p><h2>How does image mixing change what a model learns?</h2><p>Mixing images creates new training examples, but the choice of what to mix matters. I investigate intra-class and inter-class dynamics across CutMix, SaliencyMix, MixUp, and PuzzleMix.</p><p>My work spans <strong>273 experiments on CIFAR/ImageNet</strong>, examining performance, feature representations, and generalization across architectures.</p><p class="collaborator">With Dr. A F M Shahab Uddin · Visual Machine Intelligence Lab, JUST</p></article>
-<article class="research-story" id="language-models"><p class="eyebrow">LANGUAGE MODELS</p><h2>Studying institutional discourse at scale</h2><p>How can language models help examine DEI discourse across U.S. universities? I develop classification and fine-tuning workflows that connect a large text corpus to this research question.</p><p>The work covers <strong>700,000 classified tweets within a 9-million-tweet corpus</strong> across 500 universities. My contributions include BERTweet and Qwen fine-tuning, distributed inference, adaptive batching, and fault-tolerant worker coordination.</p><p class="collaborator">With Dr. Nur Ahmed · Bangladesh Computational Social Science Lab</p></article></section>
-<section id="segmentation"><div class="section-head"><h2>Thesis research</h2></div><article class="research-story"><p class="eyebrow">UNDERGRADUATE THESIS</p><h3>Guided Unsupervised Segmentation via Cross-Model Prompting</h3><p>I explored a zero-shot medical segmentation pipeline using OneFormer and SegGPT, repurposing model misclassifications as visual prompts for tumor identification in BraTS MRI scans.</p></article><article class="research-story"><p class="eyebrow">MASTER’S THESIS · ONGOING</p><h3>Robust Fine-Tuning and Alignment of Large Language Models</h3><p>My current master’s thesis at Jashore University of Science and Technology focuses on robust fine-tuning and alignment of large language models.</p></article></section><section><div class="section-head"><h2>Working papers</h2></div><div id="papers-list"></div></section>
-      <footer>
-        &copy; <span id="year"></span> Sabbir Ahmed. Machine learning · Computer vision · Language models.
-      </footer>
+      <h2>Research positions</h2>
+      <div id="positions"></div>
+      <footer class="site-footer" id="footer"></footer>
     </main>
   </div>
-
-  <noscript><p>This site uses JavaScript to display the portfolio. Contact: sabbir.ahmed.cse19.just@gmail.com.</p></noscript>
+  <noscript><p style="text-align:center">This site needs JavaScript. Email: sabbir.ahmed.cse19.just@gmail.com</p></noscript>
   <script src="content.js"></script>
   <script src="script.js"></script>
 </body>
