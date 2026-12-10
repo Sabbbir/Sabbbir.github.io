@@ -58,19 +58,20 @@ const CONTENT = {
     },
     {
       id: "discourse",
-      title: "Reading 9 million tweets with fine-tuned LLMs",
+      title: "Teaching an LLM to read university tweets",
       paper: "Institutional DEI Discourse in US Higher Education Amid Political Backlash",
-      teaser: "How did 500 U.S. universities talk about diversity as the political climate shifted? Language models make that question answerable at scale.",
+      teaser: "How do U.S. universities talk about diversity, and how did that shift with the politics? Ongoing research; I build the machinery that lets a language model read it all.",
       story: [
-        "This project studies how universities' public messaging on diversity, equity and inclusion changed under political pressure. The raw material is a corpus of 9 million tweets from 500 institutions, far too many to read by hand.",
-        "I built the classification side: fine-tuning BERTweet and Qwen models from 4B to 27B parameters, including a 27B model trained on 4,500 examples with generated reasoning traces, and the distributed inference that labeled 700,000 relevant tweets."
+        "This project studies how universities' public messaging on diversity, equity and inclusion changed under political pressure. The raw material is a collection of public tweets from U.S. universities, far too large to read by hand.",
+        "I built the labeling side: a reasoning model as teacher, a fine-tuned open model as a fast student, and a fault-tolerant fleet of free Kaggle notebooks that run it at scale. The research is ongoing; findings will come with the paper."
       ],
       with: "<a href=\"https://www.nurahmed.com/\">Dr. Nur Ahmed</a>, Bangladesh Computational Social Science Lab",
       authors: "Nur Ahmed, Sabbir Ahmed",
-      status: "Working paper",
-      meta: "Working paper · with Dr. Nur Ahmed",
+      status: "Ongoing research",
+      meta: "Ongoing research · with Dr. Nur Ahmed",
       art: "discourse",
-      url: "https://github.com/Sabbbir/Fault-Tolerant-LLM-Pipeline"
+      page: "dei.html",
+      url: "dei.html"
     },
     {
       id: "alignment",

@@ -15,3 +15,9 @@ Follows the visitor's system setting until they click the sun/moon button; the c
 ## Install
 Copy everything in this folder into the repo root, replacing the old files.
 cv.html was removed (the CV menu item opens the PDF). contact.html has the email form (Formspree).
+
+## ~/likes (the fun side)
+`likes/` is a separate mini-site (ESP32, Linux, Fedora, CLI) with its own look. It's reached only through the small `>_` button in the masthead, not the main nav.
+- Page list, colors and one-line tags: `LIKES` at the top of `likes/likes.js`.
+- Page text lives in each `likes/*.html`; the terminal's commands and files are in `cli.html` (`C` and `FILES`).
+- Styles: `likes/likes.css`.

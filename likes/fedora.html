@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fedora · ~/likes · Sabbir Ahmed</title>
+  <meta name="description" content="Why Fedora is my daily driver, plus an upgrade you can run without risking your machine.">
+  <meta name="theme-color" content="#0b0b0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+  <link rel="stylesheet" href="likes.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body class="p-fedora" data-page="fedora">
+  <header id="lk-bar"></header>
+  <main>
+    <section class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">03 / 04 · like</p>
+          <h1 class="mega long">Fed<span class="out">ora</span></h1>
+          <p class="lede">My daily driver. New kernels and new desktop releases arrive early, but it still behaves like a computer I can do work on. It gets new things first without being a science project.</p>
+        </div>
+        <div class="hat-wrap">
+          <svg class="hat" id="hat" viewBox="0 0 260 170" role="button" tabindex="0" aria-label="A fedora hat. Click to tip it.">
+            <path class="crown" d="M58 118 C50 70 62 28 92 22 C112 18 120 34 130 34 C140 34 150 18 170 22 C200 28 212 70 204 118 Z"/>
+            <path class="dent" d="M118 40 C124 58 136 58 142 40"/>
+            <rect class="band-h" x="56" y="98" width="150" height="20" rx="3"/>
+            <path class="brim" d="M6 128 C30 108 82 116 130 116 C178 116 230 108 254 128 C232 152 180 150 130 150 C80 150 28 152 6 128 Z"/>
+          </svg>
+          <p class="hat-hint" id="hat-hint">tip the hat</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap dnf">
+        <div class="rv">
+          <div class="section-head"><h2>Morning<br>ritual</h2></div>
+          <div class="prose">
+            <p>Coffee, then upgrade. Run it here: it's a simulation, so nothing on your machine changes.</p>
+          </div>
+          <button class="btn" id="btn-dnf" type="button">$ sudo dnf upgrade</button>
+          <div class="dnf-stats">
+            <div><b id="st-pkgs">0</b><span>packages upgraded</span></div>
+            <div><b id="st-mb">0</b><span>MiB downloaded</span></div>
+          </div>
+        </div>
+        <div class="panel rv">
+          <div class="panel-top"><i></i><i></i><i></i><span>sabbir@fedora:~</span><span class="right">demo</span></div>
+          <div class="panel-body log" id="dnf-log" aria-live="polite"><div class="d"># press the button. sudo password not required here.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv"><h2>Fedora shipped it first</h2><span class="hint">among the big distros, as the default</span></div>
+        <ol class="timeline rv">
+          <li><div class="yr">2011</div><h3>systemd</h3><p>Fedora 15 was the first major distro to boot with it by default.</p></li>
+          <li><div class="yr">2016</div><h3>Wayland</h3><p>Fedora 25 made the Wayland session the GNOME default.</p></li>
+          <li><div class="yr">2020</div><h3>Btrfs</h3><p>Fedora 33 switched Workstation's default filesystem to Btrfs.</p></li>
+          <li><div class="yr">2021</div><h3>PipeWire</h3><p>Fedora 34 moved desktop audio over to PipeWire.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv"><h2>The deal</h2></div>
+        <div class="facts">
+          <div class="fact rv"><span class="big">~6 mo</span><p>Between releases. Upgrading is one command and a reboot, and I've stopped being nervous about it.</p></div>
+          <div class="fact rv"><span class="big">~13 mo</span><p>Of updates for each release. Enough runway to skip one if the timing is bad (say, the week of a deadline).</p></div>
+          <div class="fact rv"><span class="big">dnf</span><p><code>dnf history undo</code> exists, and it has saved me at least once.</p></div>
+          <div class="fact rv"><span class="big">GNOME</span><p>Workstation ships it almost untouched. I like that I'm using the desktop the way its developers meant it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <nav id="lk-pager"></nav>
+  </main>
+  <footer id="lk-foot"></footer>
+
+  <script src="likes.js"></script>
+  <script>
+  (function () {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- hat ----
+    const hat = document.getElementById('hat'), hint = document.getElementById('hat-hint');
+    let tips = 0;
+    const tip = () => {
+      hat.classList.add('tip');
+      hint.textContent = ++tips === 1 ? 'thank you kindly' : `tipped ${tips} times`;
+      setTimeout(() => hat.classList.remove('tip'), 650);
+    };
+    hat.addEventListener('click', tip);
+    hat.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tip(); } });
+
+    // ---- dnf simulator ----
+    const PKGS = [
+      ['kernel-core', 18.1], ['kernel-modules', 64.2], ['mesa-dri-drivers', 27.4], ['firefox', 71.0],
+      ['gnome-shell', 5.6], ['pipewire', 0.4], ['systemd', 4.9], ['python3', 0.1], ['python3-libs', 9.6],
+      ['neovim', 7.3], ['git-core', 5.2], ['glibc', 2.3], ['NetworkManager', 2.2], ['nvidia-gpu-firmware', 0.9]
+    ];
+    const logEl = document.getElementById('dnf-log');
+    const btn = document.getElementById('btn-dnf');
+    const stPk = document.getElementById('st-pkgs'), stMb = document.getElementById('st-mb');
+    let total = 0, mbTotal = 0;
+    const add = (html, cls) => {
+      const d = document.createElement('div');
+      if (cls) d.className = cls;
+      d.innerHTML = html;
+      logEl.appendChild(d);
+      logEl.scrollTop = logEl.scrollHeight;
+      return d;
+    };
+    const bar = (p, w = 18) => '█'.repeat(Math.round(p * w)) + '░'.repeat(w - Math.round(p * w));
+    const pause = ms => wait(reduce ? 0 : ms);
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      logEl.innerHTML = '';
+      add('<span class="c">$</span> <span class="w">sudo dnf upgrade --refresh</span>');
+      await pause(300);
+      add('Updating and loading repositories:', 'd');
+      for (const repo of ['fedora', 'updates']) {
+        const line = add('');
+        for (let p = 0; p <= 1; p += .25) { line.innerHTML = ` ${repo.padEnd(16)} <span class="bar">${bar(p, 12)}</span> ${Math.round(p * 100)}%`; await pause(70); }
+      }
+      add('Repositories loaded.', 'd');
+      await pause(200);
+      const pick = PKGS.filter(() => Math.random() > .3);
+      if (!pick.length) pick.push(PKGS[0]);
+      add(`<span class="w">Upgrading ${pick.length} packages.</span> Is this ok [y/N]: <span class="c">y</span>`);
+      await pause(400);
+      let mb = 0;
+      for (const [i, [name, size]] of pick.entries()) {
+        const line = add('');
+        const label = `[${String(i + 1).padStart(2, ' ')}/${pick.length}] ${name.padEnd(20)}`;
+        for (let p = 0; p <= 1; p += .2) { line.innerHTML = `${label}<span class="bar">${bar(p)}</span> ${size.toFixed(1).padStart(5)} MiB`; await pause(40 + size * 1.2); }
+        mb += size;
+      }
+      await pause(200);
+      add('Running transaction', 'd');
+      await pause(500);
+      add('<span class="w">Complete!</span>');
+      if (pick.some(([n]) => n.startsWith('kernel'))) add('# new kernel. reboot when convenient (it is never convenient).', 'd');
+      total += pick.length; mbTotal += mb;
+      stPk.textContent = total; stMb.textContent = Math.round(mbTotal);
+      btn.disabled = false;
+      btn.textContent = '$ sudo dnf upgrade (again)';
+    });
+  })();
+  </script>
+</body>
+</html>

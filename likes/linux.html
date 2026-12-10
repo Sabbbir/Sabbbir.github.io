@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux · ~/likes · Sabbir Ahmed</title>
+  <meta name="description" content="Why I like Linux. Everything is a file; come click through some of them.">
+  <meta name="theme-color" content="#0b0b0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+  <link rel="stylesheet" href="likes.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body class="p-linux" data-page="linux">
+  <header id="lk-bar"></header>
+  <main>
+    <section class="wrap hero">
+      <div class="linux-hero">
+        <div>
+          <p class="kicker">02 / 04 · like</p>
+          <h1 class="mega long">Lin<span class="out">ux</span></h1>
+          <p class="lede">I like knowing what my computer is doing, and Linux lets me look. When something breaks, there's a log, a config file and usually someone who hit the same thing in 2009.</p>
+        </div>
+        <div class="penguin-wrap">
+          <div class="bubble" id="bubble"></div>
+          <svg class="penguin" id="penguin" viewBox="0 0 200 230" role="button" tabindex="0" aria-label="A penguin. Click it.">
+            <ellipse class="body" cx="100" cy="128" rx="74" ry="92"/>
+            <ellipse class="belly" cx="100" cy="148" rx="50" ry="68"/>
+            <circle class="eye-w" cx="76" cy="80" r="17"/><circle class="eye-w" cx="124" cy="80" r="17"/>
+            <circle class="eye" id="eye-l" cx="76" cy="80" r="7.5"/><circle class="eye" id="eye-r" cx="124" cy="80" r="7.5"/>
+            <rect class="lid" x="58" y="62" width="36" height="36" rx="18"/><rect class="lid" x="106" y="62" width="36" height="36" rx="18"/>
+            <path class="beak" d="M84 102 Q100 92 116 102 Q100 122 84 102Z"/>
+            <ellipse class="foot" cx="70" cy="220" rx="24" ry="9"/><ellipse class="foot" cx="130" cy="220" rx="24" ry="9"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv"><h2>Linux has been around for</h2></div>
+        <div class="rv">
+          <div class="uptime" id="uptime" aria-live="off">…</div>
+          <p class="uptime-sub">counting from <b>17 Sep 1991</b>, when Linux 0.01 went up on an FTP server. "Just a hobby, won't be big and professional like gnu."</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>Everything is a file</h2>
+          <span class="hint">pick a directory</span>
+        </div>
+        <div class="fs">
+          <div class="fs-list rv" id="fs-list" role="group" aria-label="Directories"></div>
+          <div class="panel fs-out rv">
+            <div class="panel-top"><i></i><i></i><i></i><span id="fs-title">bash</span></div>
+            <div class="panel-body log" id="fs-log" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv"><h2>Why it stuck</h2></div>
+        <div class="facts">
+          <div class="fact rv"><span class="big">500/500</span><p>Every machine on the TOP500 supercomputer list runs Linux, and has since 2017. The GPUs I train on run it too.</p></div>
+          <div class="fact rv"><span class="big">man</span><p>The manual is already on the machine. <code>man 5 crontab</code> beats a search engine more often than you'd think.</p></div>
+          <div class="fact rv"><span class="big">|</span><p>Pipes. Small tools that each do one thing, glued together into whatever I need that afternoon.</p></div>
+          <div class="fact rv"><span class="big">/proc</span><p>The kernel shows you its insides as plain text files. Curiosity is rewarded, not blocked.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <nav id="lk-pager"></nav>
+  </main>
+  <footer id="lk-foot"></footer>
+
+  <script src="likes.js"></script>
+  <script>
+  (function () {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- penguin: eyes follow, blinks, talks when poked ----
+    const peng = document.getElementById('penguin');
+    const eyes = [[document.getElementById('eye-l'), 76], [document.getElementById('eye-r'), 124]];
+    addEventListener('pointermove', e => {
+      const r = peng.getBoundingClientRect();
+      const k = r.width / 200;
+      eyes.forEach(([eye, cx]) => {
+        const ex = r.left + cx * k, ey = r.top + 80 * k;
+        const a = Math.atan2(e.clientY - ey, e.clientX - ex);
+        const d = Math.min(8, Math.hypot(e.clientX - ex, e.clientY - ey) / 30);
+        eye.setAttribute('cx', cx + Math.cos(a) * d);
+        eye.setAttribute('cy', 80 + Math.sin(a) * d);
+      });
+    }, { passive: true });
+    if (!reduce) (function blink() {
+      setTimeout(() => { peng.classList.add('blink'); setTimeout(() => { peng.classList.remove('blink'); blink(); }, 130); }, 2200 + Math.random() * 3500);
+    })();
+    const LINES = ['have you tried rebooting?', 'it compiles. ship it.', 'sudo make me a sandwich', 'read the man page :)', 'works on my machine™', 'chmod +x and pray', 'my other OS is also Linux'];
+    const bubble = document.getElementById('bubble');
+    let li = 0, bt;
+    const poke = () => {
+      bubble.textContent = LINES[li++ % LINES.length];
+      bubble.classList.add('on');
+      peng.classList.remove('hop'); void peng.getBBox(); peng.classList.add('hop');
+      clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove('on'), 2200);
+    };
+    peng.addEventListener('click', poke);
+    peng.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
+
+    // ---- uptime since Linux 0.01 ----
+    const born = Date.UTC(1991, 8, 17);
+    const up = document.getElementById('uptime');
+    const pad = n => String(n).padStart(2, '0');
+    function tick() {
+      let s = Math.floor((Date.now() - born) / 1000);
+      const d = Math.floor(s / 86400); s %= 86400;
+      up.textContent = `${d.toLocaleString('en-US')}d ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+    }
+    tick(); setInterval(tick, 1000);
+
+    // ---- the filesystem tour ----
+    const FS = [
+      { dir: '/', note: 'where it all hangs', cmd: 'ls /', out: ['bin  boot  dev  etc  home  proc  root  sys  tmp  usr  var', '', '# one tree. disks, USB sticks and the kernel all hang off it.'] },
+      { dir: '/home', note: 'my stuff', cmd: 'ls ~', out: ['dotfiles/  esp32/  research/  papers-to-read/  scratch/', '', '# papers-to-read/ only ever grows.'] },
+      { dir: '/etc', note: 'configuration', cmd: 'cat /etc/os-release | head -3', out: ['NAME="Fedora Linux"', 'ID=fedora', 'VARIANT="Workstation Edition"', '', '# plain text all the way down. diff it, grep it, git it.'] },
+      { dir: '/proc', note: 'the kernel, as text', cmd: 'grep -c processor /proc/cpuinfo', out: ['16', '', '# none of these files exist on disk.', '# the kernel makes them up when you read them.'] },
+      { dir: '/dev', note: 'hardware as files', cmd: 'ls /dev/ttyUSB*', out: ['/dev/ttyUSB0', '', '# that\'s an ESP32 plugged into USB.', '# reading from it = reading its serial output.'] },
+      { dir: '/dev/null', note: 'the void', cmd: 'make 2> /dev/null', out: ['', '# warnings? what warnings.'] },
+      { dir: '/tmp', note: 'gone on reboot', cmd: 'ls /tmp', out: ['test.py  test2.py  test_final.py  test_final_ACTUAL.py', '', '# all experiments start here. a few get promoted.'] },
+      { dir: '/var/log', note: 'what went wrong', cmd: 'journalctl -b -p err | tail -2', out: ['nvidia: GPU has fallen off the bus.', 'me: (sighs, reboots)', '', '# the logs always know.'] }
+    ];
+    const list = document.getElementById('fs-list');
+    const out = document.getElementById('fs-log');
+    const title = document.getElementById('fs-title');
+    list.innerHTML = FS.map((f, i) => `<button type="button" aria-pressed="false" data-i="${i}">${f.dir}<small>${f.note}</small></button>`).join('');
+    let run = 0;
+    async function open(i) {
+      const f = FS[i], me = ++run;
+      list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+      title.textContent = `sabbir@fedora:${f.dir === '/home' ? '~' : f.dir}`;
+      out.innerHTML = '<div><span class="c">$ </span><span class="w" id="typed"></span></div>';
+      const typed = out.querySelector('#typed');
+      for (const ch of f.cmd) {
+        if (me !== run) return;
+        typed.textContent += ch;
+        await wait(reduce ? 0 : 22);
+      }
+      await wait(reduce ? 0 : 160);
+      for (const l of f.out) {
+        if (me !== run) return;
+        const div = document.createElement('div');
+        div.className = l.startsWith('#') ? 'd' : '';
+        div.textContent = l || ' ';
+        out.appendChild(div);
+        await wait(reduce ? 0 : 60);
+      }
+    }
+    list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(+b.dataset.i); });
+    open(0);
+  })();
+  </script>
+</body>
+</html>

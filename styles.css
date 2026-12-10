@@ -133,6 +133,20 @@ img { max-width: 100%; }
 [data-theme="dark"] .theme-toggle .sun { display: none; }
 [data-theme="dark"] .theme-toggle .moon { display: block; }
 
+/* side door to /likes: present, but quiet until you go looking */
+.side-door {
+  font: 500 .78rem/1 var(--mono); color: var(--faint); opacity: .55;
+  height: 28px; padding: 0 .45rem; border-radius: 6px; margin-right: -.9rem;
+  display: grid; place-items: center; position: relative;
+  transition: opacity .2s, color .2s, background-color .2s, transform .2s;
+}
+.side-door span { display: inline-block; }
+.side-door:hover, .side-door:focus-visible {
+  opacity: 1; color: #c8ff00; background: #0d0d0d; transform: rotate(-4deg);
+}
+.side-door:hover span { animation: door-blink 1s steps(1) infinite; }
+@keyframes door-blink { 50% { opacity: .35; } }
+
 /* ---------- layout ---------- */
 .layout {
   max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.5rem 2rem;

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32 · ~/likes · Sabbir Ahmed</title>
+  <meta name="description" content="Why I like the ESP32, with a dev board you can actually poke.">
+  <meta name="theme-color" content="#0b0b0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+  <link rel="stylesheet" href="likes.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+</head>
+<body class="p-esp32" data-page="esp32">
+  <header id="lk-bar"></header>
+  <main>
+    <section class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">01 / 04 · like</p>
+          <h1 class="mega">ESP<span class="out">32</span></h1>
+          <p class="lede">A microcontroller with Wi-Fi and Bluetooth that costs about as much as lunch. Cheap enough that frying one is a lesson, not a loss. My <a href="https://github.com/Sabbbir/aquarium_monitoring" target="_blank" rel="noopener">shrimp-pond monitor</a> runs on these.</p>
+        </div>
+        <p class="hero-side">dual-core <b>240 MHz</b><br>Wi-Fi <b>+</b> Bluetooth<br>baud <b>115200</b></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>Poke the board</h2>
+          <span class="hint">click pins · <kbd>EN</kbd> resets · <kbd>BOOT</kbd> flashes</span>
+        </div>
+        <div class="board-stage">
+          <div class="rv">
+            <div class="board-wrap" id="board-wrap">
+              <svg class="board" id="board" viewBox="0 0 570 250" role="img" aria-label="ESP32 dev board. Pins are buttons."></svg>
+              <div class="pin-tip" id="pin-tip"></div>
+            </div>
+            <p class="board-help">
+              <span><b>D2</b> is wired to the blue LED</span>
+              <span><b>D34–D39</b> are input-only</span>
+              <span><b>3V3 / GND / VIN</b> please don't</span>
+            </p>
+            <div class="board-controls">
+              <button class="btn" id="btn-blink" type="button">▶ Run blink</button>
+              <button class="btn ghost" id="btn-stream" type="button">Stream sensors</button>
+              <button class="btn ghost" id="btn-flash" type="button">Flash firmware</button>
+            </div>
+            <div class="flash-bar" aria-hidden="true"><i id="flash-bar"></i></div>
+          </div>
+          <div class="panel rv">
+            <div class="panel-top"><i></i><i></i><i></i><span>serial monitor · /dev/ttyUSB0</span><span class="right">115200 baud</span></div>
+            <div class="panel-body log" id="serial" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="rv">
+          <div class="section-head"><h2>Hello, world<br>(blinking)</h2></div>
+          <div class="prose">
+            <p>Every board starts here. Ten lines, one LED, and the first moment of knowing the toolchain, the cable and the chip all agree with each other.</p>
+            <p>Hit <strong>Run blink</strong> above and watch the line that's executing light up.</p>
+          </div>
+        </div>
+        <pre class="code rv" id="code"></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv"><h2>Spec sheet, abridged</h2></div>
+        <div class="facts">
+          <div class="fact rv"><span class="big">2×240</span><p>Two Xtensa cores at up to 240 MHz. One handles Wi-Fi, the other does what I actually wanted.</p></div>
+          <div class="fact rv"><span class="big">520K</span><p>Kilobytes of SRAM. Feels like nothing until you remember it's a chip the size of a fingernail.</p></div>
+          <div class="fact rv"><span class="big">~10µA</span><p>In deep sleep. Wake up, read the sensors, send them over Wi-Fi, go back to sleep.</p></div>
+          <div class="fact rv"><span class="big">36</span><p>Sensors in the pond array I built around ESP32s: temperature, pH, salinity and friends.</p><small>see: projects</small></div>
+        </div>
+      </div>
+    </section>
+
+    <nav id="lk-pager"></nav>
+  </main>
+  <footer id="lk-foot"></footer>
+
+  <script src="likes.js"></script>
+  <script>
+  (function () {
+    const NS = 'http://www.w3.org/2000/svg';
+    const board = document.getElementById('board');
+    const serial = document.getElementById('serial');
+    const tip = document.getElementById('pin-tip');
+    const wrap = document.getElementById('board-wrap');
+    const TOP = ['D23','D22','TX0','RX0','D21','D19','D18','D5','TX2','RX2','D4','D2','D15','GND','3V3'];
+    const BOT = ['VIN','GND','D13','D12','D14','D27','D26','D25','D33','D32','D35','D34','VN','VP','EN'];
+    const POWER = ['GND','3V3','VIN'];
+    const INPUT_ONLY = { D34: 34, D35: 35, VN: 39, VP: 36 };
+
+    // ---- draw the board ----
+    board.innerHTML = `
+      <rect class="pcb" x="20" y="22" width="520" height="206" rx="12"/>
+      <path class="trace" d="M270 125 H300 M350 125 H380 V100 H400 M350 140 H380 V160 H400 M440 64 V95 M440 155 V186"/>
+      <path class="antenna" d="M40 74 h44 v14 h-44 v14 h44 v14 h-44 v14 h44 v14 h-44 v14 h44 v14 h-44"/>
+      <rect class="shield" x="96" y="66" width="168" height="118" rx="4"/>
+      <rect class="shield-in" x="104" y="74" width="152" height="102" rx="2"/>
+      <text class="shield-txt" x="180" y="118" text-anchor="middle">ESP32-WROOM-32</text>
+      <text class="shield-txt" x="180" y="134" text-anchor="middle" style="font-size:7px;font-weight:500">Wi-Fi · BT · 4MB</text>
+      <rect class="chip" x="300" y="105" width="50" height="40" rx="3"/>
+      <text class="silk" x="325" y="128" text-anchor="middle" fill="#55554f">CP2102</text>
+      <rect class="usb" x="520" y="102" width="40" height="46" rx="4"/>
+      <circle class="led led-red" cx="410" cy="100" r="5"/>
+      <text class="silk" x="410" y="88" text-anchor="middle">PWR</text>
+      <circle class="glow" id="glow" cx="410" cy="150" r="22"/>
+      <circle class="led led-blue" id="led" cx="410" cy="150" r="5"/>
+      <text class="silk" x="410" y="170" text-anchor="middle">D2</text>
+      <g class="btn-hw" id="hw-en" tabindex="0" role="button" aria-label="EN: reset the board"><rect x="455" y="78" width="30" height="30" rx="3"/><circle cx="470" cy="93" r="9"/></g>
+      <text class="silk" x="470" y="120" text-anchor="middle">EN</text>
+      <g class="btn-hw" id="hw-boot" tabindex="0" role="button" aria-label="BOOT: flash firmware"><rect x="455" y="140" width="30" height="30" rx="3"/><circle cx="470" cy="155" r="9"/></g>
+      <text class="silk" x="470" y="182" text-anchor="middle">BOOT</text>
+      <text class="silk" x="300" y="94" style="font-size:8px;fill:#7d7d75">ESP32 DEVKIT V1</text>`;
+
+    const pins = {};
+    const addRow = (names, y, ly) => names.forEach((name, i) => {
+      const x = 118 + i * 27;
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'pin' + (POWER.includes(name) ? ' power' : ''));
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', 'Pin ' + name);
+      g.dataset.name = name;
+      g.innerHTML = `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="2"/><circle cx="${x}" cy="${y}" r="3.2"/>`;
+      board.appendChild(g);
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'silk'); t.setAttribute('x', x); t.setAttribute('y', ly); t.setAttribute('text-anchor', 'middle');
+      t.textContent = name;
+      board.appendChild(t);
+      pins[name] = { g, x, y, high: false };
+    });
+    addRow(TOP, 36, 58);
+    addRow(BOT, 214, 200);
+
+    // ---- serial helpers ----
+    const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    function log(text, cls) {
+      const atBottom = serial.scrollHeight - serial.scrollTop - serial.clientHeight < 30;
+      const line = document.createElement('div');
+      if (cls) line.className = cls;
+      line.innerHTML = esc(text);
+      serial.appendChild(line);
+      while (serial.childNodes.length > 300) serial.firstChild.remove();
+      if (atBottom) serial.scrollTop = serial.scrollHeight;
+    }
+
+    // ---- LED + pins ----
+    const led = document.getElementById('led'), glow = document.getElementById('glow');
+    function setLed(on) {
+      pins.D2.high = on;
+      pins.D2.g.classList.toggle('high', on);
+      led.classList.toggle('on', on);
+      glow.classList.toggle('on', on);
+    }
+    let blinkTimer = null;
+    function pressPin(name) {
+      const p = pins[name];
+      if (POWER.includes(name)) {
+        log(`!! ${name} is a power pin. Not today.`, 'e');
+        p.g.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 220 });
+        return;
+      }
+      if (name === 'EN') return reset();
+      if (name in INPUT_ONLY) {
+        log(`analogRead(${INPUT_ONLY[name]}) -> ${Math.floor(Math.random() * 4096)}   // input-only, can't drive it`, 'd');
+        return;
+      }
+      if (name === 'TX0' || name === 'RX0') { log(`// ${name} is the serial line you're reading right now. Leave it be.`, 'd'); return; }
+      if (name === 'D2') { stopBlink(); setLed(!p.high); log(`digitalWrite(2, ${p.high ? 'HIGH' : 'LOW'})`, 'c'); return; }
+      p.high = !p.high;
+      p.g.classList.toggle('high', p.high);
+      const gpio = name.replace(/\D/g, '') || name;
+      log(`digitalWrite(${gpio}, ${p.high ? 'HIGH' : 'LOW'})`, 'c');
+    }
+    Object.values(pins).forEach(({ g }) => {
+      const name = g.dataset.name;
+      g.addEventListener('click', () => pressPin(name));
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pressPin(name); } });
+      g.addEventListener('pointerenter', () => showTip(name));
+      g.addEventListener('focus', () => showTip(name));
+      g.addEventListener('pointerleave', () => tip.classList.remove('on'));
+      g.addEventListener('blur', () => tip.classList.remove('on'));
+    });
+    function showTip(name) {
+      const p = pins[name];
+      const r = board.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      const k = r.width / 570;
+      tip.textContent = name in INPUT_ONLY ? `GPIO${INPUT_ONLY[name]} · input only`
+        : POWER.includes(name) ? `${name} · power` : name === 'EN' ? 'EN · reset' : name === 'D2' ? 'GPIO2 · blue LED' : `${name} · ${p.high ? 'HIGH' : 'LOW'}`;
+      tip.style.left = (r.left - wr.left + p.x * k) + 'px';
+      tip.style.top = (r.top - wr.top + (p.y - 6) * k) + 'px';
+      tip.classList.add('on');
+    }
+
+    // ---- blink ----
+    const code = document.getElementById('code');
+    const SRC = [
+      ['<span class="k">#define</span> LED <span class="n">2</span>            <span class="cm">// the blue one</span>'],
+      [''],
+      ['<span class="k">void</span> setup() {'],
+      ['  pinMode(LED, OUTPUT);'],
+      ['  Serial.begin(<span class="n">115200</span>);'],
+      ['}'],
+      [''],
+      ['<span class="k">void</span> loop() {'],
+      ['  digitalWrite(LED, HIGH);'],
+      ['  delay(<span class="n">500</span>);'],
+      ['  digitalWrite(LED, LOW);'],
+      ['  delay(<span class="n">500</span>);'],
+      ['}']
+    ];
+    code.innerHTML = SRC.map((l, i) => `<span class="hl off" data-l="${i}">${l[0] || ' '}</span>`).join('\n');
+    const lines = code.querySelectorAll('.hl');
+    const mark = i => lines.forEach(l => l.classList.toggle('off', +l.dataset.l !== i));
+    const btnBlink = document.getElementById('btn-blink');
+    function stopBlink() {
+      if (!blinkTimer) return;
+      clearInterval(blinkTimer); blinkTimer = null;
+      btnBlink.textContent = '▶ Run blink'; mark(-1);
+    }
+    btnBlink.addEventListener('click', () => {
+      if (blinkTimer) { stopBlink(); setLed(false); log('// blink stopped', 'd'); return; }
+      btnBlink.textContent = '■ Stop blink';
+      log('// running blink.ino', 'd');
+      let step = 0;
+      const tick = () => {
+        const phase = step++ % 4;
+        mark([8, 9, 10, 11][phase]);
+        if (phase === 0) setLed(true);
+        if (phase === 2) setLed(false);
+      };
+      tick();
+      blinkTimer = setInterval(tick, 250);
+    });
+
+    // ---- sensor stream (made-up numbers in the shape of the real pond rig) ----
+    let streamTimer = null;
+    const btnStream = document.getElementById('btn-stream');
+    const r = (a, b, d = 1) => (a + Math.random() * (b - a)).toFixed(d);
+    btnStream.addEventListener('click', () => {
+      if (streamTimer) {
+        clearInterval(streamTimer); streamTimer = null;
+        btnStream.textContent = 'Stream sensors'; log('// stream paused', 'd'); return;
+      }
+      btnStream.textContent = 'Pause stream';
+      log('// demo numbers, shaped like the shrimp-pond rig', 'd');
+      let n = 0;
+      const tick = () => {
+        const pond = String(1 + (n++ % 6)).padStart(2, '0');
+        log(`pond[${pond}]  t=${r(27, 31)}°C  pH=${r(7.6, 8.4, 2)}  sal=${r(10, 20)}ppt  DO=${r(4, 7)}mg/L`);
+      };
+      tick();
+      streamTimer = setInterval(tick, 900);
+    });
+
+    // ---- reset & flash ----
+    let busy = false;
+    async function reset(first) {
+      if (busy) return;
+      busy = true;
+      stopBlink(); setLed(false);
+      Object.values(pins).forEach(p => { p.high = false; p.g.classList.remove('high'); });
+      if (!first) log('');
+      const boot = [
+        'ets Jun  8 2016 00:22:57', '',
+        `rst:${first ? '0x1 (POWERON_RESET)' : '0xc (SW_CPU_RESET)'},boot:0x13 (SPI_FAST_FLASH_BOOT)`,
+        'configsip: 0, SPIWP:0xee',
+        'mode:DIO, clock div:2',
+        'load:0x3fff0030,len:1184',
+        'load:0x40078000,len:13232',
+        'load:0x40080400,len:3028',
+        'entry 0x400805e4'
+      ];
+      for (const l of boot) { log(l, 'd'); await wait(first ? 40 : 70); }
+      log('hello from ~/likes/esp32 :)', 'w');
+      log('try: click a pin, or hit Run blink', 'c');
+      busy = false;
+    }
+    const bar = document.getElementById('flash-bar');
+    const btnFlash = document.getElementById('btn-flash');
+    async function flash() {
+      if (busy) return;
+      busy = true; btnFlash.disabled = true;
+      stopBlink();
+      if (streamTimer) btnStream.click();
+      log(''); log('$ idf.py -p /dev/ttyUSB0 flash', 'w');
+      for (const l of ['esptool.py v4.7.0', 'Serial port /dev/ttyUSB0', 'Connecting....', 'Chip is ESP32-D0WD-V3 (revision v3.1)',
+        'Features: WiFi, BT, Dual Core, 240MHz', 'Crystal is 40MHz', 'Uploading stub...', 'Stub running...',
+        'Changing baud rate to 460800', 'Compressed 792112 bytes to 501387...']) { log(l, 'd'); await wait(110); }
+      for (let p = 0; p <= 100; p += 4) {
+        bar.style.width = p + '%';
+        if (p % 12 === 0 || p === 100) log(`Writing at 0x${(0x10000 + Math.round(p / 100 * 0xc1fff)).toString(16).padStart(8, '0')}... (${p} %)`, 'c');
+        await wait(70);
+      }
+      log('Wrote 792112 bytes (501387 compressed) at 0x00010000 in 3.1 seconds', 'd');
+      log('Hash of data verified.', 'w');
+      log('Hard resetting via RTS pin...', 'd');
+      await wait(400);
+      bar.style.width = '0';
+      btnFlash.disabled = false; busy = false;
+      reset();
+    }
+    btnFlash.addEventListener('click', flash);
+    const hw = (id, fn) => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', () => fn());
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+    };
+    hw('hw-en', () => reset());
+    hw('hw-boot', flash);
+
+    reset(true);
+  })();
+  </script>
+</body>
+</html>

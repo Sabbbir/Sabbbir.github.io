@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>~/likes · Sabbir Ahmed</title>
+  <meta name="description" content="The off-the-clock side of Sabbir Ahmed: ESP32 boards, Linux, Fedora and the command line.">
+  <meta property="og:title" content="~/likes · Sabbir Ahmed">
+  <meta property="og:description" content="The off-the-clock side: ESP32 boards, Linux, Fedora and the command line.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sabbbir.github.io/likes/">
+  <meta name="theme-color" content="#0b0b0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+  <link rel="stylesheet" href="likes.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body class="hub" data-page="hub">
+  <header id="lk-bar"></header>
+  <main>
+    <section class="wrap hub-hero">
+      <p class="kicker" style="--c: var(--lime)">// off the clock</p>
+      <h1 class="flex-word" id="flex-word" aria-label="Things I like">
+        <span class="w">Things</span><span class="w">I</span><span class="w">like</span>
+      </h1>
+      <div class="hub-row">
+        <p class="lede">The research lives <a href="../index.html">over there</a>. This is the rest of it: boards I solder at 2 a.m., an operating system I won't stop recommending, and the terminal that's always open. Each one has a page, and each page has something to poke at.</p>
+        <svg class="hub-stamp" viewBox="0 0 128 128" aria-hidden="true">
+          <defs><path id="ring" d="M64 64m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
+          <text><textPath href="#ring">not on the CV ✳ not on the CV ✳</textPath></text>
+          <text x="64" y="72" text-anchor="middle" style="font-size:22px;letter-spacing:0">&gt;_</text>
+        </svg>
+      </div>
+    </section>
+
+    <nav class="bands" id="bands" aria-label="Things I like"></nav>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track"><span>idf.py flash monitor</span><span>sudo dnf upgrade</span><span>ls -lah</span><span>git commit -m "it works now"</span><span>Ctrl-R</span><span>uname -r</span></div>
+    </div>
+  </main>
+  <footer id="lk-foot"></footer>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+
+  <script src="likes.js"></script>
+  <script>
+    // ---- bands ----
+    const PEEK = {
+      esp32: "<pre>┌──────┐\n│ ESP32│~~\n└┬┬┬┬┬┘\n blink</pre>",
+      linux: "<pre>  .--.\n |o_o |\n |:_/ |\n//   \\ \\</pre>",
+      fedora: "<pre>  ____\n_|____|_\n\ndnf upgrade</pre>",
+      cli: "<pre>$ _\n\ntype `help`</pre>"
+    };
+    const bands = document.getElementById('bands');
+    bands.innerHTML = LIKES.map((l, i) => `
+      <a class="band" href="${l.href}" data-id="${l.id}" style="--bc:${l.color}">
+        <span class="num">0${i + 1}</span>
+        <span class="word">${l.label}</span>
+        <span class="tag">${l.tag}</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>`).join('');
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // ---- floating peek over the bands ----
+    const peek = document.getElementById('peek');
+    if (fine && !reduce) {
+      let tx = -300, ty = -300, px = tx, py = ty, s = 0, ts = 0;
+      bands.addEventListener('pointermove', e => {
+        const b = e.target.closest('.band');
+        tx = e.clientX + 110; ty = e.clientY - 20;
+        if (b && peek.dataset.id !== b.dataset.id) {
+          peek.dataset.id = b.dataset.id;
+          peek.innerHTML = PEEK[b.dataset.id];
+          peek.style.setProperty('--pc', b.style.getPropertyValue('--bc'));
+        }
+        ts = b ? 1 : 0;
+      });
+      bands.addEventListener('pointerleave', () => { ts = 0; });
+      (function loop() {
+        px += (tx - px) * .16; py += (ty - py) * .16; s += (ts - s) * .2;
+        peek.style.transform = `translate3d(${px}px, ${py}px, 0) scale(${s.toFixed(3)}) rotate(${(tx - px) * .05}deg)`;
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    // ---- headline letters stretch toward the pointer ----
+    const word = document.getElementById('flex-word');
+    word.querySelectorAll('.w').forEach(w => {
+      w.setAttribute('aria-hidden', 'true');
+      w.innerHTML = [...w.textContent].map(c => `<span class="ch">${c}</span>`).join('');
+    });
+    const chars = [...word.querySelectorAll('.ch')];
+    if (fine && !reduce) {
+      // Letters change width as they react, which moves their neighbours,
+      // so keep re-measuring for a moment after each move until it settles.
+      let raf = 0, until = 0, mx = -1e4, my = -1e4;
+      const loop = () => { update(); raf = performance.now() < until ? requestAnimationFrame(loop) : 0; };
+      const update = () => {
+        chars.forEach(ch => {
+          const r = ch.getBoundingClientRect();
+          const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
+          const t = Math.max(0, 1 - d / 420);
+          ch.style.setProperty('--wd', (55 + t * 95).toFixed(1));
+          ch.style.setProperty('--wg', (300 + t * 600).toFixed(0));
+          ch.classList.toggle('hot', t > .72);
+        });
+      };
+      addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; until = performance.now() + 700; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
+      update();
+      document.fonts && document.fonts.ready.then(update);
+    } else if (!reduce) {
+      // touch: a slow wave through the letters instead
+      let t0 = performance.now();
+      (function wave(now) {
+        chars.forEach((ch, i) => {
+          const t = (Math.sin((now - t0) / 700 - i * .45) + 1) / 2;
+          ch.style.setProperty('--wd', (60 + t * 90).toFixed(1));
+        });
+        requestAnimationFrame(wave);
+      })(t0);
+    }
+  </script>
+</body>
+</html>
