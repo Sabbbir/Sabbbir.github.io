@@ -32,7 +32,7 @@ const CONTENT = {
 
   // Visitor world map at the bottom of the homepage. Paste the address of the
   // Cloudflare Worker from visitor-counter/ here. Leave "" to hide the map.
-  visitors: { endpoint: "" },
+  visitors: { endpoint: "https://sabbir-visitors.sabbbir-site.workers.dev" },
 
   // Set to "" to hide.
   announcement: "I'm applying for <strong>PhD positions</strong> in computer vision and multimodal learning. If my work sounds relevant to your group, <a href=\"contact.html\">please get in touch</a>.",
