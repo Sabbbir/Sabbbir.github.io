@@ -432,7 +432,18 @@ main .story h2::after { content: none; }
 .v-stats b { display: block; font: 600 2rem/1 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
 .v-stats div:first-child b { color: var(--accent); font-size: 2.6rem; }
 .v-stats span { font: 500 .7rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-.v-map { display: block; width: 100%; height: auto; overflow: visible; }
+.v-frame { position: relative; overflow: hidden; border-radius: 8px; }
+.v-map { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; }
+.v-map.zoomed { cursor: grab; touch-action: none; }
+.v-map.zoomed:active { cursor: grabbing; }
+.v-zoom { position: absolute; left: .4rem; bottom: .4rem; display: grid; gap: 2px; }
+.v-zoom button {
+  width: 28px; height: 28px; display: grid; place-items: center; cursor: pointer;
+  font: 600 1rem/1 var(--mono); color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
+  transition: border-color .15s, color .15s;
+}
+.v-zoom button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.v-zoom button:disabled { opacity: .35; cursor: default; }
 .v-map .land { fill: none; stroke: var(--land); stroke-width: 3.1; stroke-linecap: round; }
 .pin .core { fill: var(--pc); stroke: var(--bg-2); stroke-width: 1.2; }
 [data-theme="dark"] .pin .core { stroke: #0e0d0b; }
