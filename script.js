@@ -45,7 +45,7 @@ function renderMasthead() {
     <div class="masthead-inner">
       <a class="site-name" href="index.html">${CONTENT.profile.name}</a>
       <nav aria-label="Main">${nav}</nav>
-      <a class="side-door" href="likes/" title="Off the clock: things I like" aria-label="Off the clock: things I like"><span aria-hidden="true">&gt;_</span></a>
+      <a class="side-door" href="likes/" title="Off the clock: things I like" aria-label="Off the clock: things I like"><span aria-hidden="true">&gt;<b>_</b></span></a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">${ICONS.sun}${ICONS.moon}</button>
     </div>`;
 }

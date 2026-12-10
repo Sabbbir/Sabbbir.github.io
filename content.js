@@ -27,7 +27,7 @@ const CONTENT = {
   intro: [
     "I'm a master's student in computer science at Jashore University of Science and Technology in Bangladesh. I'm interested in how training data shapes what a model learns, and why some ways of creating or curating that data help while others quietly hurt.",
     "Right now I'm coming at this from two sides. With <a href=\"https://scholar.google.com/citations?user=Ckkj9gQAAAAJ&hl=en\">Dr. A F M Shahab Uddin</a>, I'm testing what image-mixing augmentations like CutMix actually teach vision models. With <a href=\"https://www.nurahmed.com/\">Dr. Nur Ahmed</a> (MIT / University of Arkansas), I fine-tune large language models to read millions of tweets from U.S. universities for a social-science study. My master's thesis asks how to make that kind of fine-tuning more robust.",
-    "Outside research, I teach machine learning labs to undergraduates and like building things with cameras and microcontrollers."
+    "Outside research, I teach machine learning labs to undergraduates and like building things with cameras and microcontrollers, mostly from a Linux terminal. <a href=\"likes/\">That side of me lives here</a>."
   ],
 
   // Set to "" to hide.

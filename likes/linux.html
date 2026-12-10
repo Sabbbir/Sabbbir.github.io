@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Linux · ~/likes · Sabbir Ahmed</title>
-  <meta name="description" content="Why I like Linux. Everything is a file; come click through some of them.">
+  <meta name="description" content="Six years, four distros, one terminal. The git log of how I got to Fedora, and what my real shell history says about me.">
   <meta name="theme-color" content="#0b0b0a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
         <div>
           <p class="kicker">04 / 06 · like</p>
           <h1 class="mega long">Lin<span class="out">ux</span></h1>
-          <p class="lede">I like knowing what my computer is doing, and Linux lets me look. When something breaks, there's a log, a config file and usually someone who hit the same thing in 2009.</p>
+          <p class="lede">Six years, four distros, one terminal. Today it's Fedora on my laptop and Ubuntu on a lab GPU box I only ever reach over SSH. Below is how I got here, and what my shell history says about me. The numbers are real.</p>
         </div>
         <div class="penguin-wrap">
           <div class="bubble" id="bubble"></div>
@@ -39,10 +39,75 @@
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head rv"><h2>Linux has been around for</h2></div>
-        <div class="rv">
-          <div class="uptime" id="uptime" aria-live="off">…</div>
-          <p class="uptime-sub">counting from <b>17 Sep 1991</b>, when Linux 0.01 went up on an FTP server. "Just a hobby, won't be big and professional like gnu."</p>
+        <div class="section-head rv">
+          <h2>How I got here</h2>
+          <span class="hint">newest on top, like <kbd>git log</kbd></span>
+        </div>
+        <div class="panel glog-panel rv">
+          <div class="panel-top"><i></i><i></i><i></i><span>~ $ git log --graph --all</span><span class="right">5 branches</span></div>
+          <div class="glog" id="glog">
+            <svg class="glog-svg" id="glog-svg" aria-hidden="true"></svg>
+            <ol class="glog-rows" id="glog-rows"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>What my shell history says</h2>
+          <span class="hint">real numbers, counted from <kbd>~/.zsh_history</kbd> on both machines</span>
+        </div>
+
+        <div class="panel btop rv">
+          <div class="panel-top">
+            <i></i><i></i><i></i><span>btop-ish</span>
+            <div class="bt-tabs right" id="bt-tabs" role="tablist" aria-label="Machine">
+              <button type="button" role="tab" data-v="both" aria-selected="true">both</button>
+              <button type="button" role="tab" data-v="laptop" aria-selected="false">laptop</button>
+              <button type="button" role="tab" data-v="lab" aria-selected="false">lab, over ssh</button>
+            </div>
+          </div>
+          <div class="bt-grid">
+            <div class="bt-box bt-cpu">
+              <span class="bt-label">cmd</span>
+              <div class="bt-counts" id="bt-counts"></div>
+            </div>
+            <div class="bt-box bt-sys">
+              <span class="bt-label">sys</span>
+              <dl id="bt-sys"></dl>
+            </div>
+            <div class="bt-box bt-proc">
+              <span class="bt-label">proc · most-typed first word</span>
+              <ol id="bt-proc"></ol>
+            </div>
+            <div class="bt-box bt-clock">
+              <span class="bt-label">clock · when I type, by hour</span>
+              <div class="bt-bars" id="bt-bars" role="img"></div>
+              <div class="bt-axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+              <p class="bt-note" id="bt-peak"></p>
+            </div>
+          </div>
+          <div class="bt-window" id="bt-window" hidden></div>
+          <details class="bt-how">
+            <summary>How these were counted</summary>
+            <p>I ran these on each machine on 10 Dec 2026 and copied the output here. Nothing is rounded or made up. zsh keeps only my last 10,000 history entries, and the lab machine is close to that limit, so this is a floor, not a lifetime total. Comment lines and line-continuation fragments from pasted scripts are left out. <code>sss</code>, <code>ssf</code>, <code>ssff</code> and <code>cai</code> are my own aliases.</p>
+<pre><code># most-typed first word ("sudo x" counts as one)
+cat ~/.zsh_history ~/.bash_history | sed -E 's/^: [0-9]+:[0-9]+;//' \
+  | awk 'NF{c=$1; if(c=="sudo"&amp;&amp;NF>1) c=c" "$2; print c}' | sort | uniq -c | sort -rn | head -25
+
+# commands per hour of the day
+grep -aoE '^: [0-9]{9,}' ~/.zsh_history | cut -c3- \
+  | xargs -I{} date -d @{} +%H | sort | uniq -c</code></pre>
+          </details>
+        </div>
+
+        <div class="facts bt-facts">
+          <div class="fact rv"><span class="big">219</span><p>Times I've typed <code>poweroff</code> on the laptop instead of opening the power menu.</p></div>
+          <div class="fact rv"><span class="big">562</span><p><code>tmux</code> sessions on the lab box, so a training run survives my SSH connection dropping.</p></div>
+          <div class="fact rv"><span class="big">297</span><p>Times I checked the lab GPU with <code>nvidia-smi</code> (170) or <code>nvtop</code> (127). Watching VRAM is a hobby now.</p></div>
+          <div class="fact rv"><span class="big">0</span><p>Flatpaks. All 4,158 packages on the laptop came through <code>dnf</code>, over 84 transactions.</p></div>
         </div>
       </div>
     </section>
@@ -56,7 +121,7 @@
         <div class="fs">
           <div class="fs-list rv" id="fs-list" role="group" aria-label="Directories"></div>
           <div class="panel fs-out rv">
-            <div class="panel-top"><i></i><i></i><i></i><span id="fs-title">bash</span></div>
+            <div class="panel-top"><i></i><i></i><i></i><span id="fs-title">zsh</span></div>
             <div class="panel-body log" id="fs-log" aria-live="polite"></div>
           </div>
         </div>
@@ -76,12 +141,10 @@
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head rv"><h2>Why it stuck</h2></div>
-        <div class="facts">
-          <div class="fact rv"><span class="big">500/500</span><p>Every machine on the TOP500 supercomputer list runs Linux, and has since 2017. The GPUs I train on run it too.</p></div>
-          <div class="fact rv"><span class="big">man</span><p>The manual is already on the machine. <code>man 5 crontab</code> beats a search engine more often than you'd think.</p></div>
-          <div class="fact rv"><span class="big">|</span><p>Pipes. Small tools that each do one thing, glued together into whatever I need that afternoon.</p></div>
-          <div class="fact rv"><span class="big">/proc</span><p>The kernel shows you its insides as plain text files. Curiosity is rewarded, not blocked.</p></div>
+        <div class="section-head rv"><h2>Linux has been around for</h2></div>
+        <div class="rv">
+          <div class="uptime" id="uptime" aria-live="off">…</div>
+          <p class="uptime-sub">counting from <b>17 Sep 1991</b>, when Linux 0.01 went up on an FTP server. "Just a hobby, won't be big and professional like gnu."</p>
         </div>
       </div>
     </section>
@@ -94,6 +157,7 @@
   <script>
   (function () {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = n => n.toLocaleString('en-US');
 
     // ---- penguin: eyes follow, blinks, talks when poked ----
     const peng = document.getElementById('penguin');
@@ -112,7 +176,7 @@
     if (!reduce) (function blink() {
       setTimeout(() => { peng.classList.add('blink'); setTimeout(() => { peng.classList.remove('blink'); blink(); }, 130); }, 2200 + Math.random() * 3500);
     })();
-    const LINES = ['have you tried rebooting?', 'it compiles. ship it.', 'sudo make me a sandwich', 'read the man page :)', 'works on my machine™', 'chmod +x and pray', 'my other OS is also Linux'];
+    const LINES = ['have you tried rebooting?', 'poweroff #220', 'sudo dnf upgrade --refresh', 'read the man page :)', 'works on my machine™', 'it\'s 8 pm. peak typing hour.', 'tmux attach. still training.'];
     const bubble = document.getElementById('bubble');
     let li = 0, bt;
     const poke = () => {
@@ -124,14 +188,198 @@
     peng.addEventListener('click', poke);
     peng.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
 
+    // ---- the git log of my distros ----
+    const COL = { win: '#8d8a80', kali: '#ff2e88', arch: '#22d3ee', fedora: '#4d8dff', ubuntu: '#ff6a2a' };
+    const X = [16, 42, 68];
+    const ROWS = [
+      { l: 1, c: 'fedora', head: true, date: '2026', refs: ['HEAD → fedora'], h: 'Fedora 44, kernel 7.1',
+        p: 'The only OS on my laptop. No dual boot, no VM. Not as bleeding-edge as Arch, not as dated as Ubuntu, not bloated, with a good community and just enough to customize.' },
+      { l: 2, c: 'ubuntu', date: 'Nov 2023', refs: ['lab'], h: 'Ubuntu 22.04 on a lab GPU box',
+        p: 'For computer vision and university work I SSH into the lab machine and stay in the terminal: tmux, conda, nvidia-smi. Kaggle covers most other training.' },
+      { l: 0, c: 'win', end: true, date: '2023', h: 'Deleted the Windows partition',
+        p: 'Fedora got the whole disk.' },
+      { l: 1, c: 'fedora', date: '2023', refs: ['fedora'], h: 'Switched to Fedora',
+        p: 'Newer than Ubuntu, calmer than Arch, and the drivers behaved.' },
+      { l: 1, c: 'arch', date: '~2023', h: 'Left Arch over driver trouble',
+        p: 'After about a year and a half. On a rolling release you are also the QA team.' },
+      { l: 1, c: 'arch', date: '2021', refs: ['arch'], h: 'Arch, and r/unixporn',
+        p: 'Saw what people did with their desktops and wanted that. I picked every package myself, and idle RAM was a fraction of what Windows used.' },
+      { l: 0, c: 'win', date: '2021', h: 'Windows moves to a second partition',
+        p: 'Kept around for games.' },
+      { l: 1, c: 'kali', date: '2020', refs: ['kali (vm)'], h: 'Lockdown. Kali in a VM.',
+        p: 'Security YouTube got me curious. I tested my own Wi-Fi with aircrack-ng, cracked my own test hashes on the GPU and bought a Wi-Fi adapter for it. I learned I like building more than breaking, and kept the Linux part.' },
+      { l: 1, c: 'win', stub: true, date: '7th grade', h: 'A cousin installs Linux on my PC',
+        p: 'A dual boot I didn\'t understand and didn\'t like. Back to Windows.' },
+      { l: 0, c: 'win', date: 'before', refs: ['windows'], h: 'Windows, like everyone', p: '' }
+    ];
+    const glog = document.getElementById('glog');
+    const svg = document.getElementById('glog-svg');
+    const rowsEl = document.getElementById('glog-rows');
+    rowsEl.innerHTML = ROWS.map((r, i) => `
+      <li class="gl-row${r.stub ? ' stub' : ''}" style="--bc:${COL[r.c]}" data-i="${i}">
+        <span class="gl-g"></span>
+        <span class="gl-date">${r.date}</span>
+        <div class="gl-msg">
+          ${(r.refs || []).map(t => `<span class="ref${r.head ? ' head' : ''}">${t}</span>`).join('')}
+          <h3>${r.h}</h3>${r.p ? `<p>${r.p}</p>` : ''}
+        </div>
+      </li>`).join('');
+    const rowEls = [...rowsEl.children];
+    const NS = 'http://www.w3.org/2000/svg';
+    function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+    function drawGraph() {
+      const top = glog.getBoundingClientRect().top;
+      const H = glog.offsetHeight;
+      const Y = rowEls.map(r => { const g = r.querySelector('.gl-g').getBoundingClientRect(); return g.top - top + g.height / 2; });
+      const mid = (a, b) => (Y[a] + Y[b]) / 2;
+      svg.setAttribute('viewBox', `0 0 84 ${H}`);
+      svg.setAttribute('height', H);
+      svg.innerHTML = '';
+      const on = glog.classList.contains('in');
+      const line = (d, c, opt = {}) => {
+        const p = el('path', { d, stroke: c, class: 'gl-line' + (opt.dash ? ' dash' : '') + (on ? ' on' : ''), pathLength: 1 });
+        p.style.setProperty('--dl', (opt.delay || 0) + 'ms');
+        svg.appendChild(p);
+      };
+      const up = (x, y1, y2) => `M${x} ${y1} L${x} ${y2}`;
+      const curve = (x1, y1, x2, y2) => `M${x1} ${y1} C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`;
+      // windows trunk: from the start up to the day it was deleted
+      line(up(X[0], Y[9], Y[2]), COL.win, { delay: 0 });
+      // the cousin's dual boot: branches off, goes nowhere
+      line(curve(X[0], mid(8, 9), X[1], Y[8]), COL.win, { dash: true, delay: 150 });
+      line(up(X[1], Y[8], Y[8] - 18), COL.win, { dash: true, delay: 300 });
+      // kali VM, born out of windows, then arch, then fedora up to HEAD
+      line(curve(X[0], mid(7, 8), X[1], Y[7]), COL.kali, { delay: 350 });
+      line(up(X[1], Y[7], Y[5]), COL.kali, { delay: 500 });
+      line(up(X[1], Y[5], Y[3]), COL.arch, { delay: 750 });
+      line(up(X[1], Y[3], 0), COL.fedora, { delay: 1000 });
+      // lab machine, reached from the laptop over ssh
+      line(curve(X[1], mid(1, 2), X[2], Y[1]), COL.ubuntu, { delay: 1150 });
+      line(up(X[2], Y[1], 0), COL.ubuntu, { delay: 1300 });
+      // commits
+      ROWS.forEach((r, i) => {
+        const hollow = r.end || r.stub;
+        svg.appendChild(el('circle', { cx: X[r.l], cy: Y[i], r: r.head ? 7 : 5.5, class: 'gl-dot' + (r.head ? ' head' : ''), 'data-i': i, stroke: COL[r.c], fill: hollow ? '#151513' : COL[r.c] }));
+        if (hollow) svg.appendChild(el('path', { d: `M${X[r.l] - 2.6} ${Y[i] - 2.6} L${X[r.l] + 2.6} ${Y[i] + 2.6} M${X[r.l] + 2.6} ${Y[i] - 2.6} L${X[r.l] - 2.6} ${Y[i] + 2.6}`, stroke: COL[r.c], class: 'gl-x' }));
+      });
+    }
+    drawGraph();
+    new ResizeObserver(drawGraph).observe(glog);
+    if (document.fonts) document.fonts.ready.then(drawGraph);
+    new IntersectionObserver((es, o) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      glog.classList.add('in');
+      svg.querySelectorAll('.gl-line').forEach(p => p.classList.add('on'));
+      o.disconnect();
+    }), { threshold: .15 }).observe(glog);
+    rowsEl.addEventListener('pointerover', e => {
+      const row = e.target.closest('.gl-row');
+      svg.querySelectorAll('.gl-dot').forEach(d => d.classList.toggle('hot', !!row && d.dataset.i === row.dataset.i));
+    });
+    rowsEl.addEventListener('pointerleave', () => svg.querySelectorAll('.gl-dot').forEach(d => d.classList.remove('hot')));
+
+    // ---- btop: real numbers from both machines (10 Dec 2026) ----
+    const M = {
+      laptop: {
+        entries: 2335, distinct: 331, pipes: 242,
+        sys: [['os', 'Fedora 44'], ['kernel', '7.1.6'], ['shell', 'zsh'], ['packages', '4,158 rpm · 0 flatpak'], ['dnf runs', '84'], ['~/.config', '46 dirs']],
+        top: [['sss', 367, 1], ['poweroff', 219], ['sudo dnf', 165], ['ssf', 154, 1], ['ls', 146], ['cd', 140], ['asusctl', 138], ['sudo systemctl', 134], ['git', 87], ['cat', 86], ['rm', 81], ['echo', 72], ['systemctl', 69], ['cp', 64], ['ssff', 54, 1], ['wine', 42], ['python', 37], ['export', 37], ['ssh', 33], ['conda', 33], ['pwd', 32], ['history', 30], ['unzip', 28]],
+        hours: [96, 75, 57, 55, 15, 2, 9, 15, 27, 70, 116, 133, 107, 145, 113, 115, 132, 196, 105, 121, 211, 177, 124, 119]
+      },
+      lab: {
+        entries: 9299, distinct: 858, pipes: 362,
+        sys: [['os', 'Ubuntu 22.04.5 LTS'], ['kernel', '6.8.0'], ['shell', 'zsh, over ssh'], ['packages', '3,836 dpkg · 0 snap'], ['installed', 'Nov 2023'], ['~/.config', '55 dirs']],
+        top: [['ls', 1438], ['cd', 1195], ['tmux', 562], ['python', 536], ['conda', 325], ['pip', 278], ['sudo systemctl', 237], ['htop', 224], ['rm', 208], ['git', 201], ['cai', 199, 1], ['nvidia-smi', 170], ['python3', 164], ['exit', 157], ['sudo apt', 151], ['vim', 133], ['nvcc', 129], ['ollama', 127], ['nvtop', 127], ['cat', 121], ['tree', 116], ['history', 116]],
+        hours: [807, 607, 297, 242, 209, 20, 25, 45, 62, 356, 231, 518, 620, 376, 435, 353, 445, 469, 459, 402, 854, 381, 513, 573]
+      }
+    };
+    // First and last timestamp in each ~/.zsh_history. Once both are filled in,
+    // the page shows how far back the history goes and an estimate since 2021.
+    const WINDOW = { laptop: null, lab: null }; // e.g. { first: '2025-03-01', last: '2026-12-10' }
+
+    const merged = {};
+    for (const k of ['laptop', 'lab']) for (const [n, v, a] of M[k].top) merged[n] = [n, (merged[n] ? merged[n][1] : 0) + v, a];
+    M.both = {
+      entries: M.laptop.entries + M.lab.entries, distinct: null, pipes: M.laptop.pipes + M.lab.pipes,
+      sys: [['machines', '2'], ['laptop', 'Fedora 44'], ['lab', 'Ubuntu 22.04, over ssh'], ['shell', 'zsh on both'], ['packages', '7,994'], ['history cap', '10,000 each']],
+      top: Object.values(merged).sort((a, b) => b[1] - a[1]),
+      hours: M.laptop.hours.map((h, i) => h + M.lab.hours[i])
+    };
+
+    const counts = document.getElementById('bt-counts');
+    const sys = document.getElementById('bt-sys');
+    const proc = document.getElementById('bt-proc');
+    const bars = document.getElementById('bt-bars');
+    const peak = document.getElementById('bt-peak');
+    const tabs = document.getElementById('bt-tabs');
+    bars.innerHTML = Array.from({ length: 24 }, () => '<span><i></i></span>').join('');
+    const barEls = [...bars.children];
+
+    function countUp(node, to) {
+      if (reduce) { node.textContent = fmt(to); node.dataset.v = to; return; }
+      const from = +node.dataset.v || 0, t0 = performance.now();
+      node.dataset.v = to;
+      (function step(t) {
+        const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3);
+        node.textContent = fmt(Math.round(from + (to - from) * e));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    counts.innerHTML = ['commands', 'distinct', 'with pipes'].map(l => `<div><b data-v="0">0</b><span>${l}</span></div>`).join('');
+    const cb = counts.querySelectorAll('b');
+    const hh = i => String(i).padStart(2, '0') + ':00';
+
+    function show(v) {
+      const d = M[v];
+      countUp(cb[0], d.entries);
+      if (d.distinct == null) { cb[1].innerHTML = `${M.laptop.distinct}<small>/</small>${M.lab.distinct}`; cb[1].dataset.v = 0; }
+      else countUp(cb[1], d.distinct);
+      countUp(cb[2], d.pipes);
+      sys.innerHTML = d.sys.map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join('');
+      const top = d.top.slice(0, 12), max = top[0][1];
+      proc.innerHTML = top.map(([n, c, a], i) => `
+        <li style="--w:${(c / max * 100).toFixed(1)}%; --i:${i}">
+          <code>${n}</code>${a ? '<em>alias</em>' : ''}<span class="bt-meter"><i></i></span><b>${fmt(c)}</b>
+        </li>`).join('');
+      const hmax = Math.max(...d.hours), hmin = Math.min(...d.hours);
+      const pk = d.hours.indexOf(hmax), lo = d.hours.indexOf(hmin);
+      d.hours.forEach((h, i) => {
+        const b = barEls[i];
+        b.style.setProperty('--h', (h / hmax * 100).toFixed(1) + '%');
+        b.title = `${hh(i)} · ${fmt(h)} commands`;
+        b.classList.toggle('pk', i === pk);
+      });
+      bars.setAttribute('aria-label', `Commands by hour. Busiest at ${hh(pk)} with ${fmt(hmax)}, quietest at ${hh(lo)} with ${fmt(hmin)}.`);
+      const night = [0, 1, 2, 3].reduce((s, i) => s + d.hours[i], 0);
+      const all = d.hours.reduce((s, x) => s + x, 0);
+      peak.innerHTML = `Busiest at <b>${hh(pk)}</b>, quietest at <b>${hh(lo)}</b>. <b>${Math.round(night / all * 100)}%</b> of commands are typed between midnight and 4 am.`;
+      tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+    }
+    tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
+    show('both');
+
+    // how far back the history goes, and what that means since 2021
+    const winEl = document.getElementById('bt-window');
+    const days = (a, b) => (new Date(b) - new Date(a)) / 864e5;
+    if (WINDOW.laptop && WINDOW.lab) {
+      const span = k => days(WINDOW[k].first, WINDOW[k].last);
+      const perDay = ['laptop', 'lab'].reduce((s, k) => s + M[k].entries / span(k), 0);
+      const est = Math.round(perDay * days('2021-01-01', WINDOW.laptop.last) / 1000) * 1000;
+      const yrs = k => (span(k) / 365).toFixed(1);
+      winEl.hidden = false;
+      winEl.innerHTML = `<p><b>How far back this goes:</b> the laptop history starts ${WINDOW.laptop.first} (${yrs('laptop')} years), the lab history ${WINDOW.lab.first} (${yrs('lab')} years). I've used Linux since 2020.</p>
+        <p class="est"><span>estimate, not a count</span>At today's pace since I went bare-metal on Arch in 2021, that's roughly <b>${fmt(est)}</b> commands.</p>`;
+    }
+
     // ---- uptime since Linux 0.01 ----
     const born = Date.UTC(1991, 8, 17);
-    const up = document.getElementById('uptime');
+    const upEl = document.getElementById('uptime');
     const pad = n => String(n).padStart(2, '0');
     function tick() {
       let s = Math.floor((Date.now() - born) / 1000);
       const d = Math.floor(s / 86400); s %= 86400;
-      up.textContent = `${d.toLocaleString('en-US')}d ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+      upEl.textContent = `${fmt(d)}d ${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
     }
     tick(); setInterval(tick, 1000);
 
@@ -139,12 +387,12 @@
     const FS = [
       { dir: '/', note: 'where it all hangs', cmd: 'ls /', out: ['bin  boot  dev  etc  home  proc  root  sys  tmp  usr  var', '', '# one tree. disks, USB sticks and the kernel all hang off it.'] },
       { dir: '/home', note: 'my stuff', cmd: 'ls ~', out: ['dotfiles/  esp32/  research/  papers-to-read/  scratch/', '', '# papers-to-read/ only ever grows.'] },
-      { dir: '/etc', note: 'configuration', cmd: 'cat /etc/os-release | head -3', out: ['NAME="Fedora Linux"', 'ID=fedora', 'VARIANT="Workstation Edition"', '', '# plain text all the way down. diff it, grep it, git it.'] },
-      { dir: '/proc', note: 'the kernel, as text', cmd: 'grep -c processor /proc/cpuinfo', out: ['16', '', '# none of these files exist on disk.', '# the kernel makes them up when you read them.'] },
+      { dir: '/etc', note: 'configuration', cmd: 'cat /etc/fedora-release', out: ['Fedora release 44 (Forty Four)', '', '# plain text all the way down. diff it, grep it, git it.'] },
+      { dir: '/proc', note: 'the kernel, as text', cmd: 'cat /proc/sys/kernel/osrelease', out: ['7.1.6-201.fc44.x86_64', '', '# this file doesn\'t exist on disk.', '# the kernel makes it up when you read it.'] },
       { dir: '/dev', note: 'hardware as files', cmd: 'ls /dev/ttyUSB*', out: ['/dev/ttyUSB0', '', '# that\'s an ESP32 plugged into USB.', '# reading from it = reading its serial output.'] },
       { dir: '/dev/null', note: 'the void', cmd: 'make 2> /dev/null', out: ['', '# warnings? what warnings.'] },
       { dir: '/tmp', note: 'gone on reboot', cmd: 'ls /tmp', out: ['test.py  test2.py  test_final.py  test_final_ACTUAL.py', '', '# all experiments start here. a few get promoted.'] },
-      { dir: '/var/log', note: 'what went wrong', cmd: 'journalctl -b -p err | tail -2', out: ['nvidia: GPU has fallen off the bus.', 'me: (sighs, reboots)', '', '# the logs always know.'] }
+      { dir: '/var/log', note: 'what went wrong', cmd: 'journalctl -b -p err | tail -2', out: ['nvidia: GPU has fallen off the bus.', 'me: (sighs, types poweroff)', '', '# the logs always know.'] }
     ];
     const list = document.getElementById('fs-list');
     const out = document.getElementById('fs-log');
@@ -154,7 +402,7 @@
     async function open(i) {
       const f = FS[i], me = ++run;
       list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
-      title.textContent = `sabbir@fedora:${f.dir === '/home' ? '~' : f.dir}`;
+      title.textContent = `me@fedora:${f.dir === '/home' ? '~' : f.dir}`;
       out.innerHTML = '<div><span class="c">$ </span><span class="w" id="typed"></span></div>';
       const typed = out.querySelector('#typed');
       for (const ch of f.cmd) {
