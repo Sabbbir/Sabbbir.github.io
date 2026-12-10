@@ -140,7 +140,7 @@ function renderHome() {
 
   const hw = $('home-work');
   if (hw) hw.innerHTML = CONTENT.work.slice(0, CONTENT.homeWork || 3).map(w => `
-    <a class="card" href="research.html#${w.id}">
+    <a class="card" href="${w.page || `research.html#${w.id}`}">
       ${figure(w)}
       <div class="card-body">
         <h3>${w.title}</h3>
@@ -199,6 +199,7 @@ function renderResearch() {
       ${figure(w, 'banner')}
       <h2>${titleLink(w)}</h2>
       ${w.story.map(t => `<p>${t}</p>`).join('')}
+      ${w.page ? `<a class="section-link" href="${w.page}">Read how I built it →</a>` : ''}
       <div class="cite">
         <div class="pub-title">${w.paper}</div>
         ${w.authors ? `<div class="pub-authors">${authorList(w.authors)}</div>` : ''}

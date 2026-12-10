@@ -26,7 +26,7 @@
         <span class="w">Things</span><span class="w">I</span><span class="w">like</span>
       </h1>
       <div class="hub-row">
-        <p class="lede">The research lives <a href="../index.html">over there</a>. This is the rest of it: boards I solder at 2 a.m., an operating system I won't stop recommending, and the terminal that's always open. Each one has a page, and each page has something to poke at.</p>
+        <p class="lede">The research lives <a href="../index.html">over there</a>. This is what I do with my hands: sensor boards sitting in shrimp ponds in Khulna, a Raspberry Pi reading number plates at a gate, Arduino labs I teach, and the Fedora machine and terminal it all runs from. Every page has something to poke at.</p>
         <svg class="hub-stamp" viewBox="0 0 128 128" aria-hidden="true">
           <defs><path id="ring" d="M64 64m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
           <text><textPath href="#ring">not on the CV ✳ not on the CV ✳</textPath></text>
@@ -49,13 +49,15 @@
     // ---- bands ----
     const PEEK = {
       esp32: "<pre>┌──────┐\n│ ESP32│~~\n└┬┬┬┬┬┘\n blink</pre>",
+      arduino: "<pre> ┌─UNO─┐\n │ ◉ ▣ │\n └┬┬┬┬┘\n lab 01</pre>",
+      pi: "<pre>🚗 ─ ─ ┊\n   [◉]\n ঢাকা মেট্রো</pre>",
       linux: "<pre>  .--.\n |o_o |\n |:_/ |\n//   \\ \\</pre>",
       fedora: "<pre>  ____\n_|____|_\n\ndnf upgrade</pre>",
       cli: "<pre>$ _\n\ntype `help`</pre>"
     };
     const bands = document.getElementById('bands');
     bands.innerHTML = LIKES.map((l, i) => `
-      <a class="band" href="${l.href}" data-id="${l.id}" style="--bc:${l.color}">
+      <a class="band${l.label.length > 8 ? ' long' : ''}" href="${l.href}" data-id="${l.id}" style="--bc:${l.color}">
         <span class="num">0${i + 1}</span>
         <span class="word">${l.label}</span>
         <span class="tag">${l.tag}</span>

@@ -37,6 +37,7 @@ const CONTENT = {
   // and as longer write-ups on the Research page.
   //   url: where the title links (GitHub repo, arXiv, paper). Leave "" for no link.
 //   meta: small grey line under the card.
+//   page: a full project page (e.g. "dei.html"); the homepage card links there.
 //   art: picture on the card (mix, discourse, align, seg). To use a real
   //        figure instead, set image: "assets/your-figure.png".
   work: [

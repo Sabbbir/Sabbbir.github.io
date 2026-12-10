@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arduino · ~/likes · Sabbir Ahmed</title>
+  <meta name="description" content="The board I teach IoT labs on, with a potentiometer you can turn.">
+  <meta name="theme-color" content="#0b0b0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+  <link rel="stylesheet" href="likes.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <style>
+    body.p-arduino { --on-c: #04211d; }
+    .bench { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .rig { width: 100%; height: auto; display: block; border-radius: 14px; background: #050505; border: 1px solid var(--ink-3); }
+    .rig .uno { fill: #00796b; }
+    .rig .uno-in { fill: none; stroke: #00a693; stroke-width: 1; }
+    .rig .hdr { fill: #111; }
+    .rig .chip { fill: #111; }
+    .rig .silk { fill: #b8f3ea; font: 600 11px var(--mono); }
+    .rig .silk-d { fill: #8d8a80; font: 500 10px var(--mono); }
+    .rig .bb { fill: #e9e6dc; }
+    .rig .hole { fill: #bdb9ad; }
+    .rig .w1 { stroke: var(--teal); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .rig .w2 { stroke: #ff5a36; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .rig .w3 { stroke: #ffd400; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .rig .w4 { stroke: #4d8dff; stroke-width: 3; fill: none; stroke-linecap: round; }
+    .rig .knob { fill: #2a6bd8; }
+    .rig .knob-mark { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+    .rig .servo { fill: #1d1d1b; }
+    .rig .horn { fill: #f4f1e8; transform-box: view-box; }
+    .rig .led-glow { fill: #ff3b30; }
+    .controls { display: grid; gap: 1rem; margin-top: 1.2rem; }
+    .slider { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; font-size: .78rem; }
+    .slider input { width: 100%; accent-color: var(--teal); height: 24px; }
+    .slider output { color: var(--teal); font-weight: 600; min-width: 5ch; text-align: right; font-variant-numeric: tabular-nums; }
+    .readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+    .readout div { border: 1px solid var(--ink-3); border-radius: 12px; padding: .7rem .8rem; }
+    .readout b { display: block; font: 900 1.8rem/1 var(--display); font-variation-settings: "wdth" 110; color: var(--teal); font-variant-numeric: tabular-nums; }
+    .readout span { font-size: .66rem; color: var(--dim); }
+    .code .live { color: var(--ink); background: var(--teal); padding: 0 .25rem; border-radius: 3px; }
+    .qs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; perspective: 900px; }
+    .q { position: relative; height: 170px; cursor: pointer; border: 0; background: none; padding: 0; text-align: left; }
+    .q .in { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); transform-style: preserve-3d; }
+    .q.flip .in { transform: rotateY(180deg); }
+    .q .f, .q .b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 1.1rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .q .f { background: var(--ink-2); border: 1px solid var(--ink-3); }
+    .q .f b { font: 800 1.3rem/1.15 var(--display); font-variation-settings: "wdth" 100; }
+    .q .f small { color: var(--dim); font-size: .66rem; }
+    .q .b { background: var(--teal); color: var(--on-c); transform: rotateY(180deg); font-size: .78rem; line-height: 1.6; }
+    .q:hover .f { border-color: var(--teal); }
+    @media (max-width: 900px) { .bench { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="p-arduino" data-page="arduino">
+  <header id="lk-bar"></header>
+  <main>
+    <section class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">02 / 06 · like</p>
+          <h1 class="mega longer">Ard<span class="out">uino</span></h1>
+          <p class="lede">The board I teach on. As a TA at JUST I've run IoT labs for undergraduates, and nearly every one starts here: one LED, one knob, and the moment a student realises the code they wrote is moving something in the real world.</p>
+        </div>
+        <p class="hero-side">role <b>lab TA, JUST</b><br>labs <b>ML · DS · IoT</b><br>first lab <b>blink</b></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv">
+          <h2>Lab 03: turn the knob</h2>
+          <span class="hint">a potentiometer drives an LED and a servo</span>
+        </div>
+        <div class="bench">
+          <div class="rv">
+            <svg class="rig" id="rig" viewBox="0 0 560 300" role="img" aria-label="Arduino Uno wired to a potentiometer, an LED and a servo on a breadboard."></svg>
+            <div class="controls">
+              <label class="slider"><span>knob</span><input type="range" id="pot" min="0" max="1023" value="300" aria-label="Potentiometer"><output id="pot-out">300</output></label>
+              <div class="readout">
+                <div><b id="r-a">300</b><span>analogRead(A0)</span></div>
+                <div><b id="r-pwm">75</b><span>LED PWM (0–255)</span></div>
+                <div><b id="r-deg">53°</b><span>servo angle</span></div>
+              </div>
+            </div>
+          </div>
+          <pre class="code rv" id="code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head rv"><h2>What I check first in every lab</h2><span class="hint">click a card</span></div>
+        <div class="qs" id="qs"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="rv">
+          <div class="section-head"><h2>Arduino or ESP32?</h2></div>
+        </div>
+        <div class="prose rv">
+          <p>For teaching, Arduino. It's 5 V and forgiving, the IDE hides almost nothing that matters on day one, and when it breaks there are a thousand forum posts for the exact error.</p>
+          <p>For a project that needs Wi-Fi, an <a href="esp32.html">ESP32</a>. The pond monitor would have been a mess of shields on an Uno. Knowing both tells you when to reach for which.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav id="lk-pager"></nav>
+  </main>
+  <footer id="lk-foot"></footer>
+
+  <script src="likes.js"></script>
+  <script>
+  (function () {
+    const rig = document.getElementById('rig');
+    let holes = '';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 22; c++) holes += `<rect class="hole" x="${322 + c * 10}" y="${186 + r * 10}" width="4" height="4"/>`;
+    rig.innerHTML = `
+      <rect class="uno" x="24" y="40" width="250" height="180" rx="10"/>
+      <rect class="uno-in" x="32" y="48" width="234" height="164" rx="6"/>
+      <rect class="hdr" x="90" y="48" width="160" height="12"/>
+      <rect class="hdr" x="110" y="200" width="140" height="12"/>
+      <rect x="14" y="70" width="40" height="34" rx="3" fill="#9a9a96"/>
+      <rect x="14" y="150" width="34" height="30" rx="3" fill="#111"/>
+      <rect class="chip" x="130" y="120" width="96" height="26" rx="2"/>
+      <text class="silk" x="150" y="100">UNO</text>
+      <text class="silk-d" x="232" y="76">~9</text>
+      <text class="silk-d" x="196" y="76">~5</text>
+      <text class="silk-d" x="224" y="196">A0</text>
+      <text class="silk-d" x="130" y="196">5V GND</text>
+      <rect class="bb" x="310" y="176" width="236" height="62" rx="4"/>
+      ${holes}
+      <path class="w1" d="M200 60 V22 H360 V186"/>
+      <path class="w4" d="M236 60 V30 H470 V96"/>
+      <path class="w3" d="M232 212 V258 H420 V236"/>
+      <path class="w2" d="M140 212 V270 H500 V236"/>
+      <circle class="led-glow" id="glow" cx="360" cy="166" r="22" opacity="0"/>
+      <path d="M352 186 V168 a8 8 0 0 1 16 0 V186 Z" id="led" fill="#5a1410"/>
+      <text class="silk-d" x="346" y="252">LED</text>
+      <circle class="knob" cx="420" cy="214" r="18"/>
+      <line class="knob-mark" id="knob" x1="420" y1="214" x2="420" y2="200"/>
+      <text class="silk-d" x="398" y="290">10kΩ pot</text>
+      <rect class="servo" x="440" y="96" width="70" height="40" rx="4"/>
+      <text class="silk-d" x="452" y="152">servo</text>
+      <g id="horn"><rect class="horn" x="471" y="76" width="8" height="34" rx="4"/></g>
+      <circle cx="475" cy="106" r="7" fill="#f4f1e8"/>`;
+
+    const SRC = [
+      '<span class="k">#include</span> &lt;Servo.h&gt;',
+      'Servo arm;',
+      '',
+      '<span class="k">void</span> setup() {',
+      '  pinMode(<span class="n">5</span>, OUTPUT);',
+      '  arm.attach(<span class="n">9</span>);',
+      '}',
+      '',
+      '<span class="k">void</span> loop() {',
+      '  <span class="k">int</span> v = analogRead(A0);       <span class="cm">// <span class="live" id="c-a">300</span></span>',
+      '  analogWrite(<span class="n">5</span>, v / <span class="n">4</span>);        <span class="cm">// <span class="live" id="c-p">75</span></span>',
+      '  arm.write(map(v, <span class="n">0</span>, <span class="n">1023</span>, <span class="n">0</span>, <span class="n">180</span>)); <span class="cm">// <span class="live" id="c-d">52</span>°</span>',
+      '}'
+    ];
+    document.getElementById('code').innerHTML = SRC.join('\n');
+
+    const pot = document.getElementById('pot');
+    const $ = id => document.getElementById(id);
+    function update() {
+      const v = +pot.value;
+      const pwm = Math.floor(v / 4);
+      const deg = Math.round(v * 180 / 1023);
+      $('pot-out').value = v; $('pot-out').textContent = v;
+      $('r-a').textContent = v; $('r-pwm').textContent = pwm; $('r-deg').textContent = deg + '°';
+      $('c-a').textContent = v; $('c-p').textContent = pwm; $('c-d').textContent = deg;
+      const k = pwm / 255;
+      $('led').setAttribute('fill', `rgb(${90 + 165 * k}, ${20 + 50 * k}, ${16 + 30 * k})`);
+      $('glow').setAttribute('opacity', (k * .55).toFixed(2));
+      $('knob').setAttribute('transform', `rotate(${-135 + v / 1023 * 270} 420 214)`);
+      $('horn').setAttribute('transform', `rotate(${deg - 90} 475 106)`);
+    }
+    pot.addEventListener('input', update);
+    update();
+
+    // ---- the questions I ask before anything else ----
+    const QS = [
+      ['Is GND shared?', 'Two parts, two grounds, no common reference. Half of all "it does nothing" bugs end right here.'],
+      ['Which COM port?', 'The upload "worked"... to the board on the next bench. Check Tools → Port.'],
+      ['Baud rate?', 'Serial monitor full of garbage? The sketch says 9600, the monitor says 115200.'],
+      ['LED backwards?', 'The long leg is the anode. LEDs only light one way round, and they will not tell you which.'],
+      ['Resistor in series?', 'No resistor, very bright LED, very briefly. Then a smell.'],
+      ['Did it actually upload?', '"Done compiling" isn\'t "Done uploading". Read the last line, not the first one.']
+    ];
+    const qs = document.getElementById('qs');
+    qs.innerHTML = QS.map(([q, a], i) => `
+      <button class="q rv" type="button" aria-label="${q}"><span class="in">
+        <span class="f"><b>${q}</b><small>0${i + 1} · tap for why</small></span>
+        <span class="b">${a}</span>
+      </span></button>`).join('');
+    qs.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+    qs.addEventListener('click', e => { const q = e.target.closest('.q'); if (q) q.classList.toggle('flip'); });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teaching a language model to read university tweets · Sabbir Ahmed</title>
+  <meta name="description" content="Ongoing research. The engineering behind it: distilling a reasoning model into a fast labeler, training on free GPUs, and a fleet of Kaggle notebooks that survive timeouts.">
+  <meta property="og:title" content="Teaching a language model to read university tweets · Sabbir Ahmed">
+  <meta property="og:description" content="Ongoing research. The engineering: distillation, free GPUs and a fault-tolerant Kaggle notebook fleet.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sabbbir.github.io/dei.html">
+  <meta property="og:image" content="https://sabbbir.github.io/assets/dp.jpg">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = 'dark'; // night mode unless the visitor picked light
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dei.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body class="project" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead" id="masthead"></header>
+  <main id="main">
+    <a class="pj-back" href="research.html#discourse">← Research</a>
+    <p class="pj-kicker">Project · Bangladesh Computational Social Science Lab · with Dr. Nur Ahmed</p>
+    <h1>Teaching a language model to read <em>university tweets</em></h1>
+    <p class="lede">How do universities talk about diversity, equity and inclusion, and how did that change as the politics around it shifted? That's the research question. My part is the machinery: getting a language model to read a collection far too big to read by hand, with free GPUs and no server.</p>
+    <p class="status"><i></i>Ongoing research · not published yet</p>
+    <p class="note-pj">So this page is only about the engineering, the part I can talk about now. The data, the numbers and what we found will come out with the paper.</p>
+
+    <!-- 1. overview -->
+    <section class="pj-sec" id="pipe">
+      <div class="pj-h"><span class="n">01</span><h2>The pipeline at a glance</h2></div>
+      <p class="pj-sub">Five pieces. Each one exists because a free tier said no to something.</p>
+      <div class="pipe">
+        <div style="--pc: var(--kg)"><b>Data on Kaggle</b>The raw tweets sit in a private Kaggle dataset. Notebooks mount it read-only, so nothing is uploaded twice.</div>
+        <div style="--pc: var(--qwen)"><b>A teacher</b>A reasoning model labels a small, hand-filtered set and writes out why.</div>
+        <div style="--pc: var(--qwen)"><b>A student</b>An open model is fine-tuned to give the same label, minus the reasoning.</div>
+        <div style="--pc: var(--kg)"><b>A fleet</b>Several Kaggle notebooks run the student over everything, in parallel.</div>
+        <div style="--pc: var(--hf)"><b>The Hub</b>Finished files land on Hugging Face, in batches.</div>
+      </div>
+    </section>
+
+    <!-- 2. deep dives -->
+    <section class="pj-sec" id="how">
+      <div class="pj-h"><span class="n">02</span><h2>The parts I'm proudest of</h2></div>
+      <p class="pj-sub">Four problems, and what I built for each.</p>
+
+      <div class="steps">
+        <div class="step" style="--sc: var(--qwen)">
+          <div class="step-dot">1</div>
+          <div class="step-body">
+            <div>
+              <span class="tag">Distillation · reasoning in, label out</span>
+              <h3>Keep the thinking, drop the cost</h3>
+              <p>A reasoning model gives better labels, but writing out its thoughts for every tweet would take forever. So I used it as a <strong>teacher</strong>: it labeled a small, carefully filtered set and explained each call.</p>
+              <p>The <strong>student</strong> learns from those examples but answers with the label alone. It keeps most of the judgment and loses the slow part.</p>
+            </div>
+            <div class="viz" aria-hidden="true">
+              <div class="distill">
+                <div class="think">&lt;think&gt; mentions a scholarship for first-generation students, framed around access… &lt;/think&gt;</div>
+                <span>→</span>
+                <div class="lab">DEI</div>
+              </div>
+              <div class="distill" style="margin-top:.6rem">
+                <div>same tweet, fine-tuned student</div>
+                <span>→</span>
+                <div class="lab">DEI</div>
+              </div>
+              <div class="viz-cap"><span>teacher: slow, explains</span><span>student: fast, answers</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" style="--sc: var(--qwen)">
+          <div class="step-dot">2</div>
+          <div class="step-body">
+            <div>
+              <span class="tag">Training · free GPUs</span>
+              <h3>Bigger than Colab could hold</h3>
+              <p>I fine-tuned a ladder of open models, small to large, to see where quality stopped improving. The largest one <strong>ran out of memory on Colab's free GPU</strong>.</p>
+              <p>Kaggle's free GPUs have more room, so training moved there. Data, training and inference ended up on one platform, which made the rest of the pipeline simpler.</p>
+            </div>
+            <div class="viz" aria-hidden="true">
+              <div class="ladder" id="ladder">
+                <div class="rung"><b>small</b><div data-w="18"></div></div>
+                <div class="rung"><b>medium</b><div data-w="36"></div></div>
+                <div class="rung"><b>large</b><div data-w="60"></div></div>
+                <div class="rung top"><b>largest</b><div data-w="100"></div></div>
+              </div>
+              <div class="where"><div class="no">Colab<br>out of memory</div><span>→</span><div class="yes">Kaggle<br>trains</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" style="--sc: var(--kg)">
+          <div class="step-dot">3</div>
+          <div class="step-body">
+            <div>
+              <span class="tag">Inference · a fleet of Kaggle notebooks</span>
+              <h3>Many workers, no collisions</h3>
+              <p>No GPU of my own, so I ran <strong>several Kaggle notebooks at once</strong> as a makeshift cluster. Each reads straight from the Kaggle dataset.</p>
+              <p>A worker <strong>claims a file with a lock</strong> before touching it, so no two workers ever label the same file. Finished files are <strong>pushed to the Hugging Face Hub in batches</strong> to stay under its upload limits.</p>
+            </div>
+            <div class="viz" aria-hidden="true">
+              <div class="farm">
+                <div class="queue" id="queue"><span>files</span></div>
+                <div class="workers" id="workers"></div>
+                <div class="hub"><div class="hub-box">🤗</div><span>Hub</span></div>
+              </div>
+              <div class="legend-mini"><span>🔒 claimed</span><span>▬ labeling</span><span>↑ pushed</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step turn">
+          <div class="step-dot">4</div>
+          <div class="step-body">
+            <div>
+              <span class="tag">Fault tolerance · sessions that die</span>
+              <h3>Assume every notebook gets killed</h3>
+              <p>Free Kaggle sessions end on a timer, and sometimes earlier. So every worker <strong>writes to a temp file and renames it</strong> when done: a file is either finished or not there at all.</p>
+              <p>On restart, a worker skips whatever is already finished and picks up the next unclaimed file. Killing one costs a few minutes, never a day.</p>
+            </div>
+            <div class="viz" aria-hidden="true">
+<pre class="code-pj"><span class="c"># every worker, roughly (a sketch)</span>
+<span class="k">for</span> f <span class="k">in</span> shuffled(todo):
+    <span class="k">if</span> done(f) <span class="k">or not</span> claim(f):
+        <span class="k">continue</span>         <span class="c"># lock: one wins</span>
+    rows = label(read(f))
+    write(tmp(f), rows)
+    rename(tmp(f), out(f))  <span class="c"># atomic</span>
+    queue_push(out(f))      <span class="c"># batched</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" style="--sc: var(--ok)">
+          <div class="step-dot">5</div>
+          <div class="step-body">
+            <div>
+              <span class="tag">Validation · against people</span>
+              <h3>Does it agree with a human?</h3>
+              <p>A model that agrees with itself proves nothing. I compare its labels with <strong>tweets labeled by hand</strong>, sampled so they stand for the whole collection rather than the easy cases, and measure agreement the way annotation studies do.</p>
+              <p>The numbers belong in the paper. The habit belongs here: no label goes into an analysis until it has been checked against people.</p>
+            </div>
+            <div class="viz" aria-hidden="true">
+              <div class="agree" id="agree"></div>
+              <div class="viz-cap"><span>illustration</span><span>model vs. human, one square per tweet</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. takeaways -->
+    <section class="pj-sec">
+      <div class="pj-h"><span class="n">03</span><h2>What I'd want you to take from this</h2></div>
+      <div class="takes">
+        <div class="take"><h3>I threw away my own first pass</h3><p>An early round of labels didn't hold up when I read samples by hand, so I didn't build on it. I trained a model of my own instead.</p></div>
+        <div class="take"><h3>I designed around the limits</h3><p>Free GPUs that time out, memory that runs out, upload caps. Each became a design constraint: distillation, locks, atomic writes and batched pushes.</p></div>
+        <div class="take"><h3>I check against people</h3><p>Every label that goes into the analysis is measured against human judgment first.</p></div>
+      </div>
+      <div class="pj-links">
+        <a href="https://github.com/Sabbbir/Fault-Tolerant-LLM-Pipeline" target="_blank" rel="noopener">Pipeline code on GitHub ↗</a>
+        <a href="research.html#discourse">Back to research</a>
+        <a href="contact.html">Ask me about it</a>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="footer"></footer>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+  <script src="dei.js"></script>
+</body>
+</html>
