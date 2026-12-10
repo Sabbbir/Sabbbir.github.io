@@ -14,7 +14,7 @@ const CONTENT = {
       { label: "Email", url: "mailto:sabbir.ahmed.cse19.just@gmail.com", icon: "email" },
       { label: "CV", url: "assets/Sabbir_Ahmed_Academic_CV.pdf", icon: "cv" },
       { label: "GitHub", url: "https://github.com/Sabbbir", icon: "github" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/sabbbir-ahmed1925/", icon: "linkedin" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/sabbir-ahmed1925/", icon: "linkedin" },
       { label: "Kaggle", url: "https://www.kaggle.com/sabbbirr", icon: "kaggle" },
       { label: "Hugging Face", url: "https://huggingface.co/sabbbbir", icon: "huggingface" },
       { label: "Contact form", url: "contact.html", icon: "chat" },
